@@ -82,11 +82,32 @@ def save_fig(fig, stem):
     print(f"Saved {pdf_p}")
 
 
+def bound_arrow(ax, x, y, color, up=True, zorder=5):
+    # Fixed 10-pt arrow off the marker: a data-space length would shrink to nothing on wide log axes.
+    ax.annotate(
+        "", xy=(x, y), xytext=(0.0, 10.0 if up else -10.0), textcoords="offset points",
+        arrowprops=dict(arrowstyle="<|-", color=color, lw=1.15, mutation_scale=7.5, shrinkA=0.0, shrinkB=0.0),
+        zorder=zorder,
+    )
+
+
 def plot_dstat(ax, x, dstat, color, marker="o", ms=4.6, hollow=False, label=None, zorder=4):
     y = dstat["t_80"]
     lo, hi = dstat["t_80_ci95"]
     mfc = "white" if hollow else color
-    if dstat.get("t_80_crossed", True):
+    # Censoring status written by the parsers: a crossing set by the flip cap or the grid end is a lower
+    # bound (open marker, up arrow); one already below threshold at the first grid time is an upper bound.
+    status = dstat.get("t_80_status", "measured")
+    is_lower_bound = (not dstat.get("t_80_crossed", True)) or status.startswith("lower_bound")
+    if status == "upper_bound_grid_start":
+        yhi = max(0.0, hi - y)
+        ax.errorbar(
+            [x], [y], yerr=[[0.0], [yhi]],
+            fmt=marker, color=color, mfc="white", mec=color, mew=1.3, ms=ms,
+            lw=1.05, capsize=2.0, label=label, zorder=zorder,
+        )
+        bound_arrow(ax, x, y, color, up=False, zorder=zorder + 1)
+    elif not is_lower_bound:
         ylo = max(0.0, y - lo)
         yhi = max(0.0, hi - y)
         ax.errorbar(
@@ -101,11 +122,7 @@ def plot_dstat(ax, x, dstat, color, marker="o", ms=4.6, hollow=False, label=None
             fmt=marker, color=color, mfc="white", mec=color, mew=1.3, ms=ms,
             lw=1.05, capsize=2.0, label=label, zorder=zorder,
         )
-        ax.annotate(
-            "", xy=(x, y * 1.85), xytext=(x, y),
-            arrowprops=dict(arrowstyle="-|>", color=color, lw=1.15, mutation_scale=7.5),
-            zorder=zorder + 1,
-        )
+        bound_arrow(ax, x, y, color, up=True, zorder=zorder + 1)
 
 
 def render_fig1(geom, suiteA, v21):
@@ -462,6 +479,7 @@ def render_fig5(v21):
             ax_b.plot(xs, ys, color=col, ls=ls, lw=1.35, zorder=3)
             ax_b.plot([], [], color=col, marker=mk, ls=ls, lw=1.35, ms=4.4, label=lbl)
     ax_b.set_yscale("log")
+    ax_b.set_ylim(ax_b.get_ylim()[0], 9.0e7)
     ax_b.set_xlim(5.38, 7.12)
     ax_b.set_xticks([5.50, 6.00, 6.50, 7.00])
     ax_b.set_xlabel("Inverse temperature $\\beta$")
@@ -479,7 +497,7 @@ def render_fig5(v21):
         ("v21_4s_R3_R3__b6.50",         C_SLATE, "o", "$R_3 R_3$",         (0.88, 0.42), "center"),
         ("v21_4s_C3_RX3__b6.50",        C_BLUE,  "o", "$C_3 R_{X3}$",      (0.68, 0.90), "right"),
         ("v21_4s_C3_R3ZX__b6.50",       C_GREEN, "s", "$C_3 R_3^{ZX}$",    (0.68, 0.88), "right"),
-        ("v21_4s_RZ3_R3ZX__b6.50",      C_BLUE,  "s", "$R_{Z3} R_3^{ZX}$", (0.78, 2.40), "center"),
+        ("v21_4s_RZ3_R3ZX__b6.50",      C_BLUE,  "s", "$R_{Z3} R_3^{ZX}$", (0.78, 3.20), "center"),
         ("v21_4s_R3_R3ZX__b6.50",       C_GREEN, "P", "$R_3 R_3^{ZX}$",    (0.64, 0.55), "right"),
     ]
     for k, col, mk, txt, mult, ha_al in f_pts:
@@ -697,7 +715,7 @@ def render_fig7(v20, v21, v22):
 
     for k, txt, mult, ha_al in [
         ("v21_4s_C3_R3ZX__b6.50", "$C_3 R_3^{ZX}$", (0.68, 0.56), "center"),
-        ("v21_4s_R3_R3ZX__b6.50", "$R_3 R_3^{ZX}$", (0.88, 2.45), "center"),
+        ("v21_4s_R3_R3ZX__b6.50", "$R_3 R_3^{ZX}$", (0.62, 1.00), "right"),
     ]:
         if k in arms21:
             nv = arms21[k]["N"]
@@ -717,15 +735,15 @@ def render_fig7(v20, v21, v22):
             plot_dstat(ax_b, nv, d, C_PURP, "*", 5.6)
             ax_b.text(nv * mult[0], d["t_80"] * mult[1], txt, fontsize=5.4, color=C_PURP, ha=ha_al, va="center")
 
-    for k, txt, mult in [
-        ("v20_haah_L7__br6.50",  "Haah $L{=}7$",  (1.38, 1.05)),
-        ("v20_haah_L11__br6.50", "Haah $L{=}11$", (1.38, 0.88)),
+    for k, txt, mult, ha_al in [
+        ("v20_haah_L7__br6.50",  "Haah $L{=}7$",  (1.38, 2.60), "left"),
+        ("v20_haah_L11__br6.50", "Haah $L{=}11$", (1.38, 0.88), "left"),
     ]:
         if k in arms20:
             nv = arms20[k]["N"]
             d = arms20[k]["decoders"]["bposd"]
             plot_dstat(ax_b, nv, d, C_RED, "P", 4.8)
-            ax_b.text(nv * mult[0], d["t_80"] * mult[1], txt, fontsize=5.5, color=C_RED, va="center")
+            ax_b.text(nv * mult[0], d["t_80"] * mult[1], txt, fontsize=5.5, color=C_RED, ha=ha_al, va="center")
 
     ax_b.set_xscale("log")
     ax_b.set_yscale("log")
@@ -1127,7 +1145,7 @@ def render_fig_paper3(v20, v21, v22, v24, v24b):
     ax_a.set_yscale("log")
     ax_a.set_xlim(3.85, 7.18)
     ax_a.set_xticks([4.0, 5.0, 6.0, 7.0])
-    ax_a.set_ylim(5.0, 3.0e10)
+    ax_a.set_ylim(5.0, 1.0e11)
     ax_a.set_xlabel("Inverse temp. $\\beta$ ($J = 1$)")
     ax_a.set_ylabel("BP-OSD $t_{0.80}$")
     handles_a, labels_a = ax_a.get_legend_handles_labels()
@@ -1159,7 +1177,7 @@ def render_fig_paper3(v20, v21, v22, v24, v24b):
         nv = arms22["v22_cc2s_R3_sd__b6.50"]["N"]
         d = arms22["v22_cc2s_R3_sd__b6.50"]["decoders"]["bposd"]
         plot_dstat(ax_b, nv, d, C_RED, "v", 4.4, hollow=True)
-        ax_b.text(nv * 0.92, d["t_80"] * 0.40, "Self-dual seams", fontsize=5.1, color=C_RED, ha="center", va="center")
+        ax_b.text(nv * 1.32, d["t_80"], "Self-dual seams", fontsize=5.1, color=C_RED, ha="left", va="center")
 
     if "v21_4s_R3_R3__b6.50" in arms21:
         nv = arms21["v21_4s_R3_R3__b6.50"]["N"]
@@ -1175,7 +1193,7 @@ def render_fig_paper3(v20, v21, v22, v24, v24b):
 
     for k, txt, mult, ha_al in [
         ("v21_4s_C3_R3ZX__b6.50", "$C_3 R_3^{ZX}$", (1.42, 0.85), "left"),
-        ("v21_4s_R3_R3ZX__b6.50", "$R_3 R_3^{ZX}$", (0.92, 2.75), "center"),
+        ("v21_4s_R3_R3ZX__b6.50", "$R_3 R_3^{ZX}$", (1.42, 1.00), "left"),
     ]:
         if k in arms21:
             nv = arms21[k]["N"]
@@ -1215,15 +1233,15 @@ def render_fig_paper3(v20, v21, v22, v24, v24b):
     if cxs:
         ax_b.plot(cxs, cys, color=C_PURP, ls="-", lw=1.35, zorder=3)
 
-    for k, txt, mult in [
-        ("v20_haah_L7__br6.50",  "Haah $L{=}7$",  (1.38, 1.08)),
-        ("v20_haah_L11__br6.50", "Haah $L{=}11$", (1.38, 0.85)),
+    for k, txt, mult, ha_al in [
+        ("v20_haah_L7__br6.50",  "Haah $L{=}7$",  (0.74, 1.08), "right"),
+        ("v20_haah_L11__br6.50", "Haah $L{=}11$", (1.38, 0.85), "left"),
     ]:
         if k in arms20:
             nv = arms20[k]["N"]
             d = arms20[k]["decoders"]["bposd"]
             plot_dstat(ax_b, nv, d, C_RED, "P", 4.8)
-            ax_b.text(nv * mult[0], d["t_80"] * mult[1], txt, fontsize=5.4, color=C_RED, va="center")
+            ax_b.text(nv * mult[0], d["t_80"] * mult[1], txt, fontsize=5.4, color=C_RED, ha=ha_al, va="center")
 
     ax_b.set_xscale("log")
     ax_b.set_yscale("log")

@@ -60,6 +60,36 @@ def crossing_linear(x_grid, p_curve, thresh=0.80):
     return float(x_grid[-1]), False
 
 
+def first_subthreshold_index(p_curve, thresh=0.80):
+    for g in range(len(p_curve)):
+        if p_curve[g] < thresh:
+            return g
+    return None
+
+
+def censoring_status(p_curve, p_curve_capped_as_pass, thresh=0.80):
+    """
+    Classifies a crossing time read off `p_curve` (flip-capped 'C' trajectories counted as failures):
+      measured               : real decoding failures produce the crossing
+      lower_bound_flip_cap   : at the first sub-threshold grid point the curve would still be >= thresh
+                               if capped trajectories were survivors, so the flip cap produces the crossing
+      lower_bound_grid_end   : the curve never drops below thresh inside the time grid
+      upper_bound_grid_start : the curve is already below thresh at the first grid point
+    """
+    g = first_subthreshold_index(p_curve, thresh)
+    if g is None:
+        return "lower_bound_grid_end"
+    if p_curve_capped_as_pass[g] >= thresh:
+        return "lower_bound_flip_cap"
+    if g == 0:
+        return "upper_bound_grid_start"
+    return "measured"
+
+
+def sectors_are_identical(x_map, z_map):
+    return sorted(x_map.keys()) == sorted(z_map.keys()) and all(x_map[k] == z_map[k] for k in x_map)
+
+
 def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
     lg0_s, lg1_s, ng_s = grid_spec.split(":")
     lg0, lg1_full, ng_full = float(lg0_s), float(lg1_s), int(ng_s)
@@ -73,6 +103,12 @@ def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
     nx, nz = len(x_keys), len(z_keys)
     ix = rng.integers(0, nx, size=(B, nx))
     iz = rng.integers(0, nz, size=(B, nz))
+    # Self-dual codes have identical X_err / Z_err files and RNG seeds, so both sectors hold the same
+    # trajectories: resample that single set jointly rather than as two independent samples.
+    # (iz is still drawn above so every later arm sees an unchanged random stream.)
+    sectors_identical = sectors_are_identical(x_map, z_map)
+    if sectors_identical:
+        iz = ix
 
     dec_stats = {}
     b_by_dec = {}
@@ -86,6 +122,10 @@ def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
         t80, cr = crossing_time_log(t_grid, pq, 0.80)
         t80_x, cr_x = crossing_time_log(t_grid, px, 0.80)
         t80_z, cr_z = crossing_time_log(t_grid, pz, 0.80)
+
+        # Same curves with flip-capped ('C') trajectories counted as survivors instead of failures
+        px_cap_pass = px + np.array([[1.0 if ch == "C" else 0.0 for ch in x_map[k][d][:ng]] for k in x_keys]).mean(axis=0)
+        pz_cap_pass = pz + np.array([[1.0 if ch == "C" else 0.0 for ch in z_map[k][d][:ng]] for k in z_keys]).mean(axis=0)
 
         b_pq = Xp[ix].mean(axis=1) * Zp[iz].mean(axis=1)
         b_t80 = np.array([crossing_time_log(t_grid, b_pq[b], 0.80)[0] for b in range(B)])
@@ -103,11 +143,14 @@ def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
         dec_stats[d] = {
             "t_80": t80,
             "t_80_crossed": cr,
+            "t_80_status": censoring_status(pq, px_cap_pass * pz_cap_pass),
             "t_80_ci95": [float(np.percentile(b_t80, 2.5)), float(np.percentile(b_t80, 97.5))],
             "t_80_X": t80_x,
             "t_80_X_crossed": cr_x,
+            "t_80_X_status": censoring_status(px, px_cap_pass),
             "t_80_Z": t80_z,
             "t_80_Z_crossed": cr_z,
+            "t_80_Z_status": censoring_status(pz, pz_cap_pass),
             "t_80_nocross": t80_nc,
             "t_80_nocross_crossed": cr_nc,
             "t_80_nocross_ci95": [float(np.percentile(b_t80_nc, 2.5)), float(np.percentile(b_t80_nc, 97.5))],
@@ -119,8 +162,14 @@ def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
 
     t80_bp = dec_stats["bposd"]["t_80"]
     g_cross = max(0, min(ng - 1, round((math.log10(max(t_grid[0], t80_bp)) - lg0) / max(1e-12, step))))
-    cap_pre_x = sum(1 for k in x_keys if "C" in x_map[k]["uf"][:g_cross + 1])
-    cap_pre_z = sum(1 for k in z_keys if "C" in z_map[k]["uf"][:g_cross + 1])
+
+    # Trajectories already flip-capped at the grid point that produces the BP-OSD crossing, i.e. the first
+    # sub-threshold point. (Rounding the interpolated crossing, as g_cross does, can land one point earlier
+    # and miss the caps that cause the crossing.)
+    g_first = first_subthreshold_index(dec_stats["bposd"]["p_Q"], 0.80)
+    g_first = ng - 1 if g_first is None else g_first
+    cap_pre_x = sum(1 for k in x_keys if "C" in x_map[k]["uf"][:g_first + 1])
+    cap_pre_z = sum(1 for k in z_keys if "C" in z_map[k]["uf"][:g_first + 1])
 
     # Failure anatomy near g_cross on limiting sector
     n_gq, n_ex, n_bp = 0, 0, 0
@@ -128,6 +177,8 @@ def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
         for k in m_sec:
             u_ch = m_sec[k]["uf"][g_cross]
             b_ch = m_sec[k]["bposd"][g_cross]
+            if u_ch == "C":
+                continue
             if u_ch not in PASS_CHARS:
                 if b_ch in PASS_CHARS:
                     n_bp += 1
@@ -143,6 +194,7 @@ def eval_thermal_arm(x_map, z_map, grid_spec, rng, B=10000):
     return {
         "n_X": nx,
         "n_Z": nz,
+        "sectors_identical": sectors_identical,
         "t_grid": [float(v) for v in t_grid],
         "capped_pre_t80_X": cap_pre_x,
         "capped_pre_t80_Z": cap_pre_z,
@@ -175,6 +227,9 @@ def eval_iid_arm(x_map, z_map, pgrid_spec, rng, B=10000):
     nx, nz = len(x_keys), len(z_keys)
     ix = rng.integers(0, nx, size=(B, nx))
     iz = rng.integers(0, nz, size=(B, nz))
+    sectors_identical = sectors_are_identical(x_map, z_map)
+    if sectors_identical:
+        iz = ix
 
     dec_stats = {}
     b_by_dec = {}
@@ -197,6 +252,7 @@ def eval_iid_arm(x_map, z_map, pgrid_spec, rng, B=10000):
     return {
         "n_X": nx,
         "n_Z": nz,
+        "sectors_identical": sectors_identical,
         "p_grid": [float(v) for v in p_grid],
         "decoders": dec_stats,
         "paired_bposd_vs_uf": {

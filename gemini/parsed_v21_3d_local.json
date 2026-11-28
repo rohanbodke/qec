@@ -652,6 +652,7 @@
     "v21_3s_X3r1_Z3r1_X3r1__b6.50": {
       "n_X": 128,
       "n_Z": 128,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -696,14 +697,17 @@
         "uf": {
           "t_80": 3015.9807929099084,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1361.4446824659497,
             3594.4824178795334
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 3015.9807929099084,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1367.7288255958495,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -795,14 +799,17 @@
         "cool": {
           "t_80": 2957.0396157925275,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1361.4446824659497,
             3531.83169791957
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2957.0396157925275,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1367.7288255958495,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -894,14 +901,17 @@
         "hier": {
           "t_80": 3015.9807929099084,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1365.211695066447,
             3594.4824178795334
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 3015.9807929099084,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1383.3213407256005,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -993,14 +1003,17 @@
         "bposd": {
           "t_80": 3116.3559636246764,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1405.2859553766195,
             3602.229915293491
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 3116.3559636246764,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1461.5039720061645,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1120,6 +1133,7 @@
     "v21_3s_X3r1_Z3r1_X3r1__b7.00": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         419.6209308723006,
@@ -1164,14 +1178,17 @@
         "uf": {
           "t_80": 10773.669193521033,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8044.252872929975,
             16674.479022425156
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 10773.669193521033,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 8259.473820344501,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1263,14 +1280,17 @@
         "cool": {
           "t_80": 10773.669193521033,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8044.252872929975,
             16674.479022425156
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 10773.669193521033,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 8259.473820344501,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1362,14 +1382,17 @@
         "hier": {
           "t_80": 10773.669193521033,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8044.252872929975,
             15389.98141010848
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 10773.669193521033,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 8259.473820344501,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1461,14 +1484,17 @@
         "bposd": {
           "t_80": 10773.669193521033,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8082.380793717893,
             15682.97937935129
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 10773.669193521033,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 7516.228940182053,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1588,6 +1614,7 @@
     "v21_3s_X3r1_Z3r2_X3r1__b6.50": {
       "n_X": 128,
       "n_Z": 128,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -1632,14 +1659,17 @@
         "uf": {
           "t_80": 28444.61107447914,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             17165.903496234227,
             38654.4946598284
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 28444.61107447914,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 19588.44673505989,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1731,14 +1761,17 @@
         "cool": {
           "t_80": 28444.61107447914,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             17165.903496234227,
             38654.4946598284
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 28444.61107447914,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 19588.44673505989,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1830,14 +1863,17 @@
         "hier": {
           "t_80": 28444.61107447914,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             17165.903496234227,
             38654.4946598284
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 28444.61107447914,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 19588.44673505989,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -1929,14 +1965,17 @@
         "bposd": {
           "t_80": 28444.61107447914,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             17701.08958317422,
             38654.4946598284
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 28444.61107447914,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 19588.44673505989,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2056,6 +2095,7 @@
     "v21_3s_X3r1_Z3r2_X3r1__b7.00": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         419.6209308723006,
@@ -2100,14 +2140,17 @@
         "uf": {
           "t_80": 128834.37235227143,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             79099.0793289901,
             174369.04451046514
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 128834.37235227143,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 82062.14357503803,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2199,14 +2242,17 @@
         "cool": {
           "t_80": 128834.37235227143,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             79099.0793289901,
             174369.04451046514
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 128834.37235227143,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 82062.14357503803,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2298,14 +2344,17 @@
         "hier": {
           "t_80": 128834.37235227143,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             79099.0793289901,
             174369.04451046514
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 128834.37235227143,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 82062.14357503803,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2397,14 +2446,17 @@
         "bposd": {
           "t_80": 128834.37235227143,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             80578.75412103822,
             174369.04451046514
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 128834.37235227143,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 82969.91304173823,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2524,6 +2576,7 @@
     "v21_3s_X3r2_Z3r1_X3r1__b6.50": {
       "n_X": 128,
       "n_Z": 128,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -2568,14 +2621,17 @@
         "uf": {
           "t_80": 1943.6380146115487,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1166.5653991287338,
             2404.866148136225
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 1943.6380146115487,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1270.5741052085418,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2667,14 +2723,17 @@
         "cool": {
           "t_80": 1943.6380146115487,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1166.5653991287338,
             2404.866148136225
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 1943.6380146115487,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1270.5741052085418,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2766,14 +2825,17 @@
         "hier": {
           "t_80": 2028.041898406749,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1181.3093363155333,
             2353.3813513208497
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2028.041898406749,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1280.6444491558593,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2865,14 +2927,17 @@
         "bposd": {
           "t_80": 2109.770881990893,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1196.2324650059927,
             2367.6998685011663
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2109.770881990893,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1555.965631605075,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -2992,6 +3057,7 @@
     "v21_3s_X3r2_Z3r1_X3r1__b7.00": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         419.6209308723006,
@@ -3036,14 +3102,17 @@
         "uf": {
           "t_80": 6586.681546926307,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4602.760800218452,
             9514.390064981171
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6586.681546926307,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 4750.052532846846,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3135,14 +3204,17 @@
         "cool": {
           "t_80": 6586.681546926307,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4602.760800218452,
             9514.390064981171
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6586.681546926307,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 4750.052532846846,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3234,14 +3306,17 @@
         "hier": {
           "t_80": 6586.681546926307,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4602.760800218452,
             9162.926002584933
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6586.681546926307,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 4750.052532846846,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3333,14 +3408,17 @@
         "bposd": {
           "t_80": 7147.5751484944885,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4780.007427276388,
             9469.637040119027
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 7147.5751484944885,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5182.3962003076,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3460,6 +3538,7 @@
     "v21_3s_X3r2_Z3r2_X3r2__b6.50": {
       "n_X": 128,
       "n_Z": 128,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -3504,14 +3583,17 @@
         "uf": {
           "t_80": 15275.660582380731,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12111.557629827324,
             21677.041048196963
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15275.660582380731,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 12246.16199265049,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3603,14 +3685,17 @@
         "cool": {
           "t_80": 15275.660582380731,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12111.557629827324,
             21677.041048196963
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15275.660582380731,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 12246.16199265049,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3702,14 +3787,17 @@
         "hier": {
           "t_80": 15275.660582380731,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12111.557629827324,
             21677.041048196963
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15275.660582380731,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 12450.878639160544,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3801,14 +3889,17 @@
         "bposd": {
           "t_80": 15703.628043335515,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12111.557629827324,
             21924.165759021835
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15703.628043335515,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 12450.878639160544,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -3928,6 +4019,7 @@
     "v21_3s_X3r2_Z3r2_X3r2__b7.00": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         419.6209308723006,
@@ -3972,14 +4064,17 @@
         "uf": {
           "t_80": 73075.43824520457,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             59553.15328246746,
             108585.39826429248
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 73075.43824520457,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 68832.87640988924,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4071,14 +4166,17 @@
         "cool": {
           "t_80": 73075.43824520457,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             59553.15328246746,
             108585.39826429248
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 73075.43824520457,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 68832.87640988924,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4170,14 +4268,17 @@
         "hier": {
           "t_80": 73075.43824520457,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             59609.33621256195,
             108585.39826429248
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 73075.43824520457,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 66750.90264425921,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4269,14 +4370,17 @@
         "bposd": {
           "t_80": 75741.40087170564,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             60590.44887807186,
             113613.14223516632
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 75741.40087170564,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 68832.87640988924,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4396,6 +4500,7 @@
     "v21_3s_Z3r1_X3r1_Z3r1__b6.50": {
       "n_X": 128,
       "n_Z": 128,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -4440,14 +4545,17 @@
         "uf": {
           "t_80": 1468.9262776438677,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1311.3369109432522,
             2128.1390459827135
           ],
           "t_80_X": 1468.9262776438677,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1037.5284158180127,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4539,14 +4647,17 @@
         "cool": {
           "t_80": 1468.9262776438677,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1311.3369109432522,
             2128.1390459827135
           ],
           "t_80_X": 1468.9262776438677,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1037.5284158180127,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4638,14 +4749,17 @@
         "hier": {
           "t_80": 1570.3628043335532,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1349.5277466103473,
             2043.6193210844672
           ],
           "t_80_X": 1570.3628043335532,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1142.4735488571173,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4737,14 +4851,17 @@
         "bposd": {
           "t_80": 1534.6169827992942,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1316.5233658374248,
             2116.111081782508
           ],
           "t_80_X": 1534.6169827992942,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1137.627285823431,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -4864,6 +4981,7 @@
     "v21_3s_Z3r1_X3r1_Z3r1__b7.00": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         419.6209308723006,
@@ -4908,14 +5026,17 @@
         "uf": {
           "t_80": 8220.623569860174,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             5243.6822095116795,
             10455.22379422816
           ],
           "t_80_X": 8220.623569860174,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.44480193,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 4750.052532846846,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5007,14 +5128,17 @@
         "cool": {
           "t_80": 8220.623569860174,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             5243.6822095116795,
             10455.22379422816
           ],
           "t_80_X": 8220.623569860174,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.44480193,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 4750.052532846846,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5106,14 +5230,17 @@
         "hier": {
           "t_80": 8220.623569860174,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             6342.86859586968,
             10164.200975684495
           ],
           "t_80_X": 8220.623569860174,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.44480193,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 4848.098429187827,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5205,14 +5332,17 @@
         "bposd": {
           "t_80": 8220.623569860174,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             6788.462582900798,
             10099.908988435485
           ],
           "t_80_X": 8220.623569860174,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.44480193,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 4780.007427276388,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5332,6 +5462,7 @@
     "v21_4s_C3_C3ZX__b6.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         158.48931924611142,
         228.3603445798065,
@@ -5370,14 +5501,17 @@
         "uf": {
           "t_80": 17309.154804946924,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             14245.51521530101,
             25399.641461269373
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 17309.154804946924,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 15139.618880685137,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5457,14 +5591,17 @@
         "cool": {
           "t_80": 17309.154804946924,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             14245.51521530101,
             23610.405624259387
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 17309.154804946924,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 15139.618880685137,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5544,14 +5681,17 @@
         "hier": {
           "t_80": 17309.154804946924,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             14216.638975496919,
             22293.45294766862
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 17309.154804946924,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 15139.618880685137,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5631,14 +5771,17 @@
         "bposd": {
           "t_80": 16089.83995231054,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             14245.51521530101,
             20484.13477106177
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 16089.83995231054,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 14935.42229359989,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5746,6 +5889,7 @@
     "v21_4s_C3_R3ZX__b4.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         10.0,
         12.689610031679221,
@@ -5784,14 +5928,17 @@
         "uf": {
           "t_80": 100.24460478121493,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             93.20905997417023,
             113.54615015036016
           ],
           "t_80_X": 5961.690941464488,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100.24460478121493,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 97.42489597274434,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5871,14 +6018,17 @@
         "cool": {
           "t_80": 100.79715535803288,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             95.04538505774563,
             117.67647623387089
           ],
           "t_80_X": 5961.690941464488,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100.79715535803288,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 97.25927647821702,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -5958,14 +6108,17 @@
         "hier": {
           "t_80": 110.15552117752809,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             99.73568497568843,
             122.75189721481374
           ],
           "t_80_X": 7096.341103101642,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 110.15552117752809,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 105.71532055870378,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6045,14 +6198,17 @@
         "bposd": {
           "t_80": 113.54615015036016,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             102.89962524871962,
             122.6292760703216
           ],
           "t_80_X": 6617.434558908557,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 113.54615015036016,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 110.49681341074724,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6160,6 +6316,7 @@
     "v21_4s_C3_R3ZX__b5.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         41.09538972940925,
@@ -6198,14 +6355,17 @@
         "uf": {
           "t_80": 499.5979983035962,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             429.9117453279577,
             607.5558499504492
           ],
           "t_80_X": 50678.947421391844,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 499.5979983035962,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 451.85594437492216,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6285,14 +6445,17 @@
         "cool": {
           "t_80": 467.5123667772392,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             401.5994445326386,
             554.8625914698213
           ],
           "t_80_X": 51164.1209878437,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 467.5123667772392,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 440.9948294798729,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6372,14 +6535,17 @@
         "hier": {
           "t_80": 498.8052714061717,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             443.62275269562537,
             582.6118455138034
           ],
           "t_80_X": 46419.398371385134,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 498.8052714061717,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 457.814617588223,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6459,14 +6625,17 @@
         "bposd": {
           "t_80": 523.1433265727806,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             469.02245325246616,
             635.2300499631118
           ],
           "t_80_X": 46419.398371385134,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 523.1433265727806,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 498.8052714061717,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6574,6 +6743,7 @@
     "v21_4s_C3_R3ZX__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         133.08770346731856,
@@ -6612,14 +6782,17 @@
         "uf": {
           "t_80": 3623.868365058295,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2892.5494229961873,
             6170.84769534225
           ],
           "t_80_X": 330605.7059535756,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3623.868365058295,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3269.5106670333694,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6699,14 +6872,17 @@
         "cool": {
           "t_80": 3442.132518582466,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2952.2136453884286,
             4674.197048666427
           ],
           "t_80_X": 321946.16133630223,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3442.132518582466,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3269.5106670333694,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6786,14 +6962,17 @@
         "hier": {
           "t_80": 3881.1954827458308,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3013.108553557504,
             5650.907867371698
           ],
           "t_80_X": 330605.7059535756,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3881.1954827458308,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3442.132518582466,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6873,14 +7052,17 @@
         "bposd": {
           "t_80": 3832.2009646400347,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3323.3520897420535,
             6680.7863941195665
           ],
           "t_80_X": 319001.77784186276,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3832.2009646400347,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3545.317810389118,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -6988,6 +7170,7 @@
     "v21_4s_C3_R3ZX__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         251.18864315095797,
         350.61265399691274,
@@ -7026,14 +7209,17 @@
         "uf": {
           "t_80": 43212.688326519296,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             35537.727685332495,
             55006.47225327022
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 43212.688326519296,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 35284.681930813815,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7113,14 +7299,17 @@
         "cool": {
           "t_80": 43894.872623463016,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             37918.4498625246,
             54823.34337398715
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 43894.872623463016,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 36947.597758650845,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7200,14 +7389,17 @@
         "hier": {
           "t_80": 45636.291428624376,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             35735.79501273929,
             68745.04163216482
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 45636.291428624376,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 37006.31677430193,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7287,14 +7479,17 @@
         "bposd": {
           "t_80": 44774.88537938651,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             34717.76220125925,
             59193.75110579231
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 44774.88537938651,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 35537.727685332495,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7402,6 +7597,7 @@
     "v21_4s_C3_R3ZX__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         630.957344480193,
         909.1189064728836,
@@ -7440,14 +7636,17 @@
         "uf": {
           "t_80": 951384.515690144,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             745949.3839232721,
             1229314.432034262
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 985288.0565352826,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 791225.943494856,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7527,14 +7726,17 @@
         "cool": {
           "t_80": 951384.515690144,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             745949.3839232721,
             1229314.432034262
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 985288.0565352826,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 791225.943494856,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7614,14 +7816,17 @@
         "hier": {
           "t_80": 951384.515690144,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             745949.3839232721,
             1229314.432034262
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 985288.0565352826,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 791225.943494856,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7701,14 +7906,17 @@
         "bposd": {
           "t_80": 950270.4161219904,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             745949.3839232721,
             1197381.5453763679
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 980501.5303914181,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 791225.943494856,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7816,6 +8024,7 @@
     "v21_4s_C3_R3ZX__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         2511.88643150958,
         3562.2478902624403,
@@ -7854,14 +8063,17 @@
         "uf": {
           "t_80": 21263462.25159165,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             17634844.13877778,
             22808825.369067937
           ],
           "t_80_X": 63095734.44801943,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21929790.49847349,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 20579931.585263357,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -7941,14 +8153,17 @@
         "cool": {
           "t_80": 21263462.25159165,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             17634844.13877778,
             22808825.369067937
           ],
           "t_80_X": 63095734.44801943,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21929790.49847349,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 20579931.585263357,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8028,14 +8243,17 @@
         "hier": {
           "t_80": 21263462.25159165,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             17634844.13877778,
             22808825.369067937
           ],
           "t_80_X": 63095734.44801943,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21929790.49847349,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 20579931.585263357,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8115,14 +8333,17 @@
         "bposd": {
           "t_80": 21263462.25159165,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             17634844.13877778,
             22808825.369067937
           ],
           "t_80_X": 63095734.44801943,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21929790.49847349,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 20579931.585263357,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8215,7 +8436,7 @@
         ]
       },
       "failure_anatomy_near_t80": {
-        "tot_uf_failures": 14,
+        "tot_uf_failures": 5,
         "frac_settled_wrong_basin_GQ": 0.0,
         "frac_excited_unrescued": 1.0,
         "frac_rescued_by_bposd": 0.0
@@ -8230,6 +8451,7 @@
     "v21_4s_C3_R3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         401.1745123088624,
@@ -8269,14 +8491,17 @@
         "uf": {
           "t_80": 18799.826711779286,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             16725.163437684645,
             20928.2701796892
           ],
           "t_80_X": 18799.826711779286,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 17001.564558091388,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8358,14 +8583,17 @@
         "cool": {
           "t_80": 18799.826711779286,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             16725.163437684645,
             20928.2701796892
           ],
           "t_80_X": 18799.826711779286,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 17001.564558091388,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8447,14 +8675,17 @@
         "hier": {
           "t_80": 19500.74853511542,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             17321.41365771838,
             22370.035158410585
           ],
           "t_80_X": 19500.74853511542,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 17814.018736417373,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8536,14 +8767,17 @@
         "bposd": {
           "t_80": 18799.826711779286,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             16884.577431974147,
             21100.999650961585
           ],
           "t_80_X": 18799.826711779286,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 17321.41365771838,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8653,6 +8887,7 @@
     "v21_4s_C3_R3__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1000.0,
         1338.6488420699927,
@@ -8692,14 +8927,17 @@
         "uf": {
           "t_80": 205957.5788378699,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             96716.37266500187,
             268431.41043601744
           ],
           "t_80_X": 205957.5788378699,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 105645.70651777167,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8781,14 +9019,17 @@
         "cool": {
           "t_80": 205957.5788378699,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             96716.37266500187,
             268431.41043601744
           ],
           "t_80_X": 205957.5788378699,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 105645.70651777167,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8870,14 +9111,17 @@
         "hier": {
           "t_80": 205957.5788378699,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             103508.1053023913,
             269608.3467669742
           ],
           "t_80_X": 205957.5788378699,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 110549.18764001032,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -8959,14 +9203,17 @@
         "bposd": {
           "t_80": 179749.07603993552,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             101211.71158112843,
             265705.16703550675
           ],
           "t_80_X": 179749.07603993552,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 105645.70651777167,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9076,6 +9323,7 @@
     "v21_4s_C3_RX3ZX__b6.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         459.27093879935035,
@@ -9114,14 +9362,17 @@
         "uf": {
           "t_80": 15595.429776508834,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13536.121778677458,
             18972.653657512892
           ],
           "t_80_X": 15848931.924611142,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15595.429776508834,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 13452.193430341491,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9201,14 +9452,17 @@
         "cool": {
           "t_80": 15595.429776508834,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13536.121778677458,
             18972.653657512892
           ],
           "t_80_X": 15848931.924611142,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15595.429776508834,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 13452.193430341491,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9288,14 +9542,17 @@
         "hier": {
           "t_80": 15764.217339095294,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12395.458608352437,
             26830.0010491963
           ],
           "t_80_X": 15848931.924611142,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 15764.217339095294,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 13080.909199412046,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9375,14 +9632,17 @@
         "bposd": {
           "t_80": 16793.224721795406,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13778.813524652816,
             29515.920805010457
           ],
           "t_80_X": 15848931.924611142,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 16793.224721795406,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 13510.24205141922,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9490,6 +9750,7 @@
     "v21_4s_C3_RX3__b4.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         10.0,
         12.589254117941675,
@@ -9524,14 +9785,17 @@
         "uf": {
           "t_80": 45.18559443749224,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             42.89206790097739,
             49.862928076194
           ],
           "t_80_X": 45.18559443749224,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 534.8540566725934,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 44.291030962186376,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9603,14 +9867,17 @@
         "cool": {
           "t_80": 45.37766088792781,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             43.65158322401661,
             49.06470937923834
           ],
           "t_80_X": 45.37766088792781,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 531.2920695120896,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 44.815533566378605,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9682,14 +9949,17 @@
         "hier": {
           "t_80": 49.92675424386386,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             46.08179756512297,
             53.11502513187228
           ],
           "t_80_X": 49.92675424386386,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 550.8744521130161,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 49.06470937923834,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9761,14 +10031,17 @@
         "bposd": {
           "t_80": 57.987359510083124,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             48.454412625885944,
             66.34652513062517
           ],
           "t_80_X": 57.987359510083124,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 536.081437182297,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 52.885100418823804,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9868,6 +10141,7 @@
     "v21_4s_C3_RX3__b5.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         15.848931924611133,
         20.511621788255646,
@@ -9902,14 +10176,17 @@
         "uf": {
           "t_80": 168.23641296003356,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             146.08310795054223,
             214.3877665973507
           ],
           "t_80_X": 168.23641296003356,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 7151.547046592813,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 152.5316611564791,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -9981,14 +10258,17 @@
         "cool": {
           "t_80": 156.957408014689,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             142.75279342254186,
             212.4222477388697
           ],
           "t_80_X": 156.957408014689,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6705.018801628409,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 147.50271017597595,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10060,14 +10340,17 @@
         "hier": {
           "t_80": 174.92200409398438,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             150.3834347961358,
             210.81215712375248
           ],
           "t_80_X": 174.92200409398438,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 7125.248247522667,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 156.51645397607808,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10139,14 +10422,17 @@
         "bposd": {
           "t_80": 185.239386228001,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             157.90649727284293,
             216.61074697035562
           ],
           "t_80_X": 185.239386228001,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6767.059576741911,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 166.1881296024266,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10246,6 +10532,7 @@
     "v21_4s_C3_RX3__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         39.810717055349734,
         52.48074602497726,
@@ -10280,14 +10567,17 @@
         "uf": {
           "t_80": 769.8391619294356,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             717.0987201136227,
             870.4918429887948
           ],
           "t_80_X": 769.8391619294356,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 39810.71705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 755.788013680452,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10359,14 +10649,17 @@
         "cool": {
           "t_80": 793.7656622349806,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             727.9769812340852,
             901.7308397690495
           ],
           "t_80_X": 793.7656622349806,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 39810.71705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 780.8568573885999,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10438,14 +10731,17 @@
         "hier": {
           "t_80": 780.8568573885999,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             718.369402390555,
             896.5436286813961
           ],
           "t_80_X": 780.8568573885999,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 39810.71705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 765.5966069112561,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10517,14 +10813,17 @@
         "bposd": {
           "t_80": 769.8391619294356,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             715.1547046592821,
             898.6694950475257
           ],
           "t_80_X": 769.8391619294356,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 39810.71705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 765.5966069112561,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10624,6 +10923,7 @@
     "v21_4s_C3_RX3__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         134.2764961137864,
@@ -10658,14 +10958,17 @@
         "uf": {
           "t_80": 5388.78565130216,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4713.126440943321,
             6390.766370415426
           ],
           "t_80_X": 5388.78565130216,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 5028.232891714583,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10737,14 +11040,17 @@
         "cool": {
           "t_80": 5473.183386282086,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4735.320401955761,
             6474.407045688151
           ],
           "t_80_X": 5473.183386282086,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 5064.462192159781,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10816,14 +11122,17 @@
         "hier": {
           "t_80": 5056.176458299656,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4312.636528942624,
             6317.326647006781
           ],
           "t_80_X": 5056.176458299656,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 4704.715143634267,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -10895,14 +11204,17 @@
         "bposd": {
           "t_80": 5114.462515963049,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4312.636528942624,
             6474.407045688151
           ],
           "t_80_X": 5114.462515963049,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 4697.609617902512,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11002,6 +11314,7 @@
     "v21_4s_C3_RX3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         413.68204023885073,
@@ -11041,14 +11354,17 @@
         "uf": {
           "t_80": 41474.17709487635,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             27908.772835877644,
             44847.59210174455
           ],
           "t_80_X": 41474.17709487635,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 28721.36844159052,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11130,14 +11446,17 @@
         "cool": {
           "t_80": 41474.17709487635,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             27908.772835877644,
             44847.59210174455
           ],
           "t_80_X": 41474.17709487635,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 28721.36844159052,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11219,14 +11538,17 @@
         "hier": {
           "t_80": 40572.82933052166,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             28420.80426538487,
             44704.98930602902
           ],
           "t_80_X": 40572.82933052166,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 29892.040056464415,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11308,14 +11630,17 @@
         "bposd": {
           "t_80": 42331.793280882026,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             28036.20960750993,
             48047.0432206058
           ],
           "t_80_X": 42331.793280882026,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 29933.248157544742,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11425,6 +11750,7 @@
     "v21_4s_C3_RX3__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1000.0,
         1338.6488420699927,
@@ -11464,14 +11790,17 @@
         "uf": {
           "t_80": 252957.53413586007,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             188335.99608608804,
             450470.82268765726
           ],
           "t_80_X": 252957.53413586007,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 187787.4941251781,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11553,14 +11882,17 @@
         "cool": {
           "t_80": 252957.53413586007,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             188335.99608608804,
             450470.82268765726
           ],
           "t_80_X": 252957.53413586007,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 187787.4941251781,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11642,14 +11974,17 @@
         "hier": {
           "t_80": 372677.637167767,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             189437.81098833485,
             560617.5210114648
           ],
           "t_80_X": 372677.637167767,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 197004.51995725586,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11731,14 +12066,17 @@
         "bposd": {
           "t_80": 368048.25408521853,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             181253.21317427084,
             498884.4874600117
           ],
           "t_80_X": 368048.25408521853,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 196185.39202938083,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11848,6 +12186,7 @@
     "v21_4s_C3_RZ3ZX__b6.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         459.27093879935035,
@@ -11886,14 +12225,17 @@
         "uf": {
           "t_80": 478546.6248403586,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             373962.0968073536,
             876885.1963930702
           ],
           "t_80_X": 5370317.963702532,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1148457.5377376198,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 402111.7883328051,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -11973,14 +12315,17 @@
         "cool": {
           "t_80": 478546.6248403586,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             373962.0968073536,
             876885.1963930702
           ],
           "t_80_X": 5370317.963702532,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1148457.5377376198,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 402111.7883328051,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12060,14 +12405,17 @@
         "hier": {
           "t_80": 467870.14906918455,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             373962.0968073536,
             833663.694104576
           ],
           "t_80_X": 5370317.963702532,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1145603.898195166,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 418006.434675072,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12147,14 +12495,17 @@
         "bposd": {
           "t_80": 467870.14906918455,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             373962.0968073536,
             761236.4316857319
           ],
           "t_80_X": 5370317.963702532,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1079203.7562865592,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 418006.434675072,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12262,6 +12613,7 @@
     "v21_4s_C3_RZ3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         125.89254117941675,
@@ -12301,14 +12653,17 @@
         "uf": {
           "t_80": 1726.4056837418598,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1455.645345514297,
             1967.1893015298097
           ],
           "t_80_X": 1726.4056837418598,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1374.6173406373784,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12390,14 +12745,17 @@
         "cool": {
           "t_80": 1707.2915557159185,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1405.0177897142644,
             1964.867789993466
           ],
           "t_80_X": 1707.2915557159185,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1374.6173406373784,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12479,14 +12837,17 @@
         "hier": {
           "t_80": 1791.980722375334,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1465.5379171571374,
             2089.296130854039
           ],
           "t_80_X": 1791.980722375334,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1356.1498876114977,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12568,14 +12929,17 @@
         "bposd": {
           "t_80": 1798.8709151287874,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1471.0215925705666,
             2106.863326793859
           ],
           "t_80_X": 1798.8709151287874,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1437.1430533563912,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12685,6 +13049,7 @@
     "v21_4s_R3ZX_R3ZX__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         43.354785017460166,
@@ -12721,14 +13086,17 @@
         "uf": {
           "t_80": 851.4680378085017,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             732.6370692488147,
             1034.4655907570002
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 851.4680378085017,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 757.7155025697002,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12804,14 +13172,17 @@
         "cool": {
           "t_80": 876.2464321163604,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             759.1659139782962,
             1056.4570651777167
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 876.2464321163604,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 781.2582433745416,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12887,14 +13258,17 @@
         "hier": {
           "t_80": 803.993477054508,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             670.684884407692,
             954.9925860214349
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 803.993477054508,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 711.375273244443,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -12970,14 +13344,17 @@
         "bposd": {
           "t_80": 816.9636417070624,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             738.0422601788175,
             892.8231285029384
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 816.9636417070624,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 734.1798639857064,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13081,6 +13458,7 @@
     "v21_4s_R3ZX_R3ZX__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         143.59617019622144,
@@ -13118,14 +13496,17 @@
         "uf": {
           "t_80": 5754.399373371572,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4725.463842395997,
             8085.6378504408485
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 5754.399373371572,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5317.58310236006,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13203,14 +13584,17 @@
         "cool": {
           "t_80": 5671.713511296795,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4725.463842395997,
             7969.454059099933
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 5671.713511296795,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5317.58310236006,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13288,14 +13672,17 @@
         "hier": {
           "t_80": 6356.444885300114,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4954.746725807798,
             8081.138079679651
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6356.444885300114,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5712.906849875061,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13373,14 +13760,17 @@
         "bposd": {
           "t_80": 6236.208615687012,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4943.106869868354,
             7954.291523410564
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6236.208615687012,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5607.580414272594,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13486,6 +13876,7 @@
     "v21_4s_R3ZX_R3ZX__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         460.6099691596662,
@@ -13525,14 +13916,17 @@
         "uf": {
           "t_80": 72666.34782821588,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             55907.061566825745,
             108920.87238858575
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 72666.34782821588,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 61572.79793992533,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13614,14 +14008,17 @@
         "cool": {
           "t_80": 71121.35136533296,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             55907.061566825745,
             108920.87238858575
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 71121.35136533296,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 61543.11683230982,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13703,14 +14100,17 @@
         "hier": {
           "t_80": 75635.77700000255,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             60048.20089075465,
             101669.192676647
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 75635.77700000255,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 66680.67692136232,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13792,14 +14192,17 @@
         "bposd": {
           "t_80": 86194.88240237547,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             67855.23100435003,
             113389.8658849431
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 86194.88240237547,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 70361.2154974391,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -13909,6 +14312,7 @@
     "v21_4s_R3ZX_R3ZX__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1584.893192461114,
         2313.586355173955,
@@ -13946,14 +14350,17 @@
         "uf": {
           "t_80": 1485066.945642531,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             973112.9795846822,
             1914255.925021086
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 1485066.945642531,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1034574.821516918,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14031,14 +14438,17 @@
         "cool": {
           "t_80": 1485066.945642531,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             973112.9795846822,
             1914255.925021086
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 1485066.945642531,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1034574.821516918,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14116,14 +14526,17 @@
         "hier": {
           "t_80": 1491322.0135574117,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             912010.8393559096,
             2043977.8750023972
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 1491322.0135574117,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1034574.821516918,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14201,14 +14614,17 @@
         "bposd": {
           "t_80": 1563533.327406436,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             912010.8393559096,
             2154649.452648832
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 1563533.327406436,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1045063.9267764246,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14314,6 +14730,7 @@
     "v21_4s_R3ZX_R3__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         43.354785017460166,
@@ -14350,14 +14767,17 @@
         "uf": {
           "t_80": 1452.3239258408835,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1010.0948106195689,
             1609.0439296199122
           ],
           "t_80_X": 1452.3239258408835,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1122.1247779799335,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14433,14 +14853,17 @@
         "cool": {
           "t_80": 1462.1771744567184,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             967.9947811832058,
             1655.1447424499047
           ],
           "t_80_X": 1462.1771744567184,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1083.4648210745092,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14516,14 +14939,17 @@
         "hier": {
           "t_80": 1511.2161958915913,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1272.2695251256077,
             1795.0397660429553
           ],
           "t_80_X": 1511.2161958915913,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1384.8386532677762,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14599,14 +15025,17 @@
         "bposd": {
           "t_80": 1650.1782711003016,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1351.2656620313678,
             1997.3576645763728
           ],
           "t_80_X": 1650.1782711003016,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1462.1771744567184,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14710,6 +15139,7 @@
     "v21_4s_R3ZX_R3__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         143.59617019622144,
@@ -14747,14 +15177,17 @@
         "uf": {
           "t_80": 16235.893372661436,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13357.164843242837,
             18855.088336632365
           ],
           "t_80_X": 16235.893372661436,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 14116.085679792142,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14832,14 +15265,17 @@
         "cool": {
           "t_80": 16235.893372661436,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13357.164843242837,
             18855.088336632365
           ],
           "t_80_X": 16235.893372661436,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 14116.085679792142,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -14917,14 +15353,17 @@
         "hier": {
           "t_80": 14507.323702499798,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12176.156013207228,
             17942.276744608764
           ],
           "t_80_X": 14507.323702499798,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 12755.993395563099,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15002,14 +15441,17 @@
         "bposd": {
           "t_80": 15102.457388634415,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             12822.100709606126,
             18170.424746434084
           ],
           "t_80_X": 15102.457388634415,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 13146.48117320528,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15115,6 +15557,7 @@
     "v21_4s_R3ZX_R3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         460.6099691596662,
@@ -15154,14 +15597,17 @@
         "uf": {
           "t_80": 329531.8798904315,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             269121.7002797304,
             493363.1027171961
           ],
           "t_80_X": 329531.8798904315,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 267259.6118507713,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15243,14 +15689,17 @@
         "cool": {
           "t_80": 329531.8798904315,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             269121.7002797304,
             493363.1027171961
           ],
           "t_80_X": 329531.8798904315,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 267259.6118507713,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15332,14 +15781,17 @@
         "hier": {
           "t_80": 321744.4847648654,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             269121.7002797304,
             392644.93539960013
           ],
           "t_80_X": 321744.4847648654,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 266367.65139410715,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15421,14 +15873,17 @@
         "bposd": {
           "t_80": 318633.6706646568,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             269566.9635326555,
             383471.7128552594
           ],
           "t_80_X": 318633.6706646568,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 267259.6118507713,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15538,6 +15993,7 @@
     "v21_4s_R3ZX_R3__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1584.893192461114,
         2313.586355173955,
@@ -15569,20 +16025,23 @@
         43222938.17836821,
         63095734.448019296
       ],
-      "capped_pre_t80_X": 0,
+      "capped_pre_t80_X": 64,
       "capped_pre_t80_Z": 0,
       "decoders": {
         "uf": {
           "t_80": 9770618.986178396,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             8059084.590652487,
             10061591.167507673
           ],
           "t_80_X": 9770618.986178396,
           "t_80_X_crossed": true,
+          "t_80_X_status": "lower_bound_flip_cap",
           "t_80_Z": 63095734.448019296,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 9574120.761959225,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15660,14 +16119,17 @@
         "cool": {
           "t_80": 9770618.986178396,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             8059084.590652487,
             10061591.167507673
           ],
           "t_80_X": 9770618.986178396,
           "t_80_X_crossed": true,
+          "t_80_X_status": "lower_bound_flip_cap",
           "t_80_Z": 63095734.448019296,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 9574120.761959225,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15745,14 +16207,17 @@
         "hier": {
           "t_80": 9770618.986178396,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             8059084.590652487,
             10061591.167507673
           ],
           "t_80_X": 9770618.986178396,
           "t_80_X_crossed": true,
+          "t_80_X_status": "lower_bound_flip_cap",
           "t_80_Z": 63095734.448019296,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 9574120.761959225,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15830,14 +16295,17 @@
         "bposd": {
           "t_80": 9770618.986178396,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             8059084.590652487,
             10061591.167507673
           ],
           "t_80_X": 9770618.986178396,
           "t_80_X_crossed": true,
+          "t_80_X_status": "lower_bound_flip_cap",
           "t_80_Z": 63095734.448019296,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 9574120.761959225,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -15943,6 +16411,7 @@
     "v21_4s_R3_R3ZX__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         43.354785017460166,
@@ -15979,14 +16448,17 @@
         "uf": {
           "t_80": 5535.93373762676,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4774.071168640476,
             6442.791455928553
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 5535.93373762676,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 4667.6741364132495,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16062,14 +16534,17 @@
         "cool": {
           "t_80": 5490.055307095011,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             4774.071168640476,
             6302.044732063374
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 5490.055307095011,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 4667.6741364132495,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16145,14 +16620,17 @@
         "hier": {
           "t_80": 5684.811247202454,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             5161.637778557674,
             6504.069677761004
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 5684.811247202454,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5117.2547410352645,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16228,14 +16706,17 @@
         "bposd": {
           "t_80": 6162.604684960389,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             5444.871744983307,
             7320.011856662281
           ],
           "t_80_X": 158489.3192461114,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6162.604684960389,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 5535.93373762676,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16339,6 +16820,7 @@
     "v21_4s_R3_R3ZX__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         143.59617019622144,
@@ -16376,14 +16858,17 @@
         "uf": {
           "t_80": 102531.46030432642,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             66693.21180818189,
             147425.0991632197
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 102531.46030432642,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 73101.88426606766,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16461,14 +16946,17 @@
         "cool": {
           "t_80": 107859.18710757067,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             66693.21180818189,
             147482.16210903047
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 107859.18710757067,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 73957.05206894972,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16546,14 +17034,17 @@
         "hier": {
           "t_80": 101546.89924330806,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             72443.59600749906,
             144069.29420539972
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 101546.89924330806,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 76484.14718498432,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16631,14 +17122,17 @@
         "bposd": {
           "t_80": 95768.8979374032,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             76761.39473280167,
             143491.24270925205
           ],
           "t_80_X": 2511886.4315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 95768.8979374032,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 80167.8063387679,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16744,6 +17238,7 @@
     "v21_4s_R3_R3ZX__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         460.6099691596662,
@@ -16778,19 +17273,22 @@
         25118864.315095823
       ],
       "capped_pre_t80_X": 0,
-      "capped_pre_t80_Z": 0,
+      "capped_pre_t80_Z": 19,
       "decoders": {
         "uf": {
           "t_80": 6486344.335482388,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             5682071.137944929,
             7640082.341092905
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6486344.335482388,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 5989792.32073189,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16872,14 +17370,17 @@
         "cool": {
           "t_80": 6486344.335482388,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             5682071.137944929,
             7640082.341092905
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6486344.335482388,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 5989792.32073189,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -16961,14 +17462,17 @@
         "hier": {
           "t_80": 6486344.335482388,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             5682071.137944929,
             7640082.341092905
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6486344.335482388,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 5989792.32073189,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17050,14 +17554,17 @@
         "bposd": {
           "t_80": 6486344.335482388,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             5682071.137944929,
             7640082.341092905
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 6486344.335482388,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 5989792.32073189,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17167,6 +17674,7 @@
     "v21_4s_R3_R3ZX__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1584.893192461114,
         2313.586355173955,
@@ -17199,19 +17707,22 @@
         63095734.448019296
       ],
       "capped_pre_t80_X": 0,
-      "capped_pre_t80_Z": 2,
+      "capped_pre_t80_Z": 64,
       "decoders": {
         "uf": {
           "t_80": 21554417.949746106,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             21079468.150158647,
             21877616.23949552
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21554417.949746106,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 21554417.949746106,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17289,14 +17800,17 @@
         "cool": {
           "t_80": 21554417.949746106,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             21079468.150158647,
             21877616.23949552
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21554417.949746106,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 21554417.949746106,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17374,14 +17888,17 @@
         "hier": {
           "t_80": 21554417.949746106,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             21079468.150158647,
             21877616.23949552
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21554417.949746106,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 21554417.949746106,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17459,14 +17976,17 @@
         "bposd": {
           "t_80": 21554417.949746106,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             21079468.150158647,
             21877616.23949552
           ],
           "t_80_X": 63095734.448019296,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 21554417.949746106,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 21554417.949746106,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17557,7 +18077,7 @@
         ]
       },
       "failure_anatomy_near_t80": {
-        "tot_uf_failures": 3,
+        "tot_uf_failures": 1,
         "frac_settled_wrong_basin_GQ": 0.0,
         "frac_excited_unrescued": 1.0,
         "frac_rescued_by_bposd": 0.0
@@ -17572,6 +18092,7 @@
     "v21_4s_R3_R3__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         43.354785017460166,
@@ -17608,14 +18129,17 @@
         "uf": {
           "t_80": 326.6435403507435,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             286.100435258135,
             390.5965428599857
           ],
           "t_80_X": 326.6435403507435,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 308.9520402462149,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17691,14 +18215,17 @@
         "cool": {
           "t_80": 339.5784885255759,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             303.1680998042584,
             400.6315045736582
           ],
           "t_80_X": 339.5784885255759,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 325.2721749145294,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17774,14 +18301,17 @@
         "hier": {
           "t_80": 349.9234632293732,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             311.9905316337,
             413.85847379649874
           ],
           "t_80_X": 349.9234632293732,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 316.4975630209684,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17857,14 +18387,17 @@
         "bposd": {
           "t_80": 332.76303467896514,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             310.3169910681611,
             370.5858979237339
           ],
           "t_80_X": 332.76303467896514,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 158489.3192461114,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 323.7119486932414,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -17968,6 +18501,7 @@
     "v21_4s_R3_R3__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         143.59617019622144,
@@ -18005,14 +18539,17 @@
         "uf": {
           "t_80": 1848.4733211168623,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1250.6703589804536,
             2061.138344811056
           ],
           "t_80_X": 1848.4733211168623,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1495.0057297664907,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18090,14 +18627,17 @@
         "cool": {
           "t_80": 1908.5972147346604,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1250.6703589804536,
             2150.658369818121
           ],
           "t_80_X": 1908.5972147346604,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1495.0057297664907,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18175,14 +18715,17 @@
         "hier": {
           "t_80": 1954.29000549006,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1165.4031576586922,
             2246.0973291663454
           ],
           "t_80_X": 1954.29000549006,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1454.9803995462103,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18260,14 +18803,17 @@
         "bposd": {
           "t_80": 2328.857187663036,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1165.4031576586922,
             2780.627779065786
           ],
           "t_80_X": 2328.857187663036,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 2511886.4315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1454.9803995462103,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18373,6 +18919,7 @@
     "v21_4s_R3_R3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         460.6099691596662,
@@ -18412,14 +18959,17 @@
         "uf": {
           "t_80": 11831.114053217576,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             9998.652753825452,
             14655.478409559128
           ],
           "t_80_X": 11831.114053217576,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 11076.623840041357,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18501,14 +19051,17 @@
         "cool": {
           "t_80": 11831.114053217576,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             9998.652753825452,
             14655.478409559128
           ],
           "t_80_X": 11831.114053217576,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 11076.623840041357,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18590,14 +19143,17 @@
         "hier": {
           "t_80": 11076.623840041357,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             9771.538848109349,
             13190.664266650543
           ],
           "t_80_X": 11076.623840041357,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 10328.30336207071,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18679,14 +19235,17 @@
         "bposd": {
           "t_80": 11095.153967936092,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             9977.851522393876,
             12847.935075928724
           ],
           "t_80_X": 11095.153967936092,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 25118864.315095823,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 10612.203160802124,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18796,6 +19355,7 @@
     "v21_4s_R3_R3__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1000.0,
         1338.6488420699927,
@@ -18835,14 +19395,17 @@
         "uf": {
           "t_80": 187787.4941251781,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             100307.48310822913,
             230735.65709959535
           ],
           "t_80_X": 187787.4941251781,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 126667.92803859143,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -18924,14 +19487,17 @@
         "cool": {
           "t_80": 187787.4941251781,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             100307.48310822913,
             230735.65709959535
           ],
           "t_80_X": 187787.4941251781,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 126667.92803859143,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19013,14 +19579,17 @@
         "hier": {
           "t_80": 188964.8174981454,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             100307.48310822913,
             239221.38475120507
           ],
           "t_80_X": 188964.8174981454,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 138250.4859957069,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19102,14 +19671,17 @@
         "bposd": {
           "t_80": 194631.04803667977,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             100307.48310822913,
             225666.2783580541
           ],
           "t_80_X": 194631.04803667977,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 138250.4859957069,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19219,6 +19791,7 @@
     "v21_4s_RX3_R3ZX__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         251.18864315095797,
         350.61265399691274,
@@ -19257,14 +19830,17 @@
         "uf": {
           "t_80": 33060.57059535756,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             24488.687952018252,
             46959.57285746803
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 33060.57059535756,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 29162.69032847878,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19344,14 +19920,17 @@
         "cool": {
           "t_80": 31273.206589766687,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             23685.510990477393,
             45636.291428624376
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 31273.206589766687,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 27805.962391851805,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19431,14 +20010,17 @@
         "hier": {
           "t_80": 31273.206589766687,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             22404.993775074247,
             44774.88537938651
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 31273.206589766687,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 27805.962391851805,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19518,14 +20100,17 @@
         "bposd": {
           "t_80": 30585.616682124524,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             22404.993775074247,
             48783.826456876435
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 30585.616682124524,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 29582.47340545179,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19633,6 +20218,7 @@
     "v21_4s_RX3_R3ZX__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         630.957344480193,
         909.1189064728836,
@@ -19671,14 +20257,17 @@
         "uf": {
           "t_80": 687996.4651697775,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             380038.4920636574,
             964518.0175318876
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 687996.4651697775,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 411904.21703594754,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19758,14 +20347,17 @@
         "cool": {
           "t_80": 687996.4651697775,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             380038.4920636574,
             964518.0175318876
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 687996.4651697775,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 411904.21703594754,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19845,14 +20437,17 @@
         "hier": {
           "t_80": 712142.7377266699,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             374164.7586547555,
             960355.3097822476
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 712142.7377266699,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 402663.7453089452,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -19932,14 +20527,17 @@
         "bposd": {
           "t_80": 705813.0033026937,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             381186.8735415429,
             943365.0947193549
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 705813.0033026937,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 411904.21703594754,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20047,6 +20645,7 @@
     "v21_4s_RX3_RX3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         413.68204023885073,
@@ -20086,14 +20685,17 @@
         "uf": {
           "t_80": 52254.65683490876,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             44565.62483975033,
             58583.83227884596
           ],
           "t_80_X": 52254.65683490876,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 41820.46803120108,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20175,14 +20777,17 @@
         "cool": {
           "t_80": 52254.65683490876,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             44565.62483975033,
             58583.83227884596
           ],
           "t_80_X": 52254.65683490876,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 41820.46803120108,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20264,14 +20869,17 @@
         "hier": {
           "t_80": 54325.03314924336,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             42461.95639463121,
             62015.464365378604
           ],
           "t_80_X": 54325.03314924336,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 43800.74339316414,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20353,14 +20961,17 @@
         "bposd": {
           "t_80": 52279.72968027128,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             41262.50173082258,
             59833.50503108216
           ],
           "t_80_X": 52279.72968027128,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 42234.43285805918,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20470,6 +21081,7 @@
     "v21_4s_RX3_RX3__b7.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         1000.0,
         1338.6488420699927,
@@ -20509,14 +21121,17 @@
         "uf": {
           "t_80": 1083760.5378610948,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             716800.7540241039,
             1607215.3592752467
           ],
           "t_80_X": 1083760.5378610948,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 648634.4335482374,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20598,14 +21213,17 @@
         "cool": {
           "t_80": 1083760.5378610948,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             716800.7540241039,
             1639834.4276265344
           ],
           "t_80_X": 1083760.5378610948,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 648634.4335482374,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20687,14 +21305,17 @@
         "hier": {
           "t_80": 1162340.400787285,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             813142.5112648165,
             1748504.1469432204
           ],
           "t_80_X": 1162340.400787285,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 697696.6965138204,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20776,14 +21397,17 @@
         "bposd": {
           "t_80": 1085869.8574967012,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             813142.5112648165,
             1673657.803088503
           ],
           "t_80_X": 1085869.8574967012,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 6309573.444801917,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 697696.6965138204,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -20893,6 +21517,7 @@
     "v21_4s_RZ3_R3ZX__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         251.18864315095797,
         350.61265399691274,
@@ -20931,14 +21556,17 @@
         "uf": {
           "t_80": 289071.4385351937,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             140638.24823735707,
             383525.37350400107
           ],
           "t_80_X": 2825104.277838273,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 297827.9946144197,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 162052.2899560132,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21018,14 +21646,17 @@
         "cool": {
           "t_80": 289071.4385351937,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             140638.24823735707,
             383525.37350400107
           ],
           "t_80_X": 2825104.277838273,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 297827.9946144197,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 162052.2899560132,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21105,14 +21736,17 @@
         "hier": {
           "t_80": 299306.2152156026,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             194675.0723751183,
             393081.63935764786
           ],
           "t_80_X": 2825104.277838273,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 306504.4481531137,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 191455.99310312717,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21192,14 +21826,17 @@
         "bposd": {
           "t_80": 289071.4385351937,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             194675.0723751183,
             383306.5912496296
           ],
           "t_80_X": 2825104.277838273,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 297827.9946144197,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 191455.99310312717,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21307,6 +21944,7 @@
     "v21_4s_RZ3_R3ZX__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         630.957344480193,
         909.1189064728836,
@@ -21345,14 +21983,17 @@
         "uf": {
           "t_80": 7385235.988724119,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             6011829.541142428,
             8539423.87652978
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 8129022.285775245,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 6309044.382481942,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21432,14 +22073,17 @@
         "cool": {
           "t_80": 7385235.988724119,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             6011829.541142428,
             8539423.87652978
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 8129022.285775245,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 6309044.382481942,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21519,14 +22163,17 @@
         "hier": {
           "t_80": 7385235.988724119,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             6011829.541142428,
             8539423.87652978
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 8129022.285775245,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 6309044.382481942,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21606,14 +22253,17 @@
         "bposd": {
           "t_80": 7385235.988724119,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             6011829.541142428,
             8539423.87652978
           ],
           "t_80_X": 25118864.315095823,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 8129022.285775245,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 6309044.382481942,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21721,6 +22371,7 @@
     "v21_L3_C3ZX__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -21765,14 +22416,17 @@
         "uf": {
           "t_80": 3744.3606471943904,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1976.818134772732,
             4461.266656208681
           ],
           "t_80_X": 285759.05433749495,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3748.821282856407,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1674.9428760264382,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21864,14 +22518,17 @@
         "cool": {
           "t_80": 3695.6123123246994,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             1976.818134772732,
             4434.790923431009
           ],
           "t_80_X": 285759.05433749495,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3698.281797802663,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1633.393823772218,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -21963,14 +22620,17 @@
         "hier": {
           "t_80": 3531.83169791957,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2021.156766960755,
             4385.306977749856
           ],
           "t_80_X": 285759.05433749495,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3531.83169791957,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1829.784734295414,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22062,14 +22722,17 @@
         "bposd": {
           "t_80": 3404.081897010009,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2282.353288634337,
             4494.966702194557
           ],
           "t_80_X": 285759.05433749495,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 3404.081897010009,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1895.4634527333144,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22189,6 +22852,7 @@
     "v21_L3_C3_full__b6.50": {
       "n_X": 512,
       "n_Z": 512,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         39.810717055349734,
@@ -22233,14 +22897,17 @@
         "uf": {
           "t_80": 3503.02763612003,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2847.4272322187962,
             4242.768196125867
           ],
           "t_80_X": 3587.0451413017227,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1645.2815032509018,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22332,14 +22999,17 @@
         "cool": {
           "t_80": 3503.02763612003,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2847.4272322187962,
             4242.768196125867
           ],
           "t_80_X": 3587.0451413017227,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1641.6663958996587,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22431,14 +23101,17 @@
         "hier": {
           "t_80": 3526.740409215702,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2948.992007032252,
             4209.266120291768
           ],
           "t_80_X": 3600.5068073568723,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1829.5476793986995,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22530,14 +23203,17 @@
         "bposd": {
           "t_80": 3608.631366182968,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2852.9042533325614,
             4472.833786152894
           ],
           "t_80_X": 3780.0713730181124,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 2404.7676005228027,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22657,6 +23333,7 @@
     "v21_L3_C3_pruneBoth__b6.50": {
       "n_X": 512,
       "n_Z": 512,
+      "sectors_identical": false,
       "t_grid": [
         6.309573444801933,
         7.943282347242816,
@@ -22700,14 +23377,17 @@
         "uf": {
           "t_80": 97.98525209012033,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             81.01206640866566,
             121.36354332901804
           ],
           "t_80_X": 497.3552042191398,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 152.66869735746866,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 66.29524173168507,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22797,14 +23477,17 @@
         "cool": {
           "t_80": 97.98525209012033,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             81.01206640866566,
             121.36354332901804
           ],
           "t_80_X": 497.3552042191398,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 152.66869735746866,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 65.89209164827086,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22894,14 +23577,17 @@
         "hier": {
           "t_80": 97.16780900658776,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             81.9288237116595,
             124.0117199862794
           ],
           "t_80_X": 509.3308710571952,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 153.00509129585527,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 66.69970396197579,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -22991,14 +23677,17 @@
         "bposd": {
           "t_80": 97.70062244566049,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             84.70708327671156,
             131.050764228771
           ],
           "t_80_X": 486.4072056914619,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 155.27842277894288,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 65.22575738448222,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23116,6 +23805,7 @@
     "v21_L3_C3_pruneX__b6.50": {
       "n_X": 512,
       "n_Z": 512,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         39.810717055349734,
@@ -23160,14 +23850,17 @@
         "uf": {
           "t_80": 3959.477228857249,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3153.386285803998,
             4725.85955872795
           ],
           "t_80_X": 3997.0458533719443,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1540.3487043799394,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23259,14 +23952,17 @@
         "cool": {
           "t_80": 3959.477228857249,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3153.386285803998,
             4725.85955872795
           ],
           "t_80_X": 3997.0458533719443,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1523.551513219341,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23358,14 +24054,17 @@
         "hier": {
           "t_80": 4004.9941760274264,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3125.411560047667,
             4786.300923226385
           ],
           "t_80_X": 4037.262208735321,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1760.817256261361,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23457,14 +24156,17 @@
         "bposd": {
           "t_80": 4076.1934448694346,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3312.3599994647952,
             4737.476573811933
           ],
           "t_80_X": 4127.758550640447,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 100000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 2663.4243310225525,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23584,6 +24286,7 @@
     "v21_L3_C3_pruneZ__b6.50": {
       "n_X": 512,
       "n_Z": 512,
+      "sectors_identical": false,
       "t_grid": [
         6.309573444801933,
         7.943282347242816,
@@ -23627,14 +24330,17 @@
         "uf": {
           "t_80": 127.37630319775383,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             97.45199384993533,
             149.0931010833614
           ],
           "t_80_X": 483.8445820969065,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 173.3593893051898,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 72.00684649520464,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23724,14 +24430,17 @@
         "cool": {
           "t_80": 127.37630319775383,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             97.45199384993533,
             149.0931010833614
           ],
           "t_80_X": 478.6300923226385,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 173.3593893051898,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 72.00684649520464,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23821,14 +24530,17 @@
         "hier": {
           "t_80": 126.41650466186387,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             98.1244628260735,
             147.84017480463305
           ],
           "t_80_X": 468.302326986447,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 173.3593893051898,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 72.00684649520464,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -23918,14 +24630,17 @@
         "bposd": {
           "t_80": 129.04926714760646,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             109.59818096540049,
             150.05696027178556
           ],
           "t_80_X": 549.5408738576242,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 167.16982766094816,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 86.02122170231758,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24043,6 +24758,7 @@
     "v21_L3_R3ZX__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -24087,14 +24803,17 @@
         "uf": {
           "t_80": 42049.059974037395,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             32099.628042106902,
             61039.88380913776
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 42783.14704555992,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 34868.89999947455,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24186,14 +24905,17 @@
         "cool": {
           "t_80": 42049.059974037395,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             32099.628042106902,
             61039.88380913776
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 42783.14704555992,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 34868.89999947455,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24285,14 +25007,17 @@
         "hier": {
           "t_80": 41903.645688819706,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             31569.369709418777,
             61039.88380913776
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 42697.25940480344,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 34148.8361760485,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24384,14 +25109,17 @@
         "bposd": {
           "t_80": 42049.059974037395,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             32099.232181963216,
             59462.515282120235
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 42783.14704555992,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 28363.665366439294,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24511,6 +25239,7 @@
     "v21_L3_R3__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -24555,14 +25284,17 @@
         "uf": {
           "t_80": 34355.79478998743,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             20248.8330653056,
             48508.53757631485
           ],
           "t_80_X": 34355.79478998743,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 23248.771015016475,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24654,14 +25386,17 @@
         "cool": {
           "t_80": 34355.79478998743,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             20248.8330653056,
             48508.53757631485
           ],
           "t_80_X": 34355.79478998743,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 23248.771015016475,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24753,14 +25488,17 @@
         "hier": {
           "t_80": 34355.79478998743,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             20248.8330653056,
             48508.53757631485
           ],
           "t_80_X": 34355.79478998743,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 22615.177461083626,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24852,14 +25590,17 @@
         "bposd": {
           "t_80": 34388.495751226874,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             20296.84669430237,
             49107.8689596993
           ],
           "t_80_X": 34514.37393358557,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 20511.621788255667,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -24979,6 +25720,7 @@
     "v21_L3_RX3ZX__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -25023,14 +25765,17 @@
         "uf": {
           "t_80": 2669.930767129591,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2200.764333681531,
             5697.604609595009
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2669.930767129591,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1786.4875748520517,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25122,14 +25867,17 @@
         "cool": {
           "t_80": 2669.930767129591,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2200.764333681531,
             5697.604609595009
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2669.930767129591,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1786.4875748520517,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25221,14 +25969,17 @@
         "hier": {
           "t_80": 2713.9384876415893,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2208.0047330189013,
             5697.604609595009
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2713.9384876415893,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1717.5488220426503,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25320,14 +26071,17 @@
         "bposd": {
           "t_80": 2776.058229249715,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2216.1543259597206,
             5577.808972405084
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 2776.058229249715,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 1594.6547346709785,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25447,6 +26201,7 @@
     "v21_L3_RX3__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -25491,14 +26246,17 @@
         "uf": {
           "t_80": 47413.2291796977,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             36161.79253476278,
             64364.33338153694
           ],
           "t_80_X": 60298.664340678966,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 281578.8299710311,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 40602.785731110314,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25590,14 +26348,17 @@
         "cool": {
           "t_80": 47413.2291796977,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             36161.79253476278,
             64364.33338153694
           ],
           "t_80_X": 60298.664340678966,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 281578.8299710311,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 40602.785731110314,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25689,14 +26450,17 @@
         "hier": {
           "t_80": 47413.2291796977,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             36161.79253476278,
             64364.33338153694
           ],
           "t_80_X": 60298.664340678966,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 281578.8299710311,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 42365.99101051264,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25788,14 +26552,17 @@
         "bposd": {
           "t_80": 46231.04964798412,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             35936.57411978485,
             64341.02722253902
           ],
           "t_80_X": 60298.664340678966,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 281578.8299710311,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 34533.363166825264,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -25915,6 +26682,7 @@
     "v21_L3_RZ3ZX__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -25959,14 +26727,17 @@
         "uf": {
           "t_80": 28769.062801918837,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             21168.223511715085,
             39947.52925733472
           ],
           "t_80_X": 205116.21788255667,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 41721.85759047535,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 23412.640633787043,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26058,14 +26829,17 @@
         "cool": {
           "t_80": 28769.062801918837,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             21168.223511715085,
             39947.52925733472
           ],
           "t_80_X": 205116.21788255667,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 41721.85759047535,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 23412.640633787043,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26157,14 +26931,17 @@
         "hier": {
           "t_80": 28769.062801918837,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             21168.223511715085,
             39947.52925733472
           ],
           "t_80_X": 205116.21788255667,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 41721.85759047535,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 24590.73717564439,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26256,14 +27033,17 @@
         "bposd": {
           "t_80": 28826.917222742824,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             20588.37439488933,
             40367.21439002248
           ],
           "t_80_X": 205116.21788255667,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 42697.25940480344,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 21713.239367135237,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26383,6 +27163,7 @@
     "v21_L3_RZ3__b6.50": {
       "n_X": 256,
       "n_Z": 256,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -26427,14 +27208,17 @@
         "uf": {
           "t_80": 2825.3803674234705,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2029.0563940289317,
             3763.060344134961
           ],
           "t_80_X": 2825.3803674234705,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1088.4287379435941,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26526,14 +27310,17 @@
         "cool": {
           "t_80": 2825.3803674234705,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2029.0563940289317,
             3763.060344134961
           ],
           "t_80_X": 2825.3803674234705,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1088.4287379435941,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26625,14 +27412,17 @@
         "hier": {
           "t_80": 2766.9416454115126,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2066.331517564484,
             3763.060344134961
           ],
           "t_80_X": 2766.9416454115126,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1514.8290895344965,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26724,14 +27514,17 @@
         "bposd": {
           "t_80": 2910.7171180666082,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             2065.0965116605535,
             3924.973625005962
           ],
           "t_80_X": 2910.7171180666082,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1584893.1924611141,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 1846.977217581494,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26851,6 +27644,7 @@
     "v21_tor_3s_X3r2_Z3r2_X3r2__b6.50": {
       "n_X": 128,
       "n_Z": 128,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         131.82567385564073,
@@ -26895,14 +27689,17 @@
         "uf": {
           "t_80": 18706.821403658018,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13608.748304443821,
             23768.402866248784
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 18706.821403658018,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 13608.748304443821,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -26994,14 +27791,17 @@
         "cool": {
           "t_80": 18706.821403658018,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13608.748304443821,
             23768.402866248784
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 18706.821403658018,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 13608.748304443821,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27093,14 +27893,17 @@
         "hier": {
           "t_80": 19713.749365551765,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             14309.892249863164,
             24062.089250401197
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 19713.749365551765,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 14295.521400370344,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27192,14 +27995,17 @@
         "bposd": {
           "t_80": 19319.68317016926,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             13954.91748066246,
             23933.1575640539
           ],
           "t_80_X": 1584893.1924611141,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 19319.68317016926,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 14757.06533275896,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27319,6 +28125,7 @@
     "v21_tor_3s_X3r2_Z3r2_X3r2__b7.00": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         419.6209308723006,
@@ -27363,14 +28170,17 @@
         "uf": {
           "t_80": 162572.70019191824,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             116873.02520875806,
             286260.81589493435
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 162572.70019191824,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 139805.3559347648,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27462,14 +28272,17 @@
         "cool": {
           "t_80": 162572.70019191824,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             116873.02520875806,
             286260.81589493435
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 162572.70019191824,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 139805.3559347648,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27561,14 +28374,17 @@
         "hier": {
           "t_80": 162572.70019191824,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             116873.02520875806,
             286260.81589493435
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 162572.70019191824,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 139805.3559347648,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27660,14 +28476,17 @@
         "bposd": {
           "t_80": 162572.70019191824,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             116873.02520875806,
             286260.81589493435
           ],
           "t_80_X": 6309573.44480193,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 162572.70019191824,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 146554.78409559128,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27787,6 +28606,7 @@
     "v21_tor_4s_C3_RX3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         413.68204023885073,
@@ -27826,14 +28646,17 @@
         "uf": {
           "t_80": 28995.682347167294,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             24812.27961424352,
             32445.45330203829
           ],
           "t_80_X": 28995.682347167294,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 26709.555875589853,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -27915,14 +28738,17 @@
         "cool": {
           "t_80": 28995.682347167294,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             24812.27961424352,
             32445.45330203829
           ],
           "t_80_X": 28995.682347167294,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 26709.555875589853,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28004,14 +28830,17 @@
         "hier": {
           "t_80": 28227.126312643908,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             23683.421507761537,
             32391.662906532616
           ],
           "t_80_X": 28227.126312643908,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 26709.555875589853,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28093,14 +28922,17 @@
         "bposd": {
           "t_80": 27735.136206616007,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             23683.421507761537,
             32359.36569296281
           ],
           "t_80_X": 27735.136206616007,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 1000000.0,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 26464.681195432768,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28210,6 +29042,7 @@
     "v21_tor_4s_R3_R3ZX__b5.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         31.622776601683793,
         44.100594541767364,
@@ -28246,14 +29079,17 @@
         "uf": {
           "t_80": 4539.803308639198,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3084.6532337865683,
             5604.263136931434
           ],
           "t_80_X": 251188.6431509582,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 4539.803308639198,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3409.787173257391,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28329,14 +29165,17 @@
         "cool": {
           "t_80": 4580.246894095683,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3303.7893257746596,
             5629.171036476563
           ],
           "t_80_X": 251188.6431509582,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 4580.246894095683,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3596.879808729569,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28412,14 +29251,17 @@
         "hier": {
           "t_80": 4755.232075147267,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3234.754083925361,
             5445.026528424214
           ],
           "t_80_X": 251188.6431509582,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 4755.232075147267,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3776.688024056038,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28495,14 +29337,17 @@
         "bposd": {
           "t_80": 4279.155067615676,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             3677.524337734101,
             5199.333945489205
           ],
           "t_80_X": 251188.6431509582,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 4279.155067615676,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 3960.753163694701,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28606,6 +29451,7 @@
     "v21_tor_4s_R3_R3ZX__b6.00": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         100.0,
         145.97743028861672,
@@ -28643,14 +29489,17 @@
         "uf": {
           "t_80": 80273.35758993009,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             67580.50435030658,
             108437.26902958196
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 80273.35758993009,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 75767.07463627298,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28728,14 +29577,17 @@
         "cool": {
           "t_80": 80273.35758993009,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             67580.50435030658,
             108437.26902958196
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 80273.35758993009,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 75767.07463627298,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28813,14 +29665,17 @@
         "hier": {
           "t_80": 81161.6092187502,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             69965.01835135753,
             113687.91080623478
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 81161.6092187502,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 78417.96798742672,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -28898,14 +29753,17 @@
         "bposd": {
           "t_80": 80273.35758993009,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             66944.40496888339,
             108442.40136288501
           ],
           "t_80_X": 3981071.7055349695,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 80273.35758993009,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "measured",
           "t_80_nocross": 77293.47930169209,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29011,6 +29869,7 @@
     "v21_tor_4s_R3_R3ZX__b6.50": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         467.73514128719813,
@@ -29045,19 +29904,22 @@
         39810717.05534969
       ],
       "capped_pre_t80_X": 0,
-      "capped_pre_t80_Z": 0,
+      "capped_pre_t80_Z": 64,
       "decoders": {
         "uf": {
           "t_80": 12376999.819709867,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             4204499.311649103,
             12880449.952308422
           ],
           "t_80_X": 39810717.05534969,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 12376999.819709867,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 9727472.237769641,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29139,14 +30001,17 @@
         "cool": {
           "t_80": 12376999.819709867,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             4204499.311649103,
             12880449.952308422
           ],
           "t_80_X": 39810717.05534969,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 12376999.819709867,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 9727472.237769641,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29228,14 +30093,17 @@
         "hier": {
           "t_80": 12376999.819709867,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             4204499.311649103,
             12880449.952308422
           ],
           "t_80_X": 39810717.05534969,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 12376999.819709867,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 9727472.237769641,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29317,14 +30185,17 @@
         "bposd": {
           "t_80": 12376999.819709867,
           "t_80_crossed": true,
+          "t_80_status": "lower_bound_flip_cap",
           "t_80_ci95": [
             4204499.311649103,
             12880449.952308422
           ],
           "t_80_X": 39810717.05534969,
           "t_80_X_crossed": false,
+          "t_80_X_status": "lower_bound_grid_end",
           "t_80_Z": 12376999.819709867,
           "t_80_Z_crossed": true,
+          "t_80_Z_status": "lower_bound_flip_cap",
           "t_80_nocross": 9727472.237769641,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29434,6 +30305,7 @@
     "v21_tor_4s_R3_R3__b6.50": {
       "n_X": 96,
       "n_Z": 96,
+      "sectors_identical": false,
       "t_grid": [
         316.22776601683796,
         401.1745123088624,
@@ -29473,14 +30345,17 @@
         "uf": {
           "t_80": 10201.561843363645,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8433.347577642748,
             11827.173080430683
           ],
           "t_80_X": 10201.561843363645,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 8870.709014454715,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29562,14 +30437,17 @@
         "cool": {
           "t_80": 10201.561843363645,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8433.347577642748,
             11827.173080430683
           ],
           "t_80_X": 10201.561843363645,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 8870.709014454715,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29651,14 +30529,17 @@
         "hier": {
           "t_80": 11246.912939011514,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8460.144439379173,
             12108.061501036498
           ],
           "t_80_X": 11246.912939011514,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 9181.312339015456,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29740,14 +30621,17 @@
         "bposd": {
           "t_80": 11410.222615041805,
           "t_80_crossed": true,
+          "t_80_status": "measured",
           "t_80_ci95": [
             8595.411372673228,
             12452.881094029664
           ],
           "t_80_X": 11410.222615041805,
           "t_80_X_crossed": true,
+          "t_80_X_status": "measured",
           "t_80_Z": 398107.1705534969,
           "t_80_Z_crossed": false,
+          "t_80_Z_status": "lower_bound_grid_end",
           "t_80_nocross": 8882.709405190348,
           "t_80_nocross_crossed": true,
           "t_80_nocross_ci95": [
@@ -29859,6 +30743,7 @@
     "v21_3s_X3r2_Z3r2_X3r2": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "p_grid": [
         0.005,
         0.01,
@@ -30000,6 +30885,7 @@
     "v21_4s_C3_R3ZX": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "p_grid": [
         0.005,
         0.01,
@@ -30141,6 +31027,7 @@
     "v21_4s_C3_RX3": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "p_grid": [
         0.005,
         0.01,
@@ -30282,6 +31169,7 @@
     "v21_4s_R3_R3ZX": {
       "n_X": 64,
       "n_Z": 64,
+      "sectors_identical": false,
       "p_grid": [
         0.005,
         0.01,

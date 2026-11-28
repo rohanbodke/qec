@@ -1,0 +1,87 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Research code and manuscript for an MIT 6.S980 (Quantum Error Correction) project on finite welded ("sheaf") CSS quantum memories under thermal Glauber dynamics. Everything lives under `gemini/`; all paths below are relative to it. There is no package, build system, test runner, or linter — just standalone scripts, C++ engines, raw cluster logs, and a REVTeX paper.
+
+## The repo is a versioned lab notebook
+
+Files carry a campaign suffix (`v2` … `v24b` for simulation campaigns; the figure script is `render_v26_*` and writes `fig_v26_*` … `fig_v29_*`). Old versions are kept as a historical record, not as live code. **Only the latest generation feeds the current paper**; do not "fix" or refactor superseded versions unless asked.
+
+Current pipeline (see `README.md` for the scientific claims each step backs):
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| Geometry / algebra checks | `src/verify_3d_local_embeddings_and_L3.py`, `verify_3d_color_welded_algebra.py`, `verify_3d_extensionA_and_regimes.py`, `verify_3d_v24_degree3_balanced.py` | (build codes in memory) | `verified_3d_local_L3_geometry.json`, `verified_3d_color_welded_geometry.json`, `verified_v23_extensionA.json`, `verified_v24_degree3_balanced.json` |
+| Exact quotients | `src/verify_local_quotients_and_algebra.py` | (builds codes in memory) | `local_quotient_and_pruning_data.json` |
+| Benchmarks parse (toric, Michnicki, Haah) | `src/parse_v20_benchmarks.py` | `cluster_v20_results.txt`, `v20_code_specs.json` | `parsed_v20_benchmarks.json` |
+| Surface parse | `src/parse_v21_3d_local.py` | `cluster_v21_results.txt`, `v21_code_specs.json` | `parsed_v21_3d_local.json` |
+| Color-code parses | `src/parse_v22_color_welded.py`, `parse_v23_extensionA.py`, `parse_v24_degree3_balanced.py`, `parse_v24b_xxz_clincher.py` | matching `cluster_vNN_results.txt`, `vNN_code_specs.json` | matching `parsed_vNN_*.json` |
+| Figures | `src/render_v26_3d_local_figures.py` | the JSONs above plus `parsed_v17/v18/v19*.json`, `reanalyzed_v16_v17_suiteA.json`, `frozen_interface_predictions.json` | `figures/fig_v26_1..7_*`, `fig_v27_8_*`, `fig_v28_9_*`, `fig_v29_3_*`, `fig_v29_4_*` (`.pdf` and `.png`) |
+| Paper | `paper/main.tex` | `figures/fig_v26_1_frontier`, `fig_v26_5_welding_order`, `fig_v29_3_benchmarks_and_color`, `fig_v29_4_scaling_and_boundaries` | `paper/main.pdf` |
+| Summary | `proposal_improved.tex` | `paper/references.bib` | `proposal_improved.pdf` (2 pages) |
+
+`parse_v22`, `v23`, `v24` and `v24b` import `eval_thermal_arm`, `eval_iid_arm` and helpers from `parse_v21_3d_local.py`, so a change there re-flows through all five surface and color JSONs; `parse_v20_benchmarks.py` has its own copy of the evaluation. Two steps cannot be re-run from the repo: `src/eval_L3_collared_predictions.py` (adds the collared-prediction keys to `verified_3d_local_L3_geometry.json`) needs the engine binaries and an `interface_patches/` directory that is not committed, so do not regenerate that JSON and expect those keys to survive.
+
+## Commands
+
+Run from `gemini/` (scripts resolve `ROOT` from their own location, so cwd does not actually matter). Requires `numpy`, `scipy`, `matplotlib`.
+
+```bash
+python3 src/parse_v21_3d_local.py        # ~2 min; then v20, v22, v23, v24, v24b (v24b imports v24)
+python3 src/render_v26_3d_local_figures.py
+cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+cd .. && pdflatex proposal_improved.tex && bibtex proposal_improved && pdflatex proposal_improved.tex && pdflatex proposal_improved.tex
+```
+
+C++ engines (C++20, single translation unit each, binaries are gitignored):
+
+```bash
+g++ -O3 -std=c++20 -pthread cluster_v9/kmc_engine_v19_decoders.cpp -o kmc_engine_v19   # current campaigns
+g++ -O3 -std=c++20 -pthread cluster_v9/kmc_engine_v17.cpp -o src/kmc_engine_v17_local  # legacy, frozen predictor only
+g++ -O3 -std=c++20 -pthread src/eval_coarse_uf.cpp -o src/eval_coarse_uf               # legacy, frozen predictor only
+```
+
+`eval_coarse_uf.cpp` `#include`s `kmc_engine_v17.cpp` with `main` renamed so it reuses the decoder verbatim — keep that relationship if the engine moves. The cluster build used `-march=x86-64`.
+
+`kmc_engine_v19` is positional, mode first, thread count last (optional):
+
+```
+kmc_engine_v19 verify <file.code>
+kmc_engine_v19 prep_logicals <file.raw> <file.code>      # computes ranks, K and dual logicals
+kmc_engine_v19 paired_readout <file.code> <beta> <trials> <seed_off> <log10 t0> <log10 t1> <n_grid> <max_flips> [threads]
+kmc_engine_v19 iid_readout <file.code> <trials> <seed_off> <p0> <p1> <n_grid> [threads]
+kmc_engine_v19 self_test <file.code> <same args as paired_readout>   # also checks every decoder's syndrome
+```
+
+Output is deterministic in the arguments (the RNG seed depends on the global trajectory index, beta, N, K and M_stab), so a committed log line can be reproduced byte for byte by rebuilding the code and re-running the task locally.
+
+`src/test_*.py`, `src/prove_*.py`, `src/reproducibility_certificates.py`, and `src/independent_audit.py` are standalone assertion scripts from earlier versions (run directly with `python3`), not a test suite.
+
+## Architecture
+
+**Code construction (Python).** Builders chain across versions by import rather than living in a library: `cluster_v9/build_v7_rescue.py` supplies the cell-complex class, seeds, and `sheaf_to_css_with_seams`; `build_v9_quarter_million.py` supplies logical-operator pushing; `build_v18_rework.py` supplies `gf2_rank_bigint`; `build_v21_3d_local.py` supplies `apply_step_L3_general` and the torus seed; `build_v22_color_welded.py` supplies `build_flag_color_code`; `build_v23_extensionA.py` supplies the open-boundary variant and `build_complex_from_steps`. Later builders and the `src/` scripts import these via `sys.path.insert(0, ROOT/cluster_v9)`, so the old-numbered files are live dependencies. `apply_step_general` is duplicated in `build_v18_rework.py` and `verify_local_quotients_and_algebra.py` (keep those identical); `verify_3d_local_embeddings_and_L3.py` has a coordinate-tracking variant, `apply_step_3d_tracked`.
+
+A memory is a list of welding steps `(L, rib_coords, "X"|"Z", gadget_mode)` applied to a seed. Shorthand used everywhere (paper, tags, specs): `C3` = one bridge per step at L=3, `R3` = two bridges, `RX3`/`RZ3` = second bridge only in the X/Z step, a `ZX` suffix = that cycle runs Z then X, `X3r2` = one X step at L=3 with 2 bridges, `tor` = torus seed, `plan` = open boundary, `jog1`/`disp` = staggered T-junction, `cc…` = 4.8.8 color-code sheets, `_sd` = self-dual seams. A two-module name like `C3_R3ZX` is coarse-then-fine concatenation of step lists.
+
+Surface builders push the seed logicals through each step and only compute GF(2) ranks for N ≤ 30,000; above that K is assumed, not checked. Color builders call the engine's `prep_logicals`, which does compute K, then assert it and run `self_test`.
+
+**`.code` file format.** One file per error sector (`<tag>_X_err.code`, `<tag>_Z_err.code`): header `N M_check M_stab K`, then `M_check` check rows, `M_stab` stabilizer rows, `K` logical rows, each row as `degree q0 q1 …`. For X errors the checks are `H_Z` and stabs are `H_X` (and vice versa).
+
+**Simulation (C++).** `kmc_engine_v19_decoders.cpp` runs continuous-time BKL kinetic Monte Carlo with heat-bath rates and decodes each time-grid snapshot with four decoders on the same trajectory (UF, Cool-UF, Hier-UF, BP-OSD). X and Z sectors are simulated independently and combined in the parsers. Self-dual codes have identical sector files and seeds, so their two sectors are the same simulation.
+
+**Cluster workflow.** Simulations ran on MIT SubMIT via Slurm arrays, not locally. Builders hardcode `WORK_DIR = /work/submit/harshila/6s980_qmem_v9` and module-level `DATA_DIR`/`ENGINE`; to build codes locally, import a builder, overwrite those two attributes, and call its `build_code_job` (building a 500k-qubit code takes well under a minute). The concatenated shard outputs are committed as `cluster_vNN_results.txt` — these are the raw data. `.code` files and V20+ manifests are not in the repo.
+
+**Result lines and parsing.** Each line is `task_id | MODE key=value …`. Task ids encode code tag, sector, beta, and trajectory offset (`v22_cc2s_RX3_Z_err__b6.50__o32`; V21 ids carry a `v21__` prefix and use `seed_off = offset + 1`; V20 ids add `bq`/`br`, where `br` is the true beta at J=1). For `PAIRED_READOUT`, each `bits_<decoder>=` holds one string per trajectory over the log-spaced time grid: `2` = decodes correctly and never failed before, `1` = correct after an earlier failure, `0`/`G`/`Q` = fails (`G` = zero syndrome in the wrong logical state), `C` = the trajectory hit `max_flips` before that grid time. Parsers dedupe trajectories by global index, combine sectors, and get `t_0.80` (first grid crossing of recovery probability below 0.80, log-interpolated) with whole-trajectory bootstrap CIs.
+
+## Invariants to respect
+
+- **Bounds, not measurements.** Capped (`C`) trajectories count as failures. Every `t_80`, `t_80_X`, `t_80_Z` in the V21–V24b JSONs has a `*_status`: `measured`, `lower_bound_flip_cap`, `lower_bound_grid_end`, or `upper_bound_grid_start`. Anything not `measured` must be written with ≥ or ≤ in the paper, README and proposal, and the figure script draws it as an open marker with an arrow. Check the status before quoting a new number.
+- **Bootstrap reproducibility.** RNG seeds are fixed and arms are evaluated in sorted order from one generator, so changing draw counts, seeds, or the number or order of `rng` calls changes every later published interval. (This is why `iz` is still drawn when a self-dual arm resamples its single trajectory set jointly.)
+- Numbers in `README.md`, `paper/main.tex`, and `proposal_improved.tex` are transcribed from the parsed JSONs. If an analysis change moves a number, update all three and re-render figures.
+- `frozen_interface_predictions.json` is a pre-registration: its SHA-256 (`36048c69…a0ff4`, computed over the JSON without the hash field) is asserted by `parse_v18_rework.py`. It covers the probe recipe and the L=2-coarse predictions only, not the L=3 predictions in the paper. Do not edit or regenerate it; re-running `freeze_interface_predictor.py` overwrites it.
+- `paper/main.pdf`, `paper/main.bbl`, `proposal_improved.pdf`, `proposal_improved.bbl`, and `figures/*.{pdf,png}` are committed build outputs; rebuild them alongside source changes. Re-rendering rewrites every figure file even when its pixels are unchanged, so restore the ones that did not actually change before committing. LaTeX byproducts are gitignored.
+- The paper is 10 pages and the proposal 2; check both page counts and the log for overfull tables after editing (Tables II and IV have almost no spare width).
+- The L=3 codes are finite instances at scale factor 3; BDL's explicit embedding uses scale factor ≥ 7 with gadgets, so do not describe these codes as covered by BDL's locality or lifetime proofs.
