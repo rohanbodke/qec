@@ -31,7 +31,7 @@ preserving exact CSS commutation $H_X H_Z^T = 0 \pmod 2$, the seed's rank-derive
 
 5. **Paired Four-Decoder Calibration and $J = 1$ Cross-Family Benchmarks (`cluster_v9/kmc_engine_v19_decoders.cpp`, `src/parse_v20_benchmarks.py`):**
    - Paired evaluation of `UF`, `Cool-UF`, `Hier-UF`, and `BP-OSD` on pure-$L = 3$ surface codes boosts unrelaxed i.i.d. thresholds $p_{0.80}$ by $2.15\text{--}2.77\times$ ($2.46\% \to 6.24\%$ on $C_3 R_3^{ZX}$) yet agrees with `UF` within statistical uncertainty under cold Glauber storage ($76\% \to 0\%$ BP-OSD rescued share from $\beta = 4.5 \to 6.5$).
-   - Under identical $J = 1, \beta = 6.5$ dynamics across prior-art baselines, 2D toric degrades ($1{,}220 \to 170$), single-scale 3D welded collapses $29.4\times$ ($6{,}145 \to 209$ across $L = 2 \to 8$), and $\mathbb{Z}^3$-local Haah's Cubic Code ($L = 7, N = 686, t_{0.80}^{\mathrm{BP}} \ge 10^9$; $L = 11, \ge 3.98 \times 10^8$) outperforms all surface-sheet codes via $\Delta E_1 = 4$ cube checks (while turning downward across $L = 5 \to 17$ at fixed $\beta \le 4.00$).
+   - Under identical $J = 1, \beta = 6.5$ dynamics across prior-art baselines, 2D toric degrades ($1{,}220 \to 170$), single-scale 3D welded collapses $29.4\times$ ($6{,}145 \to 209$ across $L = 2 \to 8$), and $\mathbb{Z}^3$-local Haah's Cubic Code ($L = 7, N = 686, t_{0.80}^{\mathrm{BP}} \ge 10^9$; $L = 11, \ge 3.98 \times 10^8$) outperforms all surface-sheet codes, in part via $\Delta E_1 = 4$ cube checks (item 10 shows that equal check degree does not close the gap) (while turning downward across $L = 5 \to 17$ at fixed $\beta \le 4.00$).
 
 6. **3D-Local Welded 4.8.8 Flag Color-Code Sheet Hierarchies (`src/verify_3d_color_welded_algebra.py`, `cluster_v9/build_v22_color_welded.py`, `src/parse_v22_color_welded.py`, `564` tasks, `0` errors, `0` pre-$t_{0.80}$ caps):**
    - Placing eight corner-flag qubits $(v, e, f)$ per face on BDL's 3D welded complex ($N = 8F, K = 4$ on periodic 1-face torus seeds) raises minimum check degree from $\Delta E_1 = 2$ to $\deg_{X,Z} \ge 3$ on torus seeds (the open-boundary planar variants keep degree-$1$ boundary qubits), eliminates $\Delta E = 0$ flat-sheet hops, and slashes $\beta = 6.5$ clean birth rates $> 6 \times 10^5$-fold relative to $422\mathrm{k}$-qubit $C_3 R_3^{ZX}$.
@@ -55,6 +55,12 @@ preserving exact CSS commutation $H_X H_Z^T = 0 \pmod 2$, the seed's rank-derive
    - **Every other order falls below the three-step record at all three temperatures:** $(Z, X, X, Z)$ reaches $1.15 \times 10^7$ ($0.054\times$ $[0.032, 0.080]$ at $\beta = 6.5$; $0.21\times$ and $0.30\times$ at $\beta = 6.0, 5.5$); the alternating order $(X, Z, X, Z)$ of BDL's template reaches only $8.47 \times 10^5$, **$0.14\times$** ($[0.10, 0.22]$) that of its two-step parent `v22_cc2s_R3` ($0.11\times$ at $\beta = 6.0$, $0.32\times$ at $\beta = 5.5$) and $1.37\times$ ($[1.16, 1.76]$) its three-step $(X, Z, X)$ predecessor; $(X, X, Z, X)$ $2.42 \times 10^5$, $(X, X, Z, Z)$ $5.70 \times 10^4$, $(X, Z, X, X)$ $2.10 \times 10^4$, $(X, Z, Z, Z)$ $1.69 \times 10^4$, and $(X, X, X, X)$ $1.02 \times 10^4$ follow.
    - **Reading:** relative to the three-step record, a coarse step multiplies the lifetime of the sector it protects by $1.4\times$, $3.1\times$, and $\ge 8.8\times$ ($\beta = 5.5, 6.0, 6.5$) and divides the other sector's by $2.5\text{--}20\times$; each step protects only one sector, so these $L = 3$ instances show no sustained growth of lifetime with depth at $\beta = 5.5\text{--}6.5$. This does not test BDL's gadgeted $\ell \ge 7$ construction or colder temperatures.
 
+10. **Raised Sheet Degree with Redundant Face-Pair Checks, and a Same-Size Haah Benchmark (`src/verify_3d_v26_degree4_sheets.py`, `cluster_v9/build_v26_degree4_sheets.py`, `v26_face_pairings.json`, `src/parse_v26_degree4_sheets.py`, `132` tasks on MIT ORCD, `0` errors, no trajectory capped before a crossing on any color-code arm):**
+   - **Construction (same code, more checks):** On the reinforced two-step code `v24_2s_X5r4_Z3r1` ($11{,}840$ qubits, $K = 4$) every qubit lies in exactly one face check. Pairing neighboring faces by a perfect matching and adding the product of each pair's two face checks (weight $16$) to $H_X$ and $H_Z$ raises every qubit's check degree by exactly one: `F1` (one pairing, minimum degree $4$, $1.13$ checks per qubit) and `F2` (two edge-disjoint pairings, minimum degree $5$, $1.26$), against $1.01$ for the unmodified code and $1.00$ for Haah. The added rows lie in the row space, so ranks, $K = 4$ and commutation are unchanged; single-error energy rises $3\text{--}5 \to 4\text{--}6 \to 5\text{--}7$, one-step $L_{5,4}$ barriers rise $(3, \ge 5) \to (\ge 4, \ge 6) \to (\ge 5, \ge 7)$, and the pair checks have diameter $\le 3.70$ versus $3.01$ for the base checks. The gain is bought with extra unit-coupling terms, not with a different code.
+   - **Degree 4:** `F1` reaches $1.99 \times 10^4$, $1.48 \times 10^5$, $2.26 \times 10^6$, $4.27 \times 10^7$, $1.41 \times 10^9$ and **$3.54 \times 10^{10}$** at $\beta = 4.0, 4.5, 5.0, 5.5, 6.0, 6.5$: **$33.8\times$** ($[29.8, 41.2]$) to **$817\times$** ($[503, 1{,}578]$) the unmodified code, close to $e^{\beta}$ and equivalent to cooling it by $16\text{--}28\%$. An independent pairing (`F1b`) gives $0.88\times$ ($[0.68, 1.09]$) and $0.75\times$ ($[0.41, 1.26]$) of `F1` at $\beta = 5.0, 5.5$, so the choice of pairing does not matter. Sector imbalance persists ($t_X / t_Z = 2.0$ at $\beta = 4.0$, $14.6$ at $\beta = 6.5$), and pairing in $H_X$ only (`F1z`) gains just $2.63\times$ and $3.63\times$ because $X$ errors then limit.
+   - **Degree 5:** `F2` reaches $1.19 \times 10^6$, $1.43 \times 10^7$, $2.10 \times 10^8$ and $4.86 \times 10^9$ at $\beta = 4.0, 4.5, 5.0, 5.5$, a further $60\text{--}114\times$ over `F1`.
+   - **Same-size Haah benchmark:** New Haah $L = 17$ runs ($9{,}826$ qubits, `v26_haah_L17`; the rebuilt code reproduces a committed V20 log line byte for byte) give $4.72 \times 10^7$ ($[3.08, 6.82] \times 10^7$) at $\beta = 4.5$ and $\ge 2.33 \times 10^{10}$ at $\beta = 5.0$ (`t_80_status: lower_bound_flip_cap`). Against it `F1` reaches $0.091\times$ ($[0.060, 0.131]$) at $\beta = 4.0$, $0.0031\times$ ($[0.0021, 0.0049]$) at $\beta = 4.5$ and at most $9.7 \times 10^{-5}$ at $\beta = 5.0$; `F2` leads by $5.4\times$ ($[3.7, 7.8]$) at $\beta = 4.0$ but drops to $0.30\times$ ($[0.20, 0.49]$) at $\beta = 4.5$ and at most $0.0090\times$ at $\beta = 5.0$. Haah's lifetime climbs with $d\ln t_{0.80}/d\beta = 10.7$ between $\beta = 4.0$ and $4.5$ against $4.0\text{--}7.0$ for `F1`, so equal single-error cost does not close the gap: check degree explains only part of Haah's finite-size lead. The same redundancy could be added to Haah's code and has not been tested.
+
 ## Reproducing All Suites
 
 ```bash
@@ -64,10 +70,11 @@ python3 src/verify_3d_color_welded_algebra.py
 python3 src/verify_3d_extensionA_and_regimes.py
 python3 src/verify_3d_v24_degree3_balanced.py
 python3 src/verify_3d_v25_four_step.py
+python3 src/verify_3d_v26_degree4_sheets.py
 python3 src/eval_L3_collared_predictions.py
 python3 src/verify_local_quotients_and_algebra.py
 
-# 2. Build V21 (surface), V20 (benchmarks), V22 (color), V23 (Extension A), V24/V24b (balanced degree-3), and V25 (four-step) campaigns
+# 2. Build V21 (surface), V20 (benchmarks), V22 (color), V23 (Extension A), V24/V24b (balanced degree-3), V25 (four-step), and V26 (raised degree) campaigns
 python3 cluster_v9/build_v21_3d_local.py
 python3 cluster_v9/build_v20_benchmarks.py
 python3 cluster_v9/build_v20b_j1.py
@@ -77,8 +84,9 @@ python3 cluster_v9/build_v24_degree3_balanced.py
 python3 cluster_v9/build_v24b_xxz_clincher.py
 g++ -O3 -std=c++20 cluster_v9/prep_logicals_sparse.cpp -o prep_logicals_sparse   # V25 needs sparse ranks at N = 2.39M
 python3 cluster_v9/build_v25_four_step.py                                        # MIT ORCD; work dir from QMEM_WORK_DIR
+python3 cluster_v9/build_v26_degree4_sheets.py                                   # MIT ORCD; reads v26_face_pairings.json
 
-# 3. Parse V21 (648), V20 (630), V22 (564), V23 (270), V24 (372), V24b (120), and V25 (432) tasks with 10,000-draw bootstrap CIs
+# 3. Parse V21 (648), V20 (630), V22 (564), V23 (270), V24 (372), V24b (120), V25 (432), and V26 (132) tasks with 10,000-draw bootstrap CIs
 python3 src/parse_v21_3d_local.py
 python3 src/parse_v20_benchmarks.py
 python3 src/parse_v22_color_welded.py
@@ -86,6 +94,7 @@ python3 src/parse_v23_extensionA.py
 python3 src/parse_v24_degree3_balanced.py
 python3 src/parse_v24b_xxz_clincher.py
 python3 src/parse_v25_four_step.py
+python3 src/parse_v26_degree4_sheets.py
 
 # 4. Render paper figures and compile REVTeX 4.2 manuscripts
 python3 src/render_v26_3d_local_figures.py
@@ -105,5 +114,6 @@ cd .. && pdflatex proposal_improved.tex && bibtex proposal_improved && pdflatex 
 - `verified_v23_extensionA.json`, `v23_code_specs.json`, `cluster_v23_results.txt`, `parsed_v23_extensionA.json`, `cluster_v9/build_v23_extensionA.py`, `cluster_v9/slurm_worker_v23.sh`, `src/verify_3d_extensionA_and_regimes.py`, `src/parse_v23_extensionA.py`: V23 (`270` tasks, `0` errors) geometries, exact dimer-trap / Haah $K(L)$ certificates, and bootstrap parser for T-junction dispersion and open-boundary planar hierarchies.
 - `verified_v24_degree3_balanced.json`, `v24_code_specs.json`, `cluster_v24_results.txt`, `parsed_v24_degree3_balanced.json`, `v24b_code_specs.json`, `cluster_v24b_results.txt`, `parsed_v24b_xxz_clincher.json`, `src/verify_3d_v24_degree3_balanced.py`, `src/parse_v24_degree3_balanced.py`, `src/parse_v24b_xxz_clincher.py`, `cluster_v9/build_v24_degree3_balanced.py`, `cluster_v9/slurm_worker_v24.sh`, `cluster_v9/build_v24b_xxz_clincher.py`, `cluster_v9/slurm_worker_v24b.sh`: Cross-scale $X/Z$-balanced degree-$3$ welded 4.8.8 color-code verification, SubMIT logs (`372` + `120` tasks, `0` errors), and bootstrap analyses.
 - `verified_v25_four_step.json`, `v25_code_specs.json`, `cluster_v25_results.txt`, `parsed_v25_four_step.json`, `src/verify_3d_v25_four_step.py`, `src/parse_v25_four_step.py`, `cluster_v9/build_v25_four_step.py`, `cluster_v9/prep_logicals_sparse.cpp`, `cluster_v9/slurm_worker_v25.sh`: Fourth-step test on all eight step orders of the $2{,}391{,}168$-qubit welded 4.8.8 color code: duality and $\mathbb{R}^3$ embedding certificates, exact sparse ranks, MIT ORCD logs (`432` tasks, `0` errors), and bootstrap analysis against the two- and three-step codes.
+- `verified_v26_degree4_sheets.json`, `v26_face_pairings.json`, `v26_code_specs.json`, `cluster_v26_results.txt`, `parsed_v26_degree4_sheets.json`, `src/verify_3d_v26_degree4_sheets.py`, `src/parse_v26_degree4_sheets.py`, `cluster_v9/build_v26_degree4_sheets.py`, `cluster_v9/slurm_worker_v26.sh`: Raised-degree test on the reinforced two-step color code (redundant face-pair checks, minimum degree $4$ and $5$) with the frozen face pairings, algebra, barrier and locality certificates, MIT ORCD logs (`132` tasks, `0` errors) including a same-size Haah $L = 17$ benchmark, and bootstrap analysis.
 - `cluster_v20_results.txt`, `parsed_v20_benchmarks.json`, `src/parse_v20_benchmarks.py`: Cross-family $J = 1$ benchmarks across 2D Toric, Michnicki 1-cycle 3D Welded, and $\mathbb{Z}^3$-local Haah's Cubic Code.
 - `src/render_v26_3d_local_figures.py`, `figures/fig_v26_*.{pdf,png}`, `figures/fig_v29_*.{pdf,png}`: Publication figure generator and vector graphics for Figures 1–4 of the main paper plus supporting plots.

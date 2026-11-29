@@ -1,0 +1,217 @@
+{
+  "base": {
+    "N": 11840,
+    "K": 4,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "M_X": 5806,
+    "M_Z": 6118,
+    "checks_per_qubit": 1.0070945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "single_error_energy_Xerr": {
+      "3": 7760,
+      "4": 3880,
+      "5": 200
+    },
+    "single_error_energy_Zerr": {
+      "3": 8480,
+      "4": 3232,
+      "5": 128
+    },
+    "pair_error_energy_Xerr": {
+      "2": 14636,
+      "3": 1360,
+      "4": 4980,
+      "6": 100
+    },
+    "pair_error_energy_Zerr": {
+      "2": 16088,
+      "3": 1120,
+      "4": 4320,
+      "6": 64
+    }
+  },
+  "F1": {
+    "N": 11840,
+    "K": 4,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "M_X": 6546,
+    "M_Z": 6858,
+    "checks_per_qubit": 1.1320945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "single_error_energy_Xerr": {
+      "4": 7760,
+      "5": 3880,
+      "6": 200
+    },
+    "single_error_energy_Zerr": {
+      "4": 8480,
+      "5": 3232,
+      "6": 128
+    },
+    "pair_error_energy_Xerr": {
+      "2": 9790,
+      "3": 1360,
+      "4": 25279,
+      "5": 8430,
+      "6": 10047,
+      "7": 1076,
+      "8": 100
+    },
+    "pair_error_energy_Zerr": {
+      "2": 10490,
+      "3": 1120,
+      "4": 28904,
+      "5": 6961,
+      "6": 8462,
+      "7": 681,
+      "8": 64
+    }
+  },
+  "F1b": {
+    "N": 11840,
+    "K": 4,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "M_X": 6546,
+    "M_Z": 6858,
+    "checks_per_qubit": 1.1320945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "single_error_energy_Xerr": {
+      "4": 7760,
+      "5": 3880,
+      "6": 200
+    },
+    "single_error_energy_Zerr": {
+      "4": 8480,
+      "5": 3232,
+      "6": 128
+    },
+    "pair_error_energy_Xerr": {
+      "2": 9828,
+      "3": 1360,
+      "4": 25549,
+      "5": 8076,
+      "6": 10059,
+      "7": 1112,
+      "8": 100
+    },
+    "pair_error_energy_Zerr": {
+      "2": 10448,
+      "3": 1120,
+      "4": 28970,
+      "5": 6711,
+      "6": 8570,
+      "7": 709,
+      "8": 64
+    }
+  },
+  "F1z": {
+    "N": 11840,
+    "K": 4,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "M_X": 6546,
+    "M_Z": 6118,
+    "checks_per_qubit": 1.0695945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "single_error_energy_Xerr": {
+      "3": 7760,
+      "4": 3880,
+      "5": 200
+    },
+    "single_error_energy_Zerr": {
+      "4": 8480,
+      "5": 3232,
+      "6": 128
+    },
+    "pair_error_energy_Xerr": {
+      "2": 14636,
+      "3": 1360,
+      "4": 4980,
+      "6": 100
+    },
+    "pair_error_energy_Zerr": {
+      "2": 10490,
+      "3": 1120,
+      "4": 28904,
+      "5": 6961,
+      "6": 8462,
+      "7": 681,
+      "8": 64
+    }
+  },
+  "F2": {
+    "N": 11840,
+    "K": 4,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "M_X": 7286,
+    "M_Z": 7598,
+    "checks_per_qubit": 1.2570945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "single_error_energy_Xerr": {
+      "5": 7760,
+      "6": 3880,
+      "7": 200
+    },
+    "single_error_energy_Zerr": {
+      "5": 8480,
+      "6": 3232,
+      "7": 128
+    },
+    "pair_error_energy_Xerr": {
+      "2": 9020,
+      "3": 1360,
+      "4": 19338,
+      "5": 6200,
+      "6": 15792,
+      "7": 5106,
+      "8": 4386,
+      "9": 188,
+      "10": 100
+    },
+    "pair_error_energy_Zerr": {
+      "2": 9536,
+      "3": 1120,
+      "4": 21642,
+      "5": 5216,
+      "6": 16922,
+      "7": 3880,
+      "8": 3592,
+      "9": 110,
+      "10": 64
+    }
+  },
+  "embedding": {
+    "planar_N": 11840,
+    "R_max_base_checks": 3.008926559933792,
+    "R_max_any_face_pair_check": 3.696026289050666
+  },
+  "one_step_barriers": {
+    "base": {
+      "barrier_X": 3,
+      "X_is_lower_bound": false,
+      "barrier_Z": 5,
+      "Z_is_lower_bound": true
+    },
+    "F1": {
+      "barrier_X": 4,
+      "X_is_lower_bound": true,
+      "barrier_Z": 6,
+      "Z_is_lower_bound": true
+    },
+    "F2": {
+      "barrier_X": 5,
+      "X_is_lower_bound": true,
+      "barrier_Z": 7,
+      "Z_is_lower_bound": true
+    }
+  }
+}

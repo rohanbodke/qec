@@ -1384,6 +1384,92 @@ def render_fig_paper4(v20, v22, v23, v24, v24b, ext_geom):
     save_fig(fig, "fig_v29_4_scaling_and_boundaries")
 
 
+def render_fig_paper5(v26d):
+    """Raised sheet degree (V26): (a) lifetime versus beta against Haah, (b) gain over the base code."""
+    tab = v26d.get("table_bposd", {})
+    con = v26d.get("contrasts", {})
+    if not tab:
+        return
+    fig = plt.figure(figsize=(7.15, 3.05))
+    gs = GridSpec(1, 2, figure=fig, width_ratios=[1.22, 1.00], wspace=0.30, top=0.82, bottom=0.16, left=0.09, right=0.985)
+
+    def dstat(row):
+        return {"t_80": row["t_80"], "t_80_ci95": row["ci95"], "t_80_status": row["status"]}
+
+    # Panel (a): BP-OSD lifetime versus inverse temperature
+    ax_a = fig.add_subplot(gs[0, 0])
+    style_ax(ax_a, "a", x_off=-0.15, y_off=1.05)
+    curves = [
+        ("base",   C_SLATE, "o", "-",  4.3, "Welded color, degree 3 (base, $11.8\\mathrm{k}$)"),
+        ("F1",     C_BLUE,  "s", "-",  4.3, "Degree 4: one face pairing"),
+        ("F2",     C_PURP,  "*", "-",  6.0, "Degree 5: two face pairings"),
+        ("haah17", C_RED,   "P", "--", 4.8, "Haah $L{=}17$ ($9.8\\mathrm{k}$, prior)"),
+        ("haah7",  C_AMBER, "D", ":",  4.0, "Haah $L{=}7$ ($686$, prior)"),
+    ]
+    for kind, col, mk, ls, ms, lbl in curves:
+        xs, ys = [], []
+        for b in sorted(tab, key=float):
+            if kind not in tab[b]:
+                continue
+            d = dstat(tab[b][kind])
+            plot_dstat(ax_a, float(b), d, col, mk, ms)
+            if d["t_80_status"] == "measured":      # bounds are drawn as markers only, not joined by the line
+                xs.append(float(b)); ys.append(d["t_80"])
+        if xs:
+            ax_a.plot(xs, ys, color=col, ls=ls, lw=1.35, zorder=3)
+        ax_a.plot([], [], color=col, marker=mk, ls=ls, lw=1.35, ms=ms, label=lbl)
+    ax_a.set_yscale("log")
+    ax_a.set_xlim(3.8, 7.2)
+    ax_a.set_xticks([4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0])
+    ax_a.set_ylim(1.5e2, 2.0e12)
+    ax_a.set_xlabel("Inverse temp. $\\beta$ ($J = 1$)")
+    ax_a.set_ylabel("BP-OSD $t_{0.80}$")
+    handles, labels = ax_a.get_legend_handles_labels()
+
+    # Panel (b): lifetime gain over the unmodified code at the same beta
+    ax_b = fig.add_subplot(gs[0, 1])
+    style_ax(ax_b, "b", x_off=-0.19, y_off=1.05)
+    bgrid = np.linspace(3.9, 6.6, 50)
+    ax_b.plot(bgrid, np.exp(bgrid), color="#94a3b8", ls="--", lw=0.9, zorder=1)
+    ax_b.plot(bgrid, np.exp(2.0 * bgrid), color="#94a3b8", ls="--", lw=0.9, zorder=1)
+    ax_b.text(6.45, math.exp(6.45) * 0.42, "$e^{\\beta}$", fontsize=6.0, color="#64748b", ha="center")
+    ax_b.text(5.95, math.exp(2.0 * 5.95) * 1.9, "$e^{2\\beta}$", fontsize=6.0, color="#64748b", ha="center")
+    for kind, col, mk, ms, hollow, lbl in [
+        ("F1",  C_BLUE,  "s", 4.3, False, "Degree 4"),
+        ("F2",  C_PURP,  "*", 6.0, False, "Degree 5"),
+        ("F1z", C_GREEN, "^", 4.3, True,  "Degree 4, $Z$ side only"),
+    ]:
+        xs, ys = [], []
+        for b in sorted(tab, key=float):
+            c = con.get(f"{kind}_vs_base_b{b}")
+            if c is None:
+                continue
+            r = c["bposd"]
+            xs.append(float(b)); ys.append(r["ratio"])
+            ax_b.errorbar(
+                [float(b)], [r["ratio"]], yerr=[[max(0.0, r["ratio"] - r["ci95"][0])], [max(0.0, r["ci95"][1] - r["ratio"])]],
+                fmt=mk, color=col, mfc=("white" if hollow else col), mec=col, mew=1.2, ms=ms, lw=1.05, capsize=2.0, zorder=4,
+            )
+        if xs:
+            ax_b.plot(xs, ys, color=col, ls="-", lw=1.3, zorder=3)
+            ax_b.plot([], [], color=col, marker=mk, mfc=("white" if hollow else col), ls="-", lw=1.3, ms=ms, label=lbl)
+    ax_b.set_yscale("log")
+    ax_b.set_xlim(3.8, 6.7)
+    ax_b.set_xticks([4.0, 4.5, 5.0, 5.5, 6.0, 6.5])
+    ax_b.set_ylim(1.0, 1.0e6)
+    ax_b.set_xlabel("Inverse temp. $\\beta$ ($J = 1$)")
+    ax_b.set_ylabel("Lifetime gain over base code")
+    ax_b.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#cbd5e1", fontsize=5.6, borderpad=0.25, labelspacing=0.18, handlelength=1.4)
+
+    fig.legend(
+        handles, labels,
+        loc="upper center", bbox_to_anchor=(0.53, 0.995),
+        ncol=3, frameon=True, framealpha=0.95, edgecolor="#cbd5e1",
+        fontsize=5.8, columnspacing=0.9, handlelength=1.6, borderpad=0.26, labelspacing=0.20,
+    )
+    save_fig(fig, "fig_v30_5_raised_degree")
+
+
 def main():
     with open(ROOT / "verified_3d_local_L3_geometry.json") as f:
         geom = json.load(f)
@@ -1413,6 +1499,8 @@ def main():
     v24b = json.load(open(v24b_p)) if v24b_p.exists() else {"arms": {}, "iid_arms": {}}
     v25_p = ROOT / "parsed_v25_four_step.json"
     v25 = json.load(open(v25_p)) if v25_p.exists() else {"arms": {}}
+    v26d_p = ROOT / "parsed_v26_degree4_sheets.json"
+    v26d = json.load(open(v26d_p)) if v26d_p.exists() else {}
     ext_p = ROOT / "verified_v23_extensionA.json"
     ext_geom = json.load(open(ext_p)) if ext_p.exists() else {}
 
@@ -1427,6 +1515,7 @@ def main():
     render_fig9(v20, v21, v22, v23, ext_geom)
     render_fig_paper3(v20, v21, v22, v24, v24b, v25)
     render_fig_paper4(v20, v22, v23, v24, v24b, ext_geom)
+    render_fig_paper5(v26d)
 
 
 if __name__ == "__main__":
