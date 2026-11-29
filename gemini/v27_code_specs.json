@@ -1,0 +1,2321 @@
+{
+  "v27_2s_X5r4_Z3r1_base": {
+    "tag": "v27_2s_X5r4_Z3r1_base",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 5806,
+    "M_Z": 6118,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.0070945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 6.718566999655529,
+    "mean_wZ": 6.505393919581563,
+    "min_dX": 3,
+    "max_dX": 5,
+    "mean_dX": 3.2945945945945945,
+    "min_dZ": 3,
+    "max_dZ": 5,
+    "mean_dZ": 3.3614864864864864,
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [],
+    "star_loops": "",
+    "deg_hist_X": {
+      "3": 8480,
+      "4": 3232,
+      "5": 128
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 936,
+      "8": 2058,
+      "12": 560,
+      "16": 100
+    },
+    "deg_hist_Z": {
+      "3": 7760,
+      "4": 3880,
+      "5": 200
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 960,
+      "8": 2136,
+      "12": 512,
+      "16": 64
+    }
+  },
+  "v27_2s_X5r4_Z3r1_F1": {
+    "tag": "v27_2s_X5r4_Z3r1_F1",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 6546,
+    "M_Z": 6858,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.1320945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 7.76779712801711,
+    "mean_wZ": 7.52989209682123,
+    "min_dX": 4,
+    "max_dX": 6,
+    "mean_dX": 4.294594594594595,
+    "min_dZ": 4,
+    "max_dZ": 6,
+    "mean_dZ": 4.361486486486487,
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [
+      "A"
+    ],
+    "star_loops": "",
+    "deg_hist_X": {
+      "4": 8480,
+      "5": 3232,
+      "6": 128
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 936,
+      "8": 2058,
+      "12": 560,
+      "16": 840
+    },
+    "deg_hist_Z": {
+      "4": 7760,
+      "5": 3880,
+      "6": 200
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 960,
+      "8": 2136,
+      "12": 512,
+      "16": 804
+    }
+  },
+  "v27_2s_X5r4_Z3r1_F2": {
+    "tag": "v27_2s_X5r4_Z3r1_F2",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 7286,
+    "M_Z": 7598,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.2570945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 8.603897886357398,
+    "mean_wZ": 8.354830218478547,
+    "min_dX": 5,
+    "max_dX": 7,
+    "mean_dX": 5.294594594594595,
+    "min_dZ": 5,
+    "max_dZ": 7,
+    "mean_dZ": 5.361486486486487,
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [
+      "A",
+      "B"
+    ],
+    "star_loops": "",
+    "deg_hist_X": {
+      "5": 8480,
+      "6": 3232,
+      "7": 128
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 936,
+      "8": 2058,
+      "12": 560,
+      "16": 1580
+    },
+    "deg_hist_Z": {
+      "5": 7760,
+      "6": 3880,
+      "7": 200
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 960,
+      "8": 2136,
+      "12": 512,
+      "16": 1544
+    }
+  },
+  "v27_2s_X5r4_Z3r1_F3": {
+    "tag": "v27_2s_X5r4_Z3r1_F3",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 8026,
+    "M_Z": 8338,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.3820945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.285821081485173,
+    "mean_wZ": 9.03334132885584,
+    "min_dX": 6,
+    "max_dX": 8,
+    "mean_dX": 6.294594594594595,
+    "min_dZ": 6,
+    "max_dZ": 8,
+    "mean_dZ": 6.361486486486487,
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [
+      "A",
+      "B",
+      "C"
+    ],
+    "star_loops": "",
+    "deg_hist_X": {
+      "6": 8480,
+      "7": 3232,
+      "8": 128
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 936,
+      "8": 2058,
+      "12": 560,
+      "16": 2320
+    },
+    "deg_hist_Z": {
+      "6": 7760,
+      "7": 3880,
+      "8": 200
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 960,
+      "8": 2136,
+      "12": 512,
+      "16": 2284
+    }
+  },
+  "v27_2s_X5r4_Z3r1_F4": {
+    "tag": "v27_2s_X5r4_Z3r1_F4",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 8766,
+    "M_Z": 9078,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.5070945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.852612365959388,
+    "mean_wZ": 9.601233751927737,
+    "min_dX": 7,
+    "max_dX": 9,
+    "mean_dX": 7.294594594594595,
+    "min_dZ": 7,
+    "max_dZ": 9,
+    "mean_dZ": 7.361486486486487,
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "star_loops": "",
+    "deg_hist_X": {
+      "7": 8480,
+      "8": 3232,
+      "9": 128
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 936,
+      "8": 2058,
+      "12": 560,
+      "16": 3060
+    },
+    "deg_hist_Z": {
+      "7": 7760,
+      "8": 3880,
+      "9": 200
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 960,
+      "8": 2136,
+      "12": 512,
+      "16": 3024
+    }
+  },
+  "v27_2s_X5r4_Z3r1_SA": {
+    "tag": "v27_2s_X5r4_Z3r1_SA",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 7250,
+    "M_Z": 7718,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.2641891891891892,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 7.32248275862069,
+    "mean_wZ": 7.043275459963721,
+    "min_dX": 4,
+    "max_dX": 7,
+    "mean_dX": 4.4837837837837835,
+    "min_dZ": 4,
+    "max_dZ": 7,
+    "mean_dZ": 4.591216216216216,
+    "loops_HX": 1444,
+    "loops_HZ": 1600,
+    "loop_weights_HX": {
+      "6": 256,
+      "8": 528,
+      "12": 560,
+      "16": 100
+    },
+    "loop_weights_HZ": {
+      "6": 400,
+      "8": 624,
+      "12": 512,
+      "16": 64
+    },
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [],
+    "star_loops": "A",
+    "deg_hist_X": {
+      "4": 8480,
+      "5": 1120,
+      "6": 2112,
+      "7": 128
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 1192,
+      "8": 2586,
+      "12": 1120,
+      "16": 200
+    },
+    "deg_hist_Z": {
+      "4": 7760,
+      "5": 1360,
+      "6": 2520,
+      "7": 200
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 1360,
+      "8": 2760,
+      "12": 1024,
+      "16": 128
+    }
+  },
+  "v27_2s_X5r4_Z3r1_SB": {
+    "tag": "v27_2s_X5r4_Z3r1_SB",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 7286,
+    "M_Z": 7598,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.2570945945945946,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 7.648641229755696,
+    "mean_wZ": 7.306133192945512,
+    "min_dX": 4,
+    "max_dX": 7,
+    "mean_dX": 4.706756756756757,
+    "min_dZ": 4,
+    "max_dZ": 7,
+    "mean_dZ": 4.688513513513514,
+    "loops_HX": 1480,
+    "loops_HZ": 1480,
+    "loop_weights_HX": {
+      "8": 180,
+      "10": 560,
+      "12": 540,
+      "16": 200
+    },
+    "loop_weights_HZ": {
+      "8": 336,
+      "10": 608,
+      "12": 408,
+      "16": 128
+    },
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [],
+    "star_loops": "B",
+    "deg_hist_X": {
+      "4": 5664,
+      "5": 4048,
+      "6": 2064,
+      "7": 64
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 936,
+      "8": 2238,
+      "10": 560,
+      "12": 1100,
+      "16": 300
+    },
+    "deg_hist_Z": {
+      "4": 6084,
+      "5": 3460,
+      "6": 2196,
+      "7": 100
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 960,
+      "8": 2472,
+      "10": 608,
+      "12": 920,
+      "16": 192
+    }
+  },
+  "v27_2s_X5r4_Z3r1_S2": {
+    "tag": "v27_2s_X5r4_Z3r1_S2",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 8730,
+    "M_Z": 9198,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.5141891891891892,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 7.996334478808706,
+    "mean_wZ": 7.618177864753207,
+    "min_dX": 5,
+    "max_dX": 9,
+    "mean_dX": 5.895945945945946,
+    "min_dZ": 5,
+    "max_dZ": 9,
+    "mean_dZ": 5.918243243243243,
+    "loops_HX": 2924,
+    "loops_HZ": 3080,
+    "loop_weights_HX": {
+      "6": 256,
+      "8": 708,
+      "10": 560,
+      "12": 1100,
+      "16": 300
+    },
+    "loop_weights_HZ": {
+      "6": 400,
+      "8": 960,
+      "10": 608,
+      "12": 920,
+      "16": 192
+    },
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [],
+    "star_loops": "AB",
+    "deg_hist_X": {
+      "5": 4480,
+      "6": 4784,
+      "7": 1968,
+      "8": 544,
+      "9": 64
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 1192,
+      "8": 2766,
+      "10": 560,
+      "12": 1660,
+      "16": 400
+    },
+    "deg_hist_Z": {
+      "5": 4624,
+      "6": 4340,
+      "7": 2196,
+      "8": 580,
+      "9": 100
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 1360,
+      "8": 3096,
+      "10": 608,
+      "12": 1432,
+      "16": 256
+    }
+  },
+  "v27_2s_X5r4_Z3r1_S2F1": {
+    "tag": "v27_2s_X5r4_Z3r1_S2F1",
+    "family": "welded_488_redundant",
+    "N": 11840,
+    "M_X": 9470,
+    "M_Z": 9938,
+    "rank_HX": 5772,
+    "rank_HZ": 6064,
+    "K": 4,
+    "checks_per_qubit": 1.6391891891891892,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 8.621752903907074,
+    "mean_wZ": 8.242302274099416,
+    "min_dX": 6,
+    "max_dX": 10,
+    "mean_dX": 6.895945945945946,
+    "min_dZ": 6,
+    "max_dZ": 10,
+    "mean_dZ": 6.918243243243243,
+    "loops_HX": 2924,
+    "loops_HZ": 3080,
+    "loop_weights_HX": {
+      "6": 256,
+      "8": 708,
+      "10": 560,
+      "12": 1100,
+      "16": 300
+    },
+    "loop_weights_HZ": {
+      "6": 400,
+      "8": 960,
+      "10": 608,
+      "12": 920,
+      "16": 192
+    },
+    "base": "v24_2s_X5r4_Z3r1",
+    "steps": [
+      [
+        5,
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1
+        ],
+        "Z"
+      ]
+    ],
+    "F": 1480,
+    "L_blk": 15,
+    "dim_F": 2.695591597152465,
+    "pairings": [
+      "A"
+    ],
+    "star_loops": "AB",
+    "deg_hist_X": {
+      "6": 4480,
+      "7": 4784,
+      "8": 1968,
+      "9": 544,
+      "10": 64
+    },
+    "weight_hist_X": {
+      "4": 2152,
+      "6": 1192,
+      "8": 2766,
+      "10": 560,
+      "12": 1660,
+      "16": 1140
+    },
+    "deg_hist_Z": {
+      "6": 4624,
+      "7": 4340,
+      "8": 2196,
+      "9": 580,
+      "10": 100
+    },
+    "weight_hist_Z": {
+      "4": 2446,
+      "6": 1360,
+      "8": 3096,
+      "10": 608,
+      "12": 1432,
+      "16": 996
+    }
+  },
+  "v27_haah_L7": {
+    "tag": "v27_haah_L7",
+    "family": "haah_3d",
+    "N": 686,
+    "M_X": 343,
+    "M_Z": 343,
+    "rank_HX": 342,
+    "rank_HZ": 342,
+    "K": 2,
+    "checks_per_qubit": 1.0,
+    "max_wX": 8,
+    "max_wZ": 8,
+    "mean_wX": 8.0,
+    "mean_wZ": 8.0,
+    "min_dX": 4,
+    "max_dX": 4,
+    "mean_dX": 4.0,
+    "min_dZ": 4,
+    "max_dZ": 4,
+    "mean_dZ": 4.0,
+    "L": 7,
+    "plan": [],
+    "pair_layers": 0,
+    "pairing_X": [],
+    "pairing_Z": [],
+    "deg_hist_X": {
+      "4": 686
+    },
+    "weight_hist_X": {
+      "8": 343
+    },
+    "deg_hist_Z": {
+      "4": 686
+    },
+    "weight_hist_Z": {
+      "8": 343
+    }
+  },
+  "v27_haah_L7_H1": {
+    "tag": "v27_haah_L7_H1",
+    "family": "haah_3d_paired",
+    "N": 686,
+    "M_X": 399,
+    "M_Z": 399,
+    "rank_HX": 342,
+    "rank_HZ": 342,
+    "K": 2,
+    "checks_per_qubit": 1.163265306122449,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.12280701754386,
+    "mean_wZ": 9.12280701754386,
+    "min_dX": 5,
+    "max_dX": 8,
+    "mean_dX": 5.3061224489795915,
+    "min_dZ": 5,
+    "max_dZ": 8,
+    "mean_dZ": 5.3061224489795915,
+    "L": 7,
+    "plan": [
+      [
+        0,
+        1
+      ]
+    ],
+    "pair_layers": 1,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 4
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 11
+      }
+    ],
+    "deg_hist_X": {
+      "5": 518,
+      "6": 136,
+      "7": 22,
+      "8": 10
+    },
+    "weight_hist_X": {
+      "8": 343,
+      "16": 56
+    },
+    "deg_hist_Z": {
+      "5": 515,
+      "6": 142,
+      "7": 19,
+      "8": 10
+    },
+    "weight_hist_Z": {
+      "8": 343,
+      "16": 56
+    }
+  },
+  "v27_haah_L7_H2": {
+    "tag": "v27_haah_L7_H2",
+    "family": "haah_3d_paired",
+    "N": 686,
+    "M_X": 455,
+    "M_Z": 455,
+    "rank_HX": 342,
+    "rank_HZ": 342,
+    "K": 2,
+    "checks_per_qubit": 1.3265306122448979,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.96923076923077,
+    "mean_wZ": 9.96923076923077,
+    "min_dX": 6,
+    "max_dX": 12,
+    "mean_dX": 6.612244897959184,
+    "min_dZ": 6,
+    "max_dZ": 12,
+    "mean_dZ": 6.612244897959184,
+    "L": 7,
+    "plan": [
+      [
+        0,
+        2
+      ]
+    ],
+    "pair_layers": 2,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 4
+      },
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 2,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 17
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 11
+      },
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 2,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 10
+      }
+    ],
+    "deg_hist_X": {
+      "6": 511,
+      "7": 15,
+      "8": 127,
+      "9": 1,
+      "10": 22,
+      "12": 10
+    },
+    "weight_hist_X": {
+      "8": 343,
+      "16": 112
+    },
+    "deg_hist_Z": {
+      "6": 507,
+      "7": 15,
+      "8": 135,
+      "9": 1,
+      "10": 18,
+      "12": 10
+    },
+    "weight_hist_Z": {
+      "8": 343,
+      "16": 112
+    }
+  },
+  "v27_haah_L7_H2c": {
+    "tag": "v27_haah_L7_H2c",
+    "family": "haah_3d_paired",
+    "N": 686,
+    "M_X": 455,
+    "M_Z": 454,
+    "rank_HX": 342,
+    "rank_HZ": 342,
+    "K": 2,
+    "checks_per_qubit": 1.3250728862973762,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.96923076923077,
+    "mean_wZ": 9.955947136563877,
+    "min_dX": 6,
+    "max_dX": 10,
+    "mean_dX": 6.612244897959184,
+    "min_dZ": 6,
+    "max_dZ": 10,
+    "mean_dZ": 6.588921282798834,
+    "L": 7,
+    "plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "pair_layers": 2,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 4
+      },
+      {
+        "coset": 1,
+        "cubes": 112,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 0,
+        "max_disp2": 22
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 11
+      },
+      {
+        "coset": 1,
+        "cubes": 110,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 55,
+        "shared_partner": 0,
+        "max_disp2": 27
+      }
+    ],
+    "deg_hist_X": {
+      "6": 390,
+      "7": 202,
+      "8": 71,
+      "9": 16,
+      "10": 7
+    },
+    "weight_hist_X": {
+      "8": 343,
+      "16": 112
+    },
+    "deg_hist_Z": {
+      "6": 391,
+      "7": 211,
+      "8": 64,
+      "9": 15,
+      "10": 5
+    },
+    "weight_hist_Z": {
+      "8": 343,
+      "16": 111
+    }
+  },
+  "v27_haah_L7_H3c": {
+    "tag": "v27_haah_L7_H3c",
+    "family": "haah_3d_paired",
+    "N": 686,
+    "M_X": 511,
+    "M_Z": 509,
+    "rank_HX": 342,
+    "rank_HZ": 342,
+    "K": 2,
+    "checks_per_qubit": 1.4868804664723032,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 10.63013698630137,
+    "mean_wZ": 10.609037328094303,
+    "min_dX": 7,
+    "max_dX": 12,
+    "mean_dX": 7.918367346938775,
+    "min_dZ": 7,
+    "max_dZ": 11,
+    "mean_dZ": 7.871720116618076,
+    "L": 7,
+    "plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "pair_layers": 3,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 4
+      },
+      {
+        "coset": 1,
+        "cubes": 112,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 0,
+        "max_disp2": 22
+      },
+      {
+        "coset": 2,
+        "cubes": 112,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 0,
+        "max_disp2": 14
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 11
+      },
+      {
+        "coset": 1,
+        "cubes": 110,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 55,
+        "shared_partner": 0,
+        "max_disp2": 27
+      },
+      {
+        "coset": 2,
+        "cubes": 110,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 55,
+        "shared_partner": 0,
+        "max_disp2": 11
+      }
+    ],
+    "deg_hist_X": {
+      "7": 330,
+      "8": 184,
+      "9": 100,
+      "10": 48,
+      "11": 18,
+      "12": 6
+    },
+    "weight_hist_X": {
+      "8": 343,
+      "16": 168
+    },
+    "deg_hist_Z": {
+      "7": 301,
+      "8": 224,
+      "9": 119,
+      "10": 32,
+      "11": 10
+    },
+    "weight_hist_Z": {
+      "8": 343,
+      "16": 166
+    }
+  },
+  "v27_haah_L7_H4c": {
+    "tag": "v27_haah_L7_H4c",
+    "family": "haah_3d_paired",
+    "N": 686,
+    "M_X": 567,
+    "M_Z": 565,
+    "rank_HX": 342,
+    "rank_HZ": 342,
+    "K": 2,
+    "checks_per_qubit": 1.6501457725947521,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 11.160493827160494,
+    "mean_wZ": 11.143362831858408,
+    "min_dX": 8,
+    "max_dX": 14,
+    "mean_dX": 9.224489795918368,
+    "min_dZ": 8,
+    "max_dZ": 13,
+    "mean_dZ": 9.177842565597668,
+    "L": 7,
+    "plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "pair_layers": 4,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 4
+      },
+      {
+        "coset": 1,
+        "cubes": 112,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 0,
+        "max_disp2": 22
+      },
+      {
+        "coset": 2,
+        "cubes": 112,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 0,
+        "max_disp2": 14
+      },
+      {
+        "coset": 3,
+        "cubes": 112,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 0,
+        "max_disp2": 14
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 111,
+        "cubes_on_lattice": 91,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 1,
+        "max_disp2": 11
+      },
+      {
+        "coset": 1,
+        "cubes": 110,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 55,
+        "shared_partner": 0,
+        "max_disp2": 27
+      },
+      {
+        "coset": 2,
+        "cubes": 110,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 55,
+        "shared_partner": 0,
+        "max_disp2": 11
+      },
+      {
+        "coset": 3,
+        "cubes": 110,
+        "cubes_on_lattice": 84,
+        "pairing": 1,
+        "pairs": 56,
+        "shared_partner": 2,
+        "max_disp2": 8
+      }
+    ],
+    "deg_hist_X": {
+      "8": 276,
+      "9": 156,
+      "10": 134,
+      "11": 81,
+      "12": 25,
+      "13": 11,
+      "14": 3
+    },
+    "weight_hist_X": {
+      "8": 343,
+      "16": 224
+    },
+    "deg_hist_Z": {
+      "8": 240,
+      "9": 183,
+      "10": 185,
+      "11": 60,
+      "12": 15,
+      "13": 3
+    },
+    "weight_hist_Z": {
+      "8": 343,
+      "16": 222
+    }
+  },
+  "v27_haah_L17": {
+    "tag": "v27_haah_L17",
+    "family": "haah_3d",
+    "N": 9826,
+    "M_X": 4913,
+    "M_Z": 4913,
+    "rank_HX": 4912,
+    "rank_HZ": 4912,
+    "K": 2,
+    "checks_per_qubit": 1.0,
+    "max_wX": 8,
+    "max_wZ": 8,
+    "mean_wX": 8.0,
+    "mean_wZ": 8.0,
+    "min_dX": 4,
+    "max_dX": 4,
+    "mean_dX": 4.0,
+    "min_dZ": 4,
+    "max_dZ": 4,
+    "mean_dZ": 4.0,
+    "L": 17,
+    "plan": [],
+    "pair_layers": 0,
+    "pairing_X": [],
+    "pairing_Z": [],
+    "deg_hist_X": {
+      "4": 9826
+    },
+    "weight_hist_X": {
+      "8": 4913
+    },
+    "deg_hist_Z": {
+      "4": 9826
+    },
+    "weight_hist_Z": {
+      "8": 4913
+    }
+  },
+  "v27_haah_L17_H1": {
+    "tag": "v27_haah_L17_H1",
+    "family": "haah_3d_paired",
+    "N": 9826,
+    "M_X": 5619,
+    "M_Z": 5620,
+    "rank_HX": 4912,
+    "rank_HZ": 4912,
+    "K": 2,
+    "checks_per_qubit": 1.1438021575412172,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.005161060686955,
+    "mean_wZ": 9.006405693950178,
+    "min_dX": 5,
+    "max_dX": 8,
+    "mean_dX": 5.149603093832689,
+    "min_dZ": 5,
+    "max_dZ": 8,
+    "mean_dZ": 5.1512314268267865,
+    "L": 17,
+    "plan": [
+      [
+        0,
+        1
+      ]
+    ],
+    "pair_layers": 1,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 1,
+        "max_disp2": 14
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 707,
+        "shared_partner": 3,
+        "max_disp2": 8
+      }
+    ],
+    "deg_hist_X": {
+      "5": 8585,
+      "6": 1038,
+      "7": 177,
+      "8": 26
+    },
+    "weight_hist_X": {
+      "8": 4913,
+      "16": 706
+    },
+    "deg_hist_Z": {
+      "5": 8455,
+      "6": 1281,
+      "7": 65,
+      "8": 25
+    },
+    "weight_hist_Z": {
+      "8": 4913,
+      "16": 707
+    }
+  },
+  "v27_haah_L17_H2": {
+    "tag": "v27_haah_L17_H2",
+    "family": "haah_3d_paired",
+    "N": 9826,
+    "M_X": 6325,
+    "M_Z": 6327,
+    "rank_HX": 4912,
+    "rank_HZ": 4912,
+    "K": 2,
+    "checks_per_qubit": 1.2876043150824343,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.78592885375494,
+    "mean_wZ": 9.787893156314208,
+    "min_dX": 6,
+    "max_dX": 12,
+    "mean_dX": 6.299206187665377,
+    "min_dZ": 6,
+    "max_dZ": 12,
+    "mean_dZ": 6.302462853653572,
+    "L": 17,
+    "plan": [
+      [
+        0,
+        2
+      ]
+    ],
+    "pair_layers": 2,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 1,
+        "max_disp2": 14
+      },
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 2,
+        "pairs": 706,
+        "shared_partner": 1,
+        "max_disp2": 13
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 707,
+        "shared_partner": 3,
+        "max_disp2": 8
+      },
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 2,
+        "pairs": 707,
+        "shared_partner": 3,
+        "max_disp2": 25
+      }
+    ],
+    "deg_hist_X": {
+      "6": 8584,
+      "7": 2,
+      "8": 1031,
+      "9": 12,
+      "10": 170,
+      "11": 2,
+      "12": 25
+    },
+    "weight_hist_X": {
+      "8": 4913,
+      "16": 1412
+    },
+    "deg_hist_Z": {
+      "6": 8434,
+      "7": 43,
+      "8": 1256,
+      "9": 5,
+      "10": 63,
+      "12": 25
+    },
+    "weight_hist_Z": {
+      "8": 4913,
+      "16": 1414
+    }
+  },
+  "v27_haah_L17_H2c": {
+    "tag": "v27_haah_L17_H2c",
+    "family": "haah_3d_paired",
+    "N": 9826,
+    "M_X": 6330,
+    "M_Z": 6326,
+    "rank_HX": 4912,
+    "rank_HZ": 4912,
+    "K": 2,
+    "checks_per_qubit": 1.2880113983309587,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 9.79083728278041,
+    "mean_wZ": 9.786911160290863,
+    "min_dX": 6,
+    "max_dX": 10,
+    "mean_dX": 6.307347852635864,
+    "min_dZ": 6,
+    "max_dZ": 10,
+    "mean_dZ": 6.300834520659475,
+    "L": 17,
+    "plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "pair_layers": 2,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 1,
+        "max_disp2": 14
+      },
+      {
+        "coset": 1,
+        "cubes": 1422,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 711,
+        "shared_partner": 0,
+        "max_disp2": 16
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 707,
+        "shared_partner": 3,
+        "max_disp2": 8
+      },
+      {
+        "coset": 1,
+        "cubes": 1410,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 2,
+        "max_disp2": 32
+      }
+    ],
+    "deg_hist_X": {
+      "6": 7543,
+      "7": 1632,
+      "8": 587,
+      "9": 42,
+      "10": 22
+    },
+    "weight_hist_X": {
+      "8": 4913,
+      "16": 1417
+    },
+    "deg_hist_Z": {
+      "6": 7546,
+      "7": 1669,
+      "8": 561,
+      "9": 35,
+      "10": 15
+    },
+    "weight_hist_Z": {
+      "8": 4913,
+      "16": 1413
+    }
+  },
+  "v27_haah_L17_H3c": {
+    "tag": "v27_haah_L17_H3c",
+    "family": "haah_3d_paired",
+    "N": 9826,
+    "M_X": 7039,
+    "M_Z": 7032,
+    "rank_HX": 4912,
+    "rank_HZ": 4912,
+    "K": 2,
+    "checks_per_qubit": 1.4320170974964381,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 10.416252308566557,
+    "mean_wZ": 10.410693970420933,
+    "min_dX": 7,
+    "max_dX": 12,
+    "mean_dX": 7.4618359454508445,
+    "min_dZ": 7,
+    "max_dZ": 11,
+    "mean_dZ": 7.450437614492164,
+    "L": 17,
+    "plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "pair_layers": 3,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 1,
+        "max_disp2": 14
+      },
+      {
+        "coset": 1,
+        "cubes": 1422,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 711,
+        "shared_partner": 0,
+        "max_disp2": 16
+      },
+      {
+        "coset": 2,
+        "cubes": 1417,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 709,
+        "shared_partner": 1,
+        "max_disp2": 25
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 707,
+        "shared_partner": 3,
+        "max_disp2": 8
+      },
+      {
+        "coset": 1,
+        "cubes": 1410,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 2,
+        "max_disp2": 32
+      },
+      {
+        "coset": 2,
+        "cubes": 1410,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 2,
+        "max_disp2": 32
+      }
+    ],
+    "deg_hist_X": {
+      "7": 7110,
+      "8": 1422,
+      "9": 862,
+      "10": 362,
+      "11": 44,
+      "12": 26
+    },
+    "weight_hist_X": {
+      "8": 4913,
+      "16": 2126
+    },
+    "deg_hist_Z": {
+      "7": 6987,
+      "8": 1497,
+      "9": 1127,
+      "10": 185,
+      "11": 30
+    },
+    "weight_hist_Z": {
+      "8": 4913,
+      "16": 2119
+    }
+  },
+  "v27_haah_L17_H4c": {
+    "tag": "v27_haah_L17_H4c",
+    "family": "haah_3d_paired",
+    "N": 9826,
+    "M_X": 7748,
+    "M_Z": 7738,
+    "rank_HX": 4912,
+    "rank_HZ": 4912,
+    "K": 2,
+    "checks_per_qubit": 1.5760227966619174,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 10.927207021166753,
+    "mean_wZ": 10.920651331093305,
+    "min_dX": 8,
+    "max_dX": 14,
+    "mean_dX": 8.616324038265825,
+    "min_dZ": 8,
+    "max_dZ": 13,
+    "mean_dZ": 8.600040708324853,
+    "L": 17,
+    "plan": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "pair_layers": 4,
+    "pairing_X": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 1,
+        "max_disp2": 14
+      },
+      {
+        "coset": 1,
+        "cubes": 1422,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 711,
+        "shared_partner": 0,
+        "max_disp2": 16
+      },
+      {
+        "coset": 2,
+        "cubes": 1417,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 709,
+        "shared_partner": 1,
+        "max_disp2": 25
+      },
+      {
+        "coset": 3,
+        "cubes": 1417,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 709,
+        "shared_partner": 1,
+        "max_disp2": 32
+      }
+    ],
+    "pairing_Z": [
+      {
+        "coset": 0,
+        "cubes": 1411,
+        "cubes_on_lattice": 1241,
+        "pairing": 1,
+        "pairs": 707,
+        "shared_partner": 3,
+        "max_disp2": 8
+      },
+      {
+        "coset": 1,
+        "cubes": 1410,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 2,
+        "max_disp2": 32
+      },
+      {
+        "coset": 2,
+        "cubes": 1410,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 2,
+        "max_disp2": 32
+      },
+      {
+        "coset": 3,
+        "cubes": 1410,
+        "cubes_on_lattice": 1224,
+        "pairing": 1,
+        "pairs": 706,
+        "shared_partner": 2,
+        "max_disp2": 32
+      }
+    ],
+    "deg_hist_X": {
+      "8": 6831,
+      "9": 904,
+      "10": 1298,
+      "11": 668,
+      "12": 81,
+      "13": 36,
+      "14": 8
+    },
+    "weight_hist_X": {
+      "8": 4913,
+      "16": 2835
+    },
+    "deg_hist_Z": {
+      "8": 6676,
+      "9": 1082,
+      "10": 1439,
+      "11": 581,
+      "12": 47,
+      "13": 1
+    },
+    "weight_hist_Z": {
+      "8": 4913,
+      "16": 2825
+    }
+  },
+  "v27_1s_X2_base": {
+    "tag": "v27_1s_X2_base",
+    "family": "welded_488_redundant",
+    "N": 240,
+    "M_X": 156,
+    "M_Z": 92,
+    "rank_HX": 146,
+    "rank_HZ": 90,
+    "K": 4,
+    "checks_per_qubit": 1.0333333333333334,
+    "max_wX": 8,
+    "max_wZ": 16,
+    "mean_wX": 5.641025641025641,
+    "mean_wZ": 7.826086956521739,
+    "min_dX": 3,
+    "max_dX": 5,
+    "mean_dX": 3.6666666666666665,
+    "min_dZ": 3,
+    "max_dZ": 3,
+    "mean_dZ": 3.0,
+    "base": "1s_X2",
+    "steps": [
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ]
+    ],
+    "F": 30,
+    "L_blk": 3,
+    "dim_F": 3.0959032742893844,
+    "pairings": [],
+    "star_loops": "",
+    "deg_hist_X": {
+      "3": 96,
+      "4": 128,
+      "5": 16
+    },
+    "weight_hist_X": {
+      "4": 76,
+      "6": 32,
+      "8": 48
+    },
+    "deg_hist_Z": {
+      "3": 240
+    },
+    "weight_hist_Z": {
+      "4": 16,
+      "6": 24,
+      "8": 36,
+      "12": 8,
+      "16": 8
+    }
+  },
+  "v27_1s_X2_S2": {
+    "tag": "v27_1s_X2_S2",
+    "family": "welded_488_redundant",
+    "N": 240,
+    "M_X": 236,
+    "M_Z": 140,
+    "rank_HX": 146,
+    "rank_HZ": 90,
+    "K": 4,
+    "checks_per_qubit": 1.5666666666666667,
+    "max_wX": 8,
+    "max_wZ": 20,
+    "mean_wX": 6.169491525423729,
+    "mean_wZ": 10.057142857142857,
+    "min_dX": 5,
+    "max_dX": 9,
+    "mean_dX": 6.066666666666666,
+    "min_dZ": 5,
+    "max_dZ": 7,
+    "mean_dZ": 5.866666666666666,
+    "loops_HX": 80,
+    "loops_HZ": 48,
+    "loop_weights_HX": {
+      "6": 32,
+      "8": 48
+    },
+    "loop_weights_HZ": {
+      "8": 2,
+      "12": 16,
+      "14": 8,
+      "16": 18,
+      "20": 4
+    },
+    "base": "1s_X2",
+    "steps": [
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ]
+    ],
+    "F": 30,
+    "L_blk": 3,
+    "dim_F": 3.0959032742893844,
+    "pairings": [],
+    "star_loops": "AB",
+    "deg_hist_X": {
+      "5": 96,
+      "6": 56,
+      "7": 72,
+      "8": 8,
+      "9": 8
+    },
+    "weight_hist_X": {
+      "4": 76,
+      "6": 64,
+      "8": 96
+    },
+    "deg_hist_Z": {
+      "5": 64,
+      "6": 144,
+      "7": 32
+    },
+    "weight_hist_Z": {
+      "4": 16,
+      "6": 24,
+      "8": 38,
+      "12": 24,
+      "14": 8,
+      "16": 26,
+      "20": 4
+    }
+  },
+  "v27_2s_X2_Z2_base": {
+    "tag": "v27_2s_X2_Z2_base",
+    "family": "welded_488_redundant",
+    "N": 5088,
+    "M_X": 2184,
+    "M_Z": 3016,
+    "rank_HX": 2174,
+    "rank_HZ": 2910,
+    "K": 4,
+    "checks_per_qubit": 1.0220125786163523,
+    "max_wX": 16,
+    "max_wZ": 16,
+    "mean_wX": 7.531135531135531,
+    "mean_wZ": 6.111405835543766,
+    "min_dX": 3,
+    "max_dX": 5,
+    "mean_dX": 3.2327044025157234,
+    "min_dZ": 3,
+    "max_dZ": 5,
+    "mean_dZ": 3.6226415094339623,
+    "base": "2s_X2_Z2",
+    "steps": [
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "Z"
+      ]
+    ],
+    "F": 636,
+    "L_blk": 9,
+    "dim_F": 2.937887474008692,
+    "pairings": [],
+    "star_loops": "",
+    "deg_hist_X": {
+      "3": 3936,
+      "4": 1120,
+      "5": 32
+    },
+    "weight_hist_X": {
+      "4": 512,
+      "6": 544,
+      "8": 744,
+      "12": 240,
+      "16": 144
+    },
+    "deg_hist_Z": {
+      "3": 2208,
+      "4": 2592,
+      "5": 288
+    },
+    "weight_hist_Z": {
+      "4": 1280,
+      "6": 768,
+      "8": 744,
+      "12": 208,
+      "16": 16
+    }
+  },
+  "v27_2s_X2_Z2_S2": {
+    "tag": "v27_2s_X2_Z2_S2",
+    "family": "welded_488_redundant",
+    "N": 5088,
+    "M_X": 3304,
+    "M_Z": 4552,
+    "rank_HX": 2174,
+    "rank_HZ": 2910,
+    "K": 4,
+    "checks_per_qubit": 1.5440251572327044,
+    "max_wX": 20,
+    "max_wZ": 16,
+    "mean_wX": 9.51089588377724,
+    "mean_wZ": 6.987697715289983,
+    "min_dX": 5,
+    "max_dX": 9,
+    "mean_dX": 6.176100628930818,
+    "min_dZ": 5,
+    "max_dZ": 9,
+    "mean_dZ": 6.251572327044025,
+    "loops_HX": 1120,
+    "loops_HZ": 1536,
+    "loop_weights_HX": {
+      "6": 64,
+      "8": 36,
+      "10": 48,
+      "12": 432,
+      "14": 144,
+      "16": 324,
+      "20": 72
+    },
+    "loop_weights_HZ": {
+      "6": 576,
+      "8": 320,
+      "10": 256,
+      "12": 336,
+      "16": 48
+    },
+    "base": "2s_X2_Z2",
+    "steps": [
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "Z"
+      ]
+    ],
+    "F": 636,
+    "L_blk": 9,
+    "dim_F": 2.937887474008692,
+    "pairings": [],
+    "star_loops": "AB",
+    "deg_hist_X": {
+      "5": 768,
+      "6": 2992,
+      "7": 1008,
+      "8": 304,
+      "9": 16
+    },
+    "weight_hist_X": {
+      "4": 512,
+      "6": 608,
+      "8": 780,
+      "10": 48,
+      "12": 672,
+      "14": 144,
+      "16": 468,
+      "20": 72
+    },
+    "deg_hist_Z": {
+      "5": 1280,
+      "6": 1968,
+      "7": 1264,
+      "8": 432,
+      "9": 144
+    },
+    "weight_hist_Z": {
+      "4": 1280,
+      "6": 1344,
+      "8": 1064,
+      "10": 256,
+      "12": 544,
+      "16": 64
+    }
+  },
+  "v27_3s_X2_X2_Z2_base": {
+    "tag": "v27_3s_X2_X2_Z2_base",
+    "family": "welded_488_redundant",
+    "N": 110400,
+    "M_X": 48224,
+    "M_Z": 64480,
+    "K": 4,
+    "checks_per_qubit": 1.0208695652173914,
+    "max_wX": 16,
+    "max_wZ": 18,
+    "mean_wX": 7.534173855341739,
+    "mean_wZ": 6.208436724565757,
+    "min_dX": 3,
+    "max_dX": 6,
+    "mean_dX": 3.2910144927536233,
+    "min_dZ": 3,
+    "max_dZ": 5,
+    "mean_dZ": 3.626086956521739,
+    "base": "3s_X2_X2_Z2",
+    "steps": [
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "Z"
+      ]
+    ],
+    "F": 13800,
+    "L_blk": 27,
+    "dim_F": 2.8922620441168325,
+    "pairings": [],
+    "star_loops": "",
+    "deg_hist_X": {
+      "3": 80256,
+      "4": 28544,
+      "5": 1216,
+      "6": 384
+    },
+    "weight_hist_X": {
+      "4": 11488,
+      "6": 11744,
+      "8": 16416,
+      "12": 5408,
+      "16": 3168
+    },
+    "deg_hist_Z": {
+      "3": 47616,
+      "4": 56448,
+      "5": 6336
+    },
+    "weight_hist_Z": {
+      "4": 26368,
+      "6": 17760,
+      "8": 14656,
+      "12": 5120,
+      "16": 384,
+      "18": 192
+    }
+  },
+  "v27_3s_X2_X2_Z2_S2": {
+    "tag": "v27_3s_X2_X2_Z2_S2",
+    "family": "welded_488_redundant",
+    "N": 110400,
+    "M_X": 72912,
+    "M_Z": 97296,
+    "K": 4,
+    "checks_per_qubit": 1.5417391304347825,
+    "max_wX": 20,
+    "max_wZ": 18,
+    "mean_wX": 9.50976519640114,
+    "mean_wZ": 7.161979937510278,
+    "min_dX": 5,
+    "max_dX": 10,
+    "mean_dX": 6.280579710144927,
+    "min_dZ": 5,
+    "max_dZ": 9,
+    "mean_dZ": 6.311884057971015,
+    "loops_HX": 24688,
+    "loops_HZ": 32816,
+    "loop_weights_HX": {
+      "6": 1280,
+      "8": 1032,
+      "10": 960,
+      "12": 9536,
+      "14": 3168,
+      "16": 7128,
+      "20": 1584
+    },
+    "loop_weights_HZ": {
+      "6": 12672,
+      "8": 3696,
+      "10": 6144,
+      "12": 8736,
+      "14": 416,
+      "16": 960,
+      "18": 192
+    },
+    "base": "3s_X2_X2_Z2",
+    "steps": [
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "X"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "Z"
+      ]
+    ],
+    "F": 13800,
+    "L_blk": 27,
+    "dim_F": 2.8922620441168325,
+    "pairings": [],
+    "star_loops": "AB",
+    "deg_hist_X": {
+      "5": 12096,
+      "6": 63904,
+      "7": 26592,
+      "8": 7136,
+      "9": 480,
+      "10": 192
+    },
+    "weight_hist_X": {
+      "4": 11488,
+      "6": 13024,
+      "8": 17448,
+      "10": 960,
+      "12": 14944,
+      "14": 3168,
+      "16": 10296,
+      "20": 1584
+    },
+    "deg_hist_Z": {
+      "5": 23040,
+      "6": 47136,
+      "7": 26272,
+      "8": 10656,
+      "9": 3296
+    },
+    "weight_hist_Z": {
+      "4": 26368,
+      "6": 30432,
+      "8": 18352,
+      "10": 6144,
+      "12": 13856,
+      "14": 416,
+      "16": 1344,
+      "18": 384
+    }
+  }
+}

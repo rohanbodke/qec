@@ -1470,6 +1470,96 @@ def render_fig_paper5(v26d):
     save_fig(fig, "fig_v30_5_raised_degree")
 
 
+def render_fig_paper6(v27):
+    """Loop checks and paired Haah (V27): (a) lifetime versus beta, (b, c) lifetime at one beta versus check budget."""
+    tab = v27.get("table_bposd", {})
+    bud = v27.get("budget", {})
+    if not tab:
+        return
+    fig = plt.figure(figsize=(7.20, 3.20))
+    gs = GridSpec(1, 3, figure=fig, width_ratios=[1.30, 1.00, 1.00], wspace=0.36, top=0.80, bottom=0.15, left=0.075, right=0.99)
+
+    def dstat(row):
+        return {"t_80": row["t_80"], "t_80_ci95": row["ci95"], "t_80_status": row["status"]}
+
+    # Panel (a): BP-OSD lifetime versus inverse temperature
+    ax_a = fig.add_subplot(gs[0, 0])
+    style_ax(ax_a, "a", x_off=-0.17, y_off=1.05)
+    curves = [
+        ("base",       C_SLATE, "o", "-",  3.8, "Welded color, unmodified ($11.8\\mathrm{k}$)"),
+        ("F2",         C_PURP,  "*", "-",  5.6, "+ 2 face pairings"),
+        ("F4",         C_BLUE,  "s", "-",  3.8, "+ 4 face pairings"),
+        ("S2",         C_GREEN, "o", "-",  4.6, "+ star loops"),
+        ("S2F1",       C_TEAL,  "^", "-",  4.2, "+ star loops + 1 pairing"),
+        ("haah17",     C_RED,   "P", "--", 4.4, "Haah $L{=}17$ ($9.8\\mathrm{k}$, prior)"),
+        ("haah17_H2c", C_AMBER, "D", "--", 3.6, "Haah $L{=}17$ + 2 cube pairings"),
+        ("haah17_H3c", "#9a3412", "v", "--", 4.0, "Haah $L{=}17$ + 3 cube pairings"),
+        ("haah17_H4c", "#450a0a", "X", "--", 4.2, "Haah $L{=}17$ + 4 cube pairings"),
+    ]
+    for kind, col, mk, ls, ms, lbl in curves:
+        xs, ys = [], []
+        for b in sorted(tab, key=float):
+            if kind not in tab[b]:
+                continue
+            d = dstat(tab[b][kind])
+            plot_dstat(ax_a, float(b), d, col, mk, ms)
+            if d["t_80_status"] == "measured":      # bounds are drawn as markers only, not joined by the line
+                xs.append(float(b)); ys.append(d["t_80"])
+        if xs:
+            ax_a.plot(xs, ys, color=col, ls=ls, lw=1.6 if kind == "S2" else 1.2, zorder=3)
+        ax_a.plot([], [], color=col, marker=mk, ls=ls, lw=1.2, ms=ms, label=lbl)
+    ax_a.set_yscale("log")
+    ax_a.set_xlim(2.35, 5.65)
+    ax_a.set_xticks([2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5])
+    ax_a.set_ylim(1.0e1, 1.0e15)
+    ax_a.set_xlabel("Inverse temp. $\\beta$ ($J = 1$)")
+    ax_a.set_ylabel("BP-OSD $t_{0.80}$")
+    handles, labels = ax_a.get_legend_handles_labels()
+
+    # Panels (b, c): lifetime at fixed beta against the two measures of the check budget
+    B_FIX = "3.50"
+    ladders = [
+        ("Welded, face pairs",   C_BLUE,  "s", ["base", "F1", "F2", "F3", "F4"], []),
+        ("Welded, loops",        C_GREEN, "o", ["S2", "S2F1"], ["SA", "SB"]),
+        ("Haah $L{=}17$, cube pairs", C_RED,   "P", ["haah17", "haah17_H1", "haah17_H2c", "haah17_H3c", "haah17_H4c"], ["haah17_H2"]),
+        ("Haah $L{=}7$, cube pairs",  C_AMBER, "D", ["haah7", "haah7_H1", "haah7_H2c", "haah7_H3c", "haah7_H4c"], ["haah7_H2"]),
+    ]
+    for j, (xkey, xlabel, lbl) in enumerate([
+        ("checks_per_qubit", "Checks per qubit", "b"), ("mean_degree", "Mean check degree of a qubit", "c"),
+    ]):
+        ax = fig.add_subplot(gs[0, 1 + j])
+        style_ax(ax, lbl, x_off=-0.20, y_off=1.05)
+        row = tab.get(B_FIX, {})
+        for name, col, mk, chain, extra in ladders:
+            xs, ys = [], []
+            for kind in chain + extra:
+                if kind not in row or kind not in bud:
+                    continue
+                d = dstat(row[kind])
+                x = bud[kind][xkey]
+                plot_dstat(ax, x, d, col, mk, 3.9, hollow=(kind in extra))
+                if kind in chain and d["t_80_status"] == "measured":
+                    xs.append(x); ys.append(d["t_80"])
+            if xs:
+                ax.plot(xs, ys, color=col, ls="-", lw=1.15, zorder=3)
+            if j == 0:
+                ax.plot([], [], color=col, marker=mk, ls="-", lw=1.15, ms=3.9, label=name)
+        ax.set_yscale("log")
+        ax.set_ylim(3.0e1, 1.0e15)
+        ax.set_xlabel(xlabel)
+        if j == 0:
+            ax.set_ylabel(f"BP-OSD $t_{{0.80}}$ at $\\beta = {float(B_FIX):.1f}$")
+            ax.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#cbd5e1", fontsize=5.2, borderpad=0.25, labelspacing=0.18, handlelength=1.4)
+
+    fig.legend(
+        handles, labels,
+        loc="upper center", bbox_to_anchor=(0.53, 0.995),
+        ncol=5, frameon=True, framealpha=0.95, edgecolor="#cbd5e1",
+        fontsize=5.4, columnspacing=0.8, handlelength=1.6, borderpad=0.26, labelspacing=0.20,
+    )
+    save_fig(fig, "fig_v31_6_loop_checks")
+
+
 def main():
     with open(ROOT / "verified_3d_local_L3_geometry.json") as f:
         geom = json.load(f)
@@ -1501,6 +1591,8 @@ def main():
     v25 = json.load(open(v25_p)) if v25_p.exists() else {"arms": {}}
     v26d_p = ROOT / "parsed_v26_degree4_sheets.json"
     v26d = json.load(open(v26d_p)) if v26d_p.exists() else {}
+    v27_p = ROOT / "parsed_v27_redundancy_tests.json"
+    v27 = json.load(open(v27_p)) if v27_p.exists() else {}
     ext_p = ROOT / "verified_v23_extensionA.json"
     ext_geom = json.load(open(ext_p)) if ext_p.exists() else {}
 
@@ -1516,6 +1608,7 @@ def main():
     render_fig_paper3(v20, v21, v22, v24, v24b, v25)
     render_fig_paper4(v20, v22, v23, v24, v24b, ext_geom)
     render_fig_paper5(v26d)
+    render_fig_paper6(v27)
 
 
 if __name__ == "__main__":
