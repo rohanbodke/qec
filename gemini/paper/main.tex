@@ -31,7 +31,7 @@
 \date{November 2026 --- MIT 6.S980: Quantum Error Correction}
 
 \begin{abstract}
-Recursive sheet welding can stabilize three-dimensional (3D) passive quantum memories, yet proof-motivated templates use extra parallel bridges and alternating steps that carry steep finite-size overhead. Under unit stabilizer couplings ($J = 1$), Glauber bath dynamics, single-shot readout, and 3D geometric locality, we ask which local features are actually needed at each scale and how BDL's construction can be simplified and strengthened. Showing that subdivision $L = 2$ violates a necessary 3D packing bound ($\log_2 \rho \approx 3.30 > 3$) leaves $L = 3$ as the smallest admissible scale. At pure $L = 3$, cutting nonlimiting bridges ($C_3 R_{X3}, R_{X3} R_{X3}$) and reordering steps on the exact same 3D complex---compact three-step $(X, Z, X)$ ($19\mathrm{k}$ qubits) and symmetric $(X, Z, Z, X)$ ($504\mathrm{k}$ qubits, $-28.9\%$)---lifts $\beta = 6.5$ lifetime by at least $585\times$ planar ($\ge 6.49 \times 10^6$) and $1{,}085\times$ torus ($\ge 1.24 \times 10^7$; lower bounds set by the simulation flip cap) over BDL's $709\mathrm{k}$ baseline ($1.11 \times 10^4$), with paired decoders confirming thermal crossing. Direct $J = 1$ benchmarks trace the remaining gap to Haah's Cubic Code to bulk degree-$2$ surface qubits. Replacing surface sheets with degree-$\ge 3$ 4.8.8 color-code sheets under asymmetric seams reaches $8.91 \times 10^6$ at $4{,}128$ qubits ($803\times$ BDL at $172\times$ fewer qubits). Balancing $X$ and $Z$ bottlenecks across recursive scales eliminates the remaining sector asymmetry at degree~$3$: high-rib step-1 reinforcement reaches $4.34 \times 10^7$ at $11{,}840$ qubits ($1.80 \times 10^9$ at $\beta = 7.0$), pure-$L = 3$ three-step $(X, X, Z)$ welding reaches $2.14 \times 10^8$ at $\beta = 6.5$ ($347\times$ above alternating $(X, Z, X)$ at identical $110{,}400$ qubits, $376\times$ above 1-step $L_{3,2}$, and $\ge 6.12 \times 10^9$ at $\beta = 7.0$), and alternating open boundaries hold invariant $K = 2$ up to $2.28 \times 10^7$ ($>2{,}100\times$ above open 2D $L = 12$).
+Recursive sheet welding can stabilize three-dimensional (3D) passive quantum memories, yet proof-motivated templates use extra parallel bridges and alternating steps that carry steep finite-size overhead. Under unit stabilizer couplings ($J = 1$), Glauber bath dynamics, single-shot readout, and 3D geometric locality, we ask which local features are actually needed at each scale and how BDL's construction can be simplified and strengthened. Showing that subdivision $L = 2$ violates a necessary 3D packing bound ($\log_2 \rho \approx 3.30 > 3$) leaves $L = 3$ as the smallest admissible scale. At pure $L = 3$, cutting nonlimiting bridges ($C_3 R_{X3}, R_{X3} R_{X3}$) and reordering steps on the exact same 3D complex---compact three-step $(X, Z, X)$ ($19\mathrm{k}$ qubits) and symmetric $(X, Z, Z, X)$ ($504\mathrm{k}$ qubits, $-28.9\%$)---lifts $\beta = 6.5$ lifetime by at least $585\times$ planar ($\ge 6.49 \times 10^6$) and $1{,}085\times$ torus ($\ge 1.24 \times 10^7$; lower bounds set by the simulation flip cap) over BDL's $709\mathrm{k}$ baseline ($1.11 \times 10^4$), with paired decoders confirming thermal crossing. Direct $J = 1$ benchmarks trace the remaining gap to Haah's Cubic Code to bulk degree-$2$ surface qubits. Replacing surface sheets with degree-$\ge 3$ 4.8.8 color-code sheets under asymmetric seams reaches $8.91 \times 10^6$ at $4{,}128$ qubits ($803\times$ BDL at $172\times$ fewer qubits). Balancing $X$ and $Z$ bottlenecks across recursive scales eliminates the remaining sector asymmetry at degree~$3$: high-rib step-1 reinforcement reaches $4.34 \times 10^7$ at $11{,}840$ qubits ($1.80 \times 10^9$ at $\beta = 7.0$), pure-$L = 3$ three-step $(X, X, Z)$ welding reaches $2.14 \times 10^8$ at $\beta = 6.5$ ($347\times$ above alternating $(X, Z, X)$ at identical $110{,}400$ qubits, $376\times$ above 1-step $L_{3,2}$, and $\ge 6.12 \times 10^9$ at $\beta = 7.0$), and alternating open boundaries hold invariant $K = 2$ up to $2.28 \times 10^7$ ($>2{,}100\times$ above open 2D $L = 12$). A fourth step ($2{,}391{,}168$ qubits, all eight orders) does not sustain it: only $(X, X, X, Z)$ gains ($2.09\times$, $4.47 \times 10^8$), and alternating $(X, Z, X, Z)$ falls to $0.14\times$ its two-step parent.
 \end{abstract}
 
 \maketitle
@@ -200,7 +200,7 @@ $R_{Z3} R_3^{ZX}$ & Plan. & $464{,}104$ & $6.5$ & $Z$ & $7.39{\times}10^6$ $[6.0
 \begin{figure*}[!tbp]
   \centering
   \includegraphics[width=0.97\textwidth]{../figures/fig_v29_3_benchmarks_and_color.pdf}
-  \caption{(a)~BP-OSD recovery time $t_{0.80}$ versus inverse temperature $\beta$ at unit coupling ($J = 1$) comparing prior baselines (2D Toric, Michnicki 1-cycle, Haah $L = 7$) against pure-$L = 3$ surface ($C_3 R_3^{ZX}$) and balanced degree-$3$ 4.8.8 color-code hierarchies (high-rib 2-step $X_{5,4} Z_{3,1}$ and 3-step $XXZ$). (b)~Complete $\beta = 6.5$ landscape across qubit count $N$, showing unwelded 2D 4.8.8 collapse, self-dual seam ablation, BDL $R_3 R_3$, symmetric $XZZX$ surface hierarchies, and the rising degree-$3$ color-code frontier ($347\times$ jump from alternating 3s $XZX$ to 3s $XXZ$ at matched $N = 110{,}400$). Open markers with up (down) arrows are lower (upper) bounds.}
+  \caption{(a)~BP-OSD recovery time $t_{0.80}$ versus inverse temperature $\beta$ at unit coupling ($J = 1$) comparing prior baselines (2D Toric, Michnicki 1-cycle, Haah $L = 7$) against pure-$L = 3$ surface ($C_3 R_3^{ZX}$) and balanced degree-$3$ 4.8.8 color-code hierarchies (high-rib 2-step $X_{5,4} Z_{3,1}$ and 3-step $XXZ$). (b)~Complete $\beta = 6.5$ landscape across qubit count $N$, showing unwelded 2D 4.8.8 collapse, self-dual seam ablation, BDL $R_3 R_3$, symmetric $XZZX$ surface hierarchies, and the degree-$3$ color-code frontier ($347\times$ jump from alternating 3s $XZX$ to 3s $XXZ$ at matched $N = 110{,}400$) through all eight four-step orders ($N = 2{,}391{,}168$; only $XXXZ$ rises, open stars mark the other seven). Open markers with up (down) arrows are lower (upper) bounds.}
   \label{fig:benchmarks}
 \end{figure*}
 
@@ -268,7 +268,7 @@ While welded 4.8.8 color codes overcome degree-$2$ sheet diffusion, our alternat
 
 \begin{figure*}[!tbp]
   \centering
-  \includegraphics[width=0.97\textwidth]{../figures/fig_v29_4_scaling_and_boundaries.pdf}
+  \includegraphics[width=0.93\textwidth]{../figures/fig_v29_4_scaling_and_boundaries.pdf}
   \caption{(a)~Welded degree-$3$ 4.8.8 color-code lifetimes at fixed $\beta = 6.5$ ($J = 1$) across three regimes: high-rib 2-step reinforcement ($K = 4$), 3-step alternating $XZX$ versus scale-balanced $XXZ$ ($K = 4$, $26\times$ and $347\times$ gains at matched $N$), and open-boundary planar hierarchies ($K = 2$, $>2{,}100\times$ above open 2D $L = 12$; the open marker with an arrow is the flip-cap lower bound of the 3-step run). (b)~Periodic Haah ($\mathbb{T}^3$) contrast: top panel shows logical count $K(L)$ oscillating across $L = 3\text{--}17$ versus invariant $K = 2$ (open color) and $K = 1$ (planar surface); bottom panel shows fixed-$\beta$ turnover above $L = 5\text{--}9$ (open triangles mark $L = 15, K = 50$).}
   \label{fig:regimes}
 \end{figure*}
@@ -311,10 +311,39 @@ Plan.\ 3s $XXZ$ & $110{,}400$ ($2.89$) & $18$ & --- & ${\ge}\!1.98{\times}10^7\,
 \raggedright\footnotesize $^*$At one step ($s = 1, L_{\mathrm{blk}} = 3$), boundary-face counts precede the asymptotic $d_{\mathrm{pack}}(3, 2) = 2.80 < 3$ scaling reached for $s \ge 2$.
 \end{table}
 
+\subsection{A Fourth Step: All Eight Step Orders}
+\label{sec:fourstep}
+
+Does lifetime keep rising with one more step? Every pure-$L = 3$, two-bridge, four-step torus code shares one $298{,}896$-face complex ($N = 2{,}391{,}168$, $w_{\max} \le 24$, $R_{\max} = 4.65$, $K = 4$ from exact sparse ranks; Appendix~\ref{app:construction}); only the step order differs, and exchanging $X \leftrightarrow Z$ exchanges $H_X$ and $H_Z$, leaving eight distinct orders. To avoid choosing a fourth step after seeing data, we ran all eight (Table~\ref{tab:fourstep} and Fig.~\ref{fig:benchmarks}b).
+
+Only $(X, X, X, Z)$---one more coarse $X$ step behind the three-step record---improves on it: $1.40\times$, $3.12\times$, and $2.09\times$ $[1.10, 3.57]$ at $\beta = 5.5, 6.0, 6.5$ (reaching $4.47 \times 10^8$) for $21.7\times$ more qubits. The gain moves the bottleneck rather than removing it: at $\beta = 6.5$, $t_Z$ rises from $2.24 \times 10^8$ to $\ge 1.97 \times 10^9$ (a flip-cap bound), while $t_X$, protected only by the fine $Z$ step, falls from $2.43 \times 10^9$ to $4.47 \times 10^8$ and now limits. A coarse $Z$ step instead, $(Z, X, X, Z)$, drops lifetime to $0.054\times$ the record, and the alternating order $(X, Z, X, Z)$ of BDL's template reaches only $8.47 \times 10^5$, $0.14\times$ $[0.10, 0.22]$ that of its two-step parent Color $R_3$ ($0.11\times$ and $0.32\times$ at $\beta = 6.0, 5.5$). The other seven orders all sit below the three-step record at every temperature: a coarse step multiplies the lifetime of the sector it protects by $1.4\times$, $3.1\times$, and $\ge 8.8\times$ ($\beta = 5.5, 6.0, 6.5$) but divides the other sector's by $2.5\text{--}20\times$, and each step protects only one sector. Thus at $\beta = 5.5\text{--}6.5$ the one gain is at most $3.1\times$ and leaves a limiting sector that falls with depth; BDL's gadgeted $\ell \ge 7$ construction and colder temperatures remain untested.
+
+\begin{table}[!tbp]
+\caption{All eight four-step orders (coarse to fine) of pure-$L = 3$ two-bridge welded 4.8.8 color tori ($N = 2{,}391{,}168$, $K = 4$): BP-OSD $t_{0.80}$ ($64 + 64$ trajectories, none capped before a crossing), $\beta = 6.5$ limiting sector ($^\dagger$$Z$ at $\beta \le 6.0$), and $\beta = 6.5$ ratio to 3-step $XXZ$ $2{-}2{-}2$.}
+\label{tab:fourstep}
+{\scriptsize
+\setlength{\tabcolsep}{0.5pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccr}
+Order & Lim. & $\beta{=}5.5$ & $\beta{=}6.0$ & $\beta{=}6.5$ $t_{0.80}^{\mathrm{BP}}$ [$95\%$ CI] & vs.\ $XXZ$ \\
+\colrule
+$XXXZ$ & $X^\dagger$ & $2.05{\times}10^5$ & $7.17{\times}10^6$ & $4.47{\times}10^8$ $[3.01, 5.92]{\times}10^8$ & $2.09$ \\
+$ZXXZ$ & $Z$ & $4.37{\times}10^4$ & $4.83{\times}10^5$ & $1.15{\times}10^7$ $[1.04, 1.26]{\times}10^7$ & $5.4{\times}10^{-2}$ \\
+$XZXZ$ & $Z$ & $1.16{\times}10^4$ & $7.13{\times}10^4$ & $8.47{\times}10^5$ $[7.55, 10.3]{\times}10^5$ & $4.0{\times}10^{-3}$ \\
+$XXZX$ & $X$ & $6.27{\times}10^3$ & $3.13{\times}10^4$ & $2.42{\times}10^5$ $[2.24, 2.74]{\times}10^5$ & $1.1{\times}10^{-3}$ \\
+$XXZZ$ & $Z$ & $3.71{\times}10^3$ & $1.69{\times}10^4$ & $5.70{\times}10^4$ $[4.66, 6.20]{\times}10^4$ & $2.7{\times}10^{-4}$ \\
+$XZXX$ & $X$ & $2.17{\times}10^3$ & $6.69{\times}10^3$ & $2.10{\times}10^4$ $[2.02, 2.20]{\times}10^4$ & $9.9{\times}10^{-5}$ \\
+$XZZZ$ & $Z$ & $2.00{\times}10^3$ & $5.93{\times}10^3$ & $1.69{\times}10^4$ $[1.42, 1.88]{\times}10^4$ & $7.9{\times}10^{-5}$ \\
+$XXXX$ & $X$ & $1.23{\times}10^3$ & $3.59{\times}10^3$ & $1.02{\times}10^4$ $[0.87, 1.08]{\times}10^4$ & $4.8{\times}10^{-5}$ \\
+\end{tabular}
+\end{ruledtabular}
+}
+\end{table}
+
 \section{Conclusion}
 \label{sec:conclusion}
 
-Three clear design principles govern finite-size 3D-local welded quantum memories. First, geometric packing requires subdivision $L \ge 3$ ($d_{\mathrm{pack}} \in [2.52, 2.80] < 3$), and retaining logical protection requires whole-bridge selection in nonlimiting sectors ($C_3 R_{X3}, R_{X3} R_{X3}$) rather than partial bridge-arm pruning. Second, simply reordering welding steps on the exact same 3D complex---into three-step $(X, Z, X)$ or symmetric $(X, Z, Z, X)$---raises surface-code lifetimes by at least $585\text{--}1{,}085\times$ while removing hundreds of thousands of seam qubits, with paired BP-OSD confirming physical thermal crossing. Third, overcoming the bulk degree-$2$ bottleneck of surface sheets via degree-$\ge 3$ 4.8.8 color codes and balancing sectors across scales---via high-rib step-1 reinforcement ($4.34 \times 10^7$ at $11{,}840$ qubits; $1.80 \times 10^9$ at $\beta = 7.0$), scale-balanced three-step $(X, X, Z)$ welding ($2.14 \times 10^8$ at $\beta = 6.5$ and $\ge 6.12 \times 10^9$ at $\beta = 7.0$), and alternating open boundaries ($2.28 \times 10^7$ at $K = 2$)---achieves multi-order-of-magnitude gains in 3D-local degree-$3$ architectures, pointing naturally toward higher-degree welded sheets and longer open-boundary runs next. Code, verification scripts, and data are available at \url{https://github.com/rohanbodke/qec/tree/main/gemini}.
+Three clear design principles govern finite-size 3D-local welded quantum memories. First, geometric packing requires subdivision $L \ge 3$ ($d_{\mathrm{pack}} \in [2.52, 2.80] < 3$), and retaining logical protection requires whole-bridge selection in nonlimiting sectors ($C_3 R_{X3}, R_{X3} R_{X3}$) rather than partial bridge-arm pruning. Second, simply reordering welding steps on the exact same 3D complex---into three-step $(X, Z, X)$ or symmetric $(X, Z, Z, X)$---raises surface-code lifetimes by at least $585\text{--}1{,}085\times$ while removing hundreds of thousands of seam qubits, with paired BP-OSD confirming physical thermal crossing. Third, overcoming the bulk degree-$2$ bottleneck of surface sheets via degree-$\ge 3$ 4.8.8 color codes and balancing sectors across scales---via high-rib step-1 reinforcement ($4.34 \times 10^7$ at $11{,}840$ qubits; $1.80 \times 10^9$ at $\beta = 7.0$), scale-balanced three-step $(X, X, Z)$ welding ($2.14 \times 10^8$ at $\beta = 6.5$ and $\ge 6.12 \times 10^9$ at $\beta = 7.0$), and alternating open boundaries ($2.28 \times 10^7$ at $K = 2$)---achieves multi-order-of-magnitude gains in 3D-local degree-$3$ architectures through three steps. A fourth step does not continue the trend: of all eight orders at $2{,}391{,}168$ qubits only $(X, X, X, Z)$ gains ($2.09\times$), and the alternating order falls to $0.14\times$ its two-step parent, so these $L = 3$ instances show no sustained growth with depth at $\beta = 5.5\text{--}6.5$; colder temperatures, higher-degree sheets, and BDL's gadgeted embedding remain open. Code, verification scripts, and data are available at \url{https://github.com/rohanbodke/qec/tree/main/gemini}.
 
 \appendix
 
@@ -369,58 +398,9 @@ $R_3 R_3^{ZX}$ & $504{,}352$ & $(231{,}168, 298{,}896)$ & $81$ & $2.869$ & $(7.3
 }
 \end{table}
 
-Starting from the planar seed $[[2, 1, (2, 1)]]$ ($H_Z = (1\;1)$) or 1-face torus ($K = 2$), surface edges ($d = 2$) and $X$-weld seams hold one qubit in $d$ face checks, while $Z$-weld seams hold $d - 1$ pair qubits; minimum-weight $\mathbb{F}_2$ vertex checks yield $w_{\max} \le 7$. Following BDL Theorem~2 \cite{selfcorrecting3D}, vertex shifts $\|\eta\|_\infty \le 0.30$ and unit translation embed all Table~\ref{tab:specs} codes with $R_{\max} \le 3.79$. For 4.8.8 color codes (Section~\ref{sec:color}), each face hosts eight corner qubits ($N = 8F$; $K = 4$ torus, $K = 2$ alternating open boundaries), with weight-8 face checks, asymmetric edge/seam checks, and nullspace vertex checks giving $R_{\max} \le 4.53$ (zero degree-$4$ edges on single-bridge T-junction steps).
+Starting from the planar seed $[[2, 1, (2, 1)]]$ ($H_Z = (1\;1)$) or 1-face torus ($K = 2$), surface edges ($d = 2$) and $X$-weld seams hold one qubit in $d$ face checks, while $Z$-weld seams hold $d - 1$ pair qubits; minimum-weight $\mathbb{F}_2$ vertex checks yield $w_{\max} \le 7$. Following BDL Theorem~2 \cite{selfcorrecting3D}, vertex shifts $\|\eta\|_\infty \le 0.30$ and unit translation embed all Table~\ref{tab:specs} codes with $R_{\max} \le 3.79$. For 4.8.8 color codes (Section~\ref{sec:color}), each face hosts eight corner qubits ($N = 8F$; $K = 4$ torus, $K = 2$ alternating open boundaries), with weight-8 face checks, asymmetric edge/seam checks, and nullspace vertex checks giving $R_{\max} \le 4.53$ through three steps (zero degree-$4$ edges on single-bridge T-junction steps); over two to four two-bridge steps $R_{\max}$ grows $3.01 \to 4.25 \to 4.65$ and peak unit-cube occupancy $156 \to 377 \to 933$.
 
-Every CSS code was verified for $H_X H_Z^T = 0 \pmod 2$ and exact logical commutation. Exact search certifies barriers $(\Delta_X, \Delta_Z) = (2, 3)$ on $C_3, R_{Z3}$, $(3, 2)$ on $C_3^{ZX}, R_{X3}^{ZX}$, and $(3, 3)$ on $R_{X3}, R_3, R_{Z3}^{ZX}, R_3^{ZX}$; on 1-step 4.8.8 color codes, search certifies $(3, 3)$ on torus 1-step $R_1$, self-dual $R_2^{\mathrm{SD}}$, and T-junction $L_3$, $(3, 4)$ on asymmetric torus $R_2$, $(3, {\ge}5)$ on high-rib $L_{4,3}$ and $L_{5,4}$ ($R_{\max} = 3.01\text{--}3.19$ for 2-step $X_{4,3}/X_{5,4}$), and $(2, 4)$ on open planar 1-step $R_2$.
-
-\section{Surface-Code Quotient, Pruning, and Interface Details}
-\label{app:surface_diagnostics}
-
-Grouping $X$ errors modulo $\mathrm{rowspace}(H_X)$ forms an exact Markov chain on syndromes and logical parity. For any $K = 1$ symmetric quotient with clean states $a = (0, 0)$ and $b = (0, 1)$, logical involution $\sigma(s, \ell) = (s, \ell \oplus 1)$ satisfies $\pi_{\sigma(x)} = \pi_x$ and $q_{\sigma(x)} = 1 - q_x$, reducing transition-path theory \cite{metzner2009tpt} to
-\begin{equation}
-  T_{\mathrm{clean}} = \mathbb{E}_a[\tau_b] = \frac{Z}{2\kappa} = \frac{Z}{2\Gamma \bar{h}},
-  \label{eq:tclean_identity}
-\end{equation}
-separating birth rate $\Gamma = \sum_{i \ne a} r_{ai}$ from crossing probability $\bar{h}$. At $\beta = 7.0$, one-step $C_3$ ($N = 41$, barrier~$2$) has $T_{\mathrm{clean}}^X \approx 2.61 \times 10^5$ ($\bar{h} = 3.06 \times 10^{-4}$), whereas two-bridge $R_3$ ($N = 44$, barrier~$3$) reaches $9.41 \times 10^7$ ($\bar{h} = 7.40 \times 10^{-7}$). Scaling symmetric $\Delta E = 0$ moves by $\mu \in (0, 1]$ obeys $0 \le d\log\kappa / d\log\mu \le 1$, so slowing flat moves cannot shorten $T_{\mathrm{clean}}$ (a four-state non-symmetric counterexample with $c_{12} = \mu$ gives $\mathbb{E}_0[\tau_3](1.0) = 0.7038 > 0.6994$), and Kron reduction \cite{dorfler2011kron} on $C_3$ at $\mu = \lambda e^{-\beta}$ gives $\kappa_{C_3} \sim \frac{3(\lambda + 1)}{\lambda + 3}e^{-2\beta}$. On matched 3D-local $L = 4$ modules ($N = 2{,}926, d_{\mathrm{pack}} = 2.54$), centered bridges delay first failure $6.19\times$ ($1{,}127$ vs.\ $182$), while offset bridges heal $3.8\times$ more excursions ($P_{\mathrm{healed}} = 0.478$ vs.\ $0.126$), leaving operational $t_{0.80}$ within $1.66\times$.
-
-Table~\ref{tab:pruning} summarizes the $C_3$ arm-pruning breakdown (where $Z$-pruning opens $K = 12$ gauge modes \cite{poulin2005} and barrier-$(1, 1)$ paths), and Table~\ref{tab:transfer} compares our zero-parameter $3 \times 3$ interface-probe predictions ($\mathcal{P}_{3\times 3}(B)$, $8{,}956\text{--}12{,}852$ qubits) with full two-cycle outcomes.
-
-\begin{table}[!htbp]
-\caption{Bridge-arm pruning on $C_3$ at $\beta = 6.5$ ($n_X = n_Z = 512$, UF readout, $10{,}000$ bootstrap draws).}
-\label{tab:pruning}
-{\scriptsize
-\setlength{\tabcolsep}{1.1pt}
-\begin{ruledtabular}
-\begin{tabular}{lccccr}
-Variant & $N$ & $\mathrm{rk}(H_X, H_Z)$ & $K/K_{\mathrm{t}}$ & $(\Delta_X,\Delta_Z)$ & UF $t_{0.80}$ [$95\%$ CI] \\
-\colrule
-Full & $1{,}036$ & $(561, 474)$ & $1/1$ & $(2, 3)$ & $3{,}503$ $[2{,}847, 4{,}243]$ \\
-Prune $X$ & $1{,}028$ & $(560, 467)$ & $1/1$ & $(2, 3)$ & $3{,}959$ $[3{,}153, 4{,}726]$ \\
-Prune $Z$ & $971$ & $(503, 456)$ & $12/1$ & $(1, 1)$ & $127.4$ $[97.5, 149.1]$ \\
-Prune both & $963$ & $(502, 449)$ & $12/1$ & $(1, 1)$ & $98.0$ $[81.0, 121.4]$ \\
-\end{tabular}
-\end{ruledtabular}
-}
-\end{table}
-
-\begin{table}[!htbp]
-\caption{Zero-fitted-parameter $3 \times 3$ interface-probe predictions ($\beta = 6.5$) versus pure-$L = 3$ outcomes ($10{,}000$ bootstrap draws). The probe recipe was frozen and hashed before an earlier $L = 2$-coarse campaign; these $L = 3$ predictions apply it unchanged but postdate that freeze and are not covered by the hash.}
-\label{tab:transfer}
-{\scriptsize
-\setlength{\tabcolsep}{1.0pt}
-\begin{ruledtabular}
-\begin{tabular}{lccccc}
-Contrast ($L{=}3$) & $\Delta N$ & $(N^{-1},\Gamma^{-1})$ & Pred. & UF & BP [$95\%$ CI] \\
-\colrule
-$C_3 R_{X3} / C_3 R_3$ & $-27.1\%$ & $(1.37, 0.91)$ & $2.89$ & $2.21$ & $2.25$ $[1.43, 2.65]$ \\
-$C_3 R_{Z3} / C_3 R_3$ & $-3.5\%$ & $(1.04, 1.02)$ & $0.111$ & $0.092$ & $0.096$ $[0.075, 0.118]$ \\
-$C_3 R_{X3} / C_3 R_{Z3}$ & $-24.4\%$ & $(1.32, 0.89)$ & $26.0$ & $24.0$ & $23.5$ $[14.1, 30.2]$ \\
-$C_3 R_{X3} / R_3 R_3$ & $-39.2\%$ & $(1.65, 1.02)$ & $3.19$ & $3.51$ & $3.82$ $[2.39, 4.47]$ \\
-$R_{X3} R_{X3} / R_3 R_3$ & $-33.7\%$ & $(1.51, 0.96)$ & $1.87$ & $4.42$ & $4.71$ $[3.57, 5.59]$ \\
-\end{tabular}
-\end{ruledtabular}
-}
-\end{table}
+Every CSS code was verified for $H_X H_Z^T = 0 \pmod 2$ and exact logical commutation. Four-step color-code ranks (hence $K = 4$) use sparse $\mathbb{F}_2$ elimination, validated bit for bit against dense elimination on three-step $XXZ$. Exact search certifies barriers $(\Delta_X, \Delta_Z) = (2, 3)$ on $C_3, R_{Z3}$, $(3, 2)$ on $C_3^{ZX}, R_{X3}^{ZX}$, and $(3, 3)$ on $R_{X3}, R_3, R_{Z3}^{ZX}, R_3^{ZX}$; on 1-step 4.8.8 color codes, search certifies $(3, 3)$ on torus 1-step $R_1$, self-dual $R_2^{\mathrm{SD}}$, and T-junction $L_3$, $(3, 4)$ on asymmetric torus $R_2$, $(3, {\ge}5)$ on high-rib $L_{4,3}$ and $L_{5,4}$ ($R_{\max} = 3.01\text{--}3.19$ for 2-step $X_{4,3}/X_{5,4}$), and $(2, 4)$ on open planar 1-step $R_2$.
 
 \section{Paired Four-Decoder Calibration}
 \label{app:decoders}
@@ -454,6 +434,55 @@ $C_3 R_3^{ZX}$ ($6.5$) & $1.00$ & $1.00$ $[0.96, 1.00]$ & $0.00$ & $0.00$ \\
 $C_3 R_3^{ZX}$ ($7.0$) & $1.00$ & $1.00$ $[1.00, 1.00]$ & $0.00$ & $0.00$ \\
 $R_3 R_3^{ZX}$ ($6.5$) & $1.00$ & $1.00$ $[1.00, 1.00]$ & $0.00$ & $0.00$ \\
 $R_{Z3} R_3^{ZX}$ ($6.5$) & $1.00$ & $1.00$ $[1.00, 1.00]$ & $0.00$ & $0.00$ \\
+\end{tabular}
+\end{ruledtabular}
+}
+\end{table}
+
+\section{Surface-Code Quotient, Pruning, and Interface Details}
+\label{app:surface_diagnostics}
+
+Grouping $X$ errors modulo $\mathrm{rowspace}(H_X)$ forms an exact Markov chain on syndromes and logical parity. For any $K = 1$ symmetric quotient with clean states $a = (0, 0)$ and $b = (0, 1)$, logical involution $\sigma(s, \ell) = (s, \ell \oplus 1)$ satisfies $\pi_{\sigma(x)} = \pi_x$ and $q_{\sigma(x)} = 1 - q_x$, reducing transition-path theory \cite{metzner2009tpt} to
+\begin{equation}
+  T_{\mathrm{clean}} = \mathbb{E}_a[\tau_b] = \frac{Z}{2\kappa} = \frac{Z}{2\Gamma \bar{h}},
+  \label{eq:tclean_identity}
+\end{equation}
+separating birth rate $\Gamma = \sum_{i \ne a} r_{ai}$ from crossing probability $\bar{h}$. At $\beta = 7.0$, one-step $C_3$ ($N = 41$, barrier~$2$) has $T_{\mathrm{clean}}^X \approx 2.61 \times 10^5$ ($\bar{h} = 3.06 \times 10^{-4}$), whereas two-bridge $R_3$ ($N = 44$, barrier~$3$) reaches $9.41 \times 10^7$ ($\bar{h} = 7.40 \times 10^{-7}$). Scaling symmetric $\Delta E = 0$ moves by $\mu \in (0, 1]$ obeys $0 \le d\log\kappa / d\log\mu \le 1$, so slowing flat moves cannot shorten $T_{\mathrm{clean}}$ (a four-state non-symmetric counterexample with $c_{12} = \mu$ gives $\mathbb{E}_0[\tau_3](1.0) = 0.7038 > 0.6994$), and Kron reduction \cite{dorfler2011kron} on $C_3$ at $\mu = \lambda e^{-\beta}$ gives $\kappa_{C_3} \sim \frac{3(\lambda + 1)}{\lambda + 3}e^{-2\beta}$. On matched 3D-local $L = 4$ modules ($N = 2{,}926, d_{\mathrm{pack}} = 2.54$), centered bridges delay first failure $6.19\times$ ($1{,}127$ vs.\ $182$), while offset bridges heal $3.8\times$ more excursions ($P_{\mathrm{healed}} = 0.478$ vs.\ $0.126$), leaving operational $t_{0.80}$ within $1.66\times$.
+
+\begin{table}[!htbp]
+\caption{Bridge-arm pruning on $C_3$ at $\beta = 6.5$ ($n_X = n_Z = 512$, UF readout, $10{,}000$ bootstrap draws).}
+\label{tab:pruning}
+{\scriptsize
+\setlength{\tabcolsep}{1.1pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccr}
+Variant & $N$ & $\mathrm{rk}(H_X, H_Z)$ & $K/K_{\mathrm{t}}$ & $(\Delta_X,\Delta_Z)$ & UF $t_{0.80}$ [$95\%$ CI] \\
+\colrule
+Full & $1{,}036$ & $(561, 474)$ & $1/1$ & $(2, 3)$ & $3{,}503$ $[2{,}847, 4{,}243]$ \\
+Prune $X$ & $1{,}028$ & $(560, 467)$ & $1/1$ & $(2, 3)$ & $3{,}959$ $[3{,}153, 4{,}726]$ \\
+Prune $Z$ & $971$ & $(503, 456)$ & $12/1$ & $(1, 1)$ & $127.4$ $[97.5, 149.1]$ \\
+Prune both & $963$ & $(502, 449)$ & $12/1$ & $(1, 1)$ & $98.0$ $[81.0, 121.4]$ \\
+\end{tabular}
+\end{ruledtabular}
+}
+\end{table}
+
+Table~\ref{tab:pruning} summarizes the $C_3$ arm-pruning breakdown (where $Z$-pruning opens $K = 12$ gauge modes \cite{poulin2005} and barrier-$(1, 1)$ paths), and Table~\ref{tab:transfer} compares our zero-parameter $3 \times 3$ interface-probe predictions ($\mathcal{P}_{3\times 3}(B)$, $8{,}956\text{--}12{,}852$ qubits) with full two-cycle outcomes.
+
+\begin{table}[!htbp]
+\caption{Zero-fitted-parameter $3 \times 3$ interface-probe predictions ($\beta = 6.5$) versus pure-$L = 3$ outcomes ($10{,}000$ bootstrap draws). The probe recipe was frozen and hashed before an earlier $L = 2$-coarse campaign; these $L = 3$ predictions apply it unchanged but postdate that freeze and are not covered by the hash.}
+\label{tab:transfer}
+{\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Contrast ($L{=}3$) & $\Delta N$ & $(N^{-1},\Gamma^{-1})$ & Pred. & UF & BP [$95\%$ CI] \\
+\colrule
+$C_3 R_{X3} / C_3 R_3$ & $-27.1\%$ & $(1.37, 0.91)$ & $2.89$ & $2.21$ & $2.25$ $[1.43, 2.65]$ \\
+$C_3 R_{Z3} / C_3 R_3$ & $-3.5\%$ & $(1.04, 1.02)$ & $0.111$ & $0.092$ & $0.096$ $[0.075, 0.118]$ \\
+$C_3 R_{X3} / C_3 R_{Z3}$ & $-24.4\%$ & $(1.32, 0.89)$ & $26.0$ & $24.0$ & $23.5$ $[14.1, 30.2]$ \\
+$C_3 R_{X3} / R_3 R_3$ & $-39.2\%$ & $(1.65, 1.02)$ & $3.19$ & $3.51$ & $3.82$ $[2.39, 4.47]$ \\
+$R_{X3} R_{X3} / R_3 R_3$ & $-33.7\%$ & $(1.51, 0.96)$ & $1.87$ & $4.42$ & $4.71$ $[3.57, 5.59]$ \\
 \end{tabular}
 \end{ruledtabular}
 }

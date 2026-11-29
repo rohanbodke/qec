@@ -49,6 +49,12 @@ preserving exact CSS commutation $H_X H_Z^T = 0 \pmod 2$, the seed's rank-derive
    - **Scale-balanced pure-$L = 3$ three-step $(X, X, Z)$ welding:** Putting two coarse/middle $X$ steps behind one fine $Z$ step removes weight-$24$ checks ($w_{\max} = 18$) and turns 3-step scaling sharply upward: at $81{,}888$ qubits, `v24_3s_X1_X2_Z1` reaches **$3.67 \times 10^7$** ($\beta = 6.5$, $26.0\times$ alternating $1{-}2{-}1$, $X/Z = 1.5\times$, i.i.d. BP-OSD $5.04\%$); reinforcing all three steps in `v24b_3s_X2_X2_Z2` ($110{,}400$ qubits, $\dim_F = 2.892 < 3$) reaches **$2.14 \times 10^8$** ($\beta = 6.5$, $d\ln t_{0.80}/d\beta = 7.29$, **$346.6\times$** $[232.4, 593.2]$ over matched-$N$ alternating `R3X3r2`, **$376\times$** over 1-step $L_{3,2}$, $225\times$ over $422\mathrm{k}$ surface $C_3 R_3^{ZX}$, i.i.d. BP-OSD $4.59\%$ vs. UF $1.10\%$) and **$\ge 6.12 \times 10^9$** at $\beta = 7.0$ (flip-cap lower bound: all $32$ $Z$ trajectories are capped at the crossing; `v24_3s_X2_X2_Z1` $89.5\mathrm{k}$ reaches $7.04 \times 10^7$ at $\beta = 6.5$, $1.26 \times 10^9$ at $\beta = 7.0$; T-junction `v24b_3s_X2_X2_Zjog1` $92.6\mathrm{k}$ reaches $3.63 \times 10^7$).
    - **Open-boundary planar $K = 2$ scaling:** Open planar `v24_plan_2s_X5r4_Z3r1` ($11{,}840$ qubits, $K = 2$) climbs **$5.50\times$** over `v23_plan_cc2s_RX3` to **$2.28 \times 10^7$** at $\beta = 6.5$ ($>2{,}100\times$ above open 2D $L = 12$, $X/Z \ge 1.9\times$), while 3-step open planar `v24b_plan_3s_X2_X2_Z2` ($110{,}400$ qubits, $K = 2$) is only bounded below at **$\ge 1.98 \times 10^7$**: all $64 + 64$ trajectories exhaust the $1.5 \times 10^8$-flip budget between $t = 1.8 \times 10^7$ and $3.2 \times 10^7$ with recovery still $0.98$, so these runs do not yet test whether open boundaries limit 3-step scaling.
 
+9. **Fourth-Step Test Across All Eight Step Orders (`src/verify_3d_v25_four_step.py`, `cluster_v9/build_v25_four_step.py`, `cluster_v9/prep_logicals_sparse.cpp`, `src/parse_v25_four_step.py`, `432` tasks on MIT ORCD, `0` errors, no trajectory capped before any $t_{0.80}$ crossing):**
+   - **Complete enumeration at $2{,}391{,}168$ qubits:** Every pure-$L = 3$, two-bridge, four-step torus color code shares one $298{,}896$-face complex ($N = 2{,}391{,}168$, $\dim_F = 2.869$, $w_{\max} \le 24$); only the step order differs, and swapping $X \leftrightarrow Z$ in the order swaps $H_X$ and $H_Z$ exactly, which leaves eight distinct orders. All eight were run at $\beta = 5.5, 6.0, 6.5$ with $64 + 64$ trajectories each, so no fourth step was chosen after seeing data. $K = 4$ is computed for all eight from exact sparse GF(2) ranks (the engine's dense `prep_logicals` cannot reach this size; the sparse tool reproduces a committed three-step log line byte for byte). The check range keeps creeping with depth in our simple placement: $R_{\max} = 3.01 \to 4.25 \to 4.65$ and peak unit-cube occupancy $156 \to 377 \to 933$ for two, three, and four two-bridge steps.
+   - **Only $(X, X, X, Z)$ gains:** `v25_4s_XXXZ` reaches **$4.47 \times 10^8$** ($[3.01, 5.92] \times 10^8$) at $\beta = 6.5$, **$2.09\times$** ($[1.10, 3.57]$) the three-step `v24b_3s_X2_X2_Z2` record for $21.7\times$ more qubits ($3.12\times$ $[2.30, 3.99]$ at $\beta = 6.0$, $7.17 \times 10^6$; $1.40\times$ $[1.14, 1.58]$ at $\beta = 5.5$, $2.05 \times 10^5$). The gain moves the bottleneck rather than removing it: at $\beta = 6.5$ the $Z$ sector rises $2.24 \times 10^8 \to \ge 1.97 \times 10^9$ (`t_80_Z_status: lower_bound_flip_cap`) while the $X$ sector, protected only by the single fine $Z$ step, falls $2.43 \times 10^9 \to 4.47 \times 10^8$ and now limits.
+   - **Every other order falls below the three-step record at all three temperatures:** $(Z, X, X, Z)$ reaches $1.15 \times 10^7$ ($0.054\times$ $[0.032, 0.080]$ at $\beta = 6.5$; $0.21\times$ and $0.30\times$ at $\beta = 6.0, 5.5$); the alternating order $(X, Z, X, Z)$ of BDL's template reaches only $8.47 \times 10^5$, **$0.14\times$** ($[0.10, 0.22]$) that of its two-step parent `v22_cc2s_R3` ($0.11\times$ at $\beta = 6.0$, $0.32\times$ at $\beta = 5.5$) and $1.37\times$ ($[1.16, 1.76]$) its three-step $(X, Z, X)$ predecessor; $(X, X, Z, X)$ $2.42 \times 10^5$, $(X, X, Z, Z)$ $5.70 \times 10^4$, $(X, Z, X, X)$ $2.10 \times 10^4$, $(X, Z, Z, Z)$ $1.69 \times 10^4$, and $(X, X, X, X)$ $1.02 \times 10^4$ follow.
+   - **Reading:** relative to the three-step record, a coarse step multiplies the lifetime of the sector it protects by $1.4\times$, $3.1\times$, and $\ge 8.8\times$ ($\beta = 5.5, 6.0, 6.5$) and divides the other sector's by $2.5\text{--}20\times$; each step protects only one sector, so these $L = 3$ instances show no sustained growth of lifetime with depth at $\beta = 5.5\text{--}6.5$. This does not test BDL's gadgeted $\ell \ge 7$ construction or colder temperatures.
+
 ## Reproducing All Suites
 
 ```bash
@@ -57,10 +63,11 @@ python3 src/verify_3d_local_embeddings_and_L3.py
 python3 src/verify_3d_color_welded_algebra.py
 python3 src/verify_3d_extensionA_and_regimes.py
 python3 src/verify_3d_v24_degree3_balanced.py
+python3 src/verify_3d_v25_four_step.py
 python3 src/eval_L3_collared_predictions.py
 python3 src/verify_local_quotients_and_algebra.py
 
-# 2. Build V21 (surface), V20 (benchmarks), V22 (color), V23 (Extension A), and V24/V24b (balanced degree-3) campaigns
+# 2. Build V21 (surface), V20 (benchmarks), V22 (color), V23 (Extension A), V24/V24b (balanced degree-3), and V25 (four-step) campaigns
 python3 cluster_v9/build_v21_3d_local.py
 python3 cluster_v9/build_v20_benchmarks.py
 python3 cluster_v9/build_v20b_j1.py
@@ -68,14 +75,17 @@ python3 cluster_v9/build_v22_color_welded.py
 python3 cluster_v9/build_v23_extensionA.py
 python3 cluster_v9/build_v24_degree3_balanced.py
 python3 cluster_v9/build_v24b_xxz_clincher.py
+g++ -O3 -std=c++20 cluster_v9/prep_logicals_sparse.cpp -o prep_logicals_sparse   # V25 needs sparse ranks at N = 2.39M
+python3 cluster_v9/build_v25_four_step.py                                        # MIT ORCD; work dir from QMEM_WORK_DIR
 
-# 3. Parse V21 (648), V20 (630), V22 (564), V23 (270), V24 (372), and V24b (120) tasks with 10,000-draw bootstrap CIs
+# 3. Parse V21 (648), V20 (630), V22 (564), V23 (270), V24 (372), V24b (120), and V25 (432) tasks with 10,000-draw bootstrap CIs
 python3 src/parse_v21_3d_local.py
 python3 src/parse_v20_benchmarks.py
 python3 src/parse_v22_color_welded.py
 python3 src/parse_v23_extensionA.py
 python3 src/parse_v24_degree3_balanced.py
 python3 src/parse_v24b_xxz_clincher.py
+python3 src/parse_v25_four_step.py
 
 # 4. Render paper figures and compile REVTeX 4.2 manuscripts
 python3 src/render_v26_3d_local_figures.py
@@ -94,5 +104,6 @@ cd .. && pdflatex proposal_improved.tex && bibtex proposal_improved && pdflatex 
 - `cluster_v22_results.txt`, `v22_code_specs.json`, `parsed_v22_color_welded.json`, `cluster_v9/build_v22_color_welded.py`, `src/parse_v22_color_welded.py`, `cluster_v9/slurm_worker_v22.sh`: Raw trajectory logs (`564` tasks, `0` errors) and bootstrap parser for the V22 3D-local welded 4.8.8 color-code campaign.
 - `verified_v23_extensionA.json`, `v23_code_specs.json`, `cluster_v23_results.txt`, `parsed_v23_extensionA.json`, `cluster_v9/build_v23_extensionA.py`, `cluster_v9/slurm_worker_v23.sh`, `src/verify_3d_extensionA_and_regimes.py`, `src/parse_v23_extensionA.py`: V23 (`270` tasks, `0` errors) geometries, exact dimer-trap / Haah $K(L)$ certificates, and bootstrap parser for T-junction dispersion and open-boundary planar hierarchies.
 - `verified_v24_degree3_balanced.json`, `v24_code_specs.json`, `cluster_v24_results.txt`, `parsed_v24_degree3_balanced.json`, `v24b_code_specs.json`, `cluster_v24b_results.txt`, `parsed_v24b_xxz_clincher.json`, `src/verify_3d_v24_degree3_balanced.py`, `src/parse_v24_degree3_balanced.py`, `src/parse_v24b_xxz_clincher.py`, `cluster_v9/build_v24_degree3_balanced.py`, `cluster_v9/slurm_worker_v24.sh`, `cluster_v9/build_v24b_xxz_clincher.py`, `cluster_v9/slurm_worker_v24b.sh`: Cross-scale $X/Z$-balanced degree-$3$ welded 4.8.8 color-code verification, SubMIT logs (`372` + `120` tasks, `0` errors), and bootstrap analyses.
+- `verified_v25_four_step.json`, `v25_code_specs.json`, `cluster_v25_results.txt`, `parsed_v25_four_step.json`, `src/verify_3d_v25_four_step.py`, `src/parse_v25_four_step.py`, `cluster_v9/build_v25_four_step.py`, `cluster_v9/prep_logicals_sparse.cpp`, `cluster_v9/slurm_worker_v25.sh`: Fourth-step test on all eight step orders of the $2{,}391{,}168$-qubit welded 4.8.8 color code: duality and $\mathbb{R}^3$ embedding certificates, exact sparse ranks, MIT ORCD logs (`432` tasks, `0` errors), and bootstrap analysis against the two- and three-step codes.
 - `cluster_v20_results.txt`, `parsed_v20_benchmarks.json`, `src/parse_v20_benchmarks.py`: Cross-family $J = 1$ benchmarks across 2D Toric, Michnicki 1-cycle 3D Welded, and $\mathbb{Z}^3$-local Haah's Cubic Code.
 - `src/render_v26_3d_local_figures.py`, `figures/fig_v26_*.{pdf,png}`, `figures/fig_v29_*.{pdf,png}`: Publication figure generator and vector graphics for Figures 1–4 of the main paper plus supporting plots.

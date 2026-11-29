@@ -1065,13 +1065,14 @@ def render_fig9(v20, v21, v22, v23, ext_geom):
     save_fig(fig, "fig_v28_9_regimes_and_dispersion")
 
 
-def render_fig_paper3(v20, v21, v22, v24, v24b):
+def render_fig_paper3(v20, v21, v22, v24, v24b, v25):
     """Two-panel J=1 cross-family benchmark: (a) temperature scaling, (b) beta=6.5 N landscape."""
     arms20 = v20["arms"]
     arms21 = v21["arms"]
     arms22 = v22["arms"]
     arms24 = v24["arms"]
     arms24b = v24b["arms"]
+    arms25 = v25.get("arms", {})
     fig = plt.figure(figsize=(7.15, 3.10))
     gs = GridSpec(1, 2, figure=fig, width_ratios=[1.00, 1.16], wspace=0.28, top=0.80, bottom=0.16, left=0.09, right=0.985)
 
@@ -1213,13 +1214,27 @@ def render_fig_paper3(v20, v21, v22, v24, v24b):
             arrowprops=dict(arrowstyle="->", color=C_PURP, lw=1.0, ls="--"),
         )
 
-    # Ours: degree-3 welded color-code scaling frontier (1s -> 2s RX3 -> 2s X5r4 -> 3s XXZ2)
+    # Ours: degree-3 welded color-code scaling frontier (1s -> 2s RX3 -> 2s X5r4 -> 3s XXZ2 -> 4s XXXZ)
     frontier_color = [
         (arms22.get("v22_cc1s_L3r2__b6.50"),      C_PURP, "*", "1s $L_{3,2}$", (1.00, 3.40), "center"),
         (arms22.get("v22_cc2s_RX3__b6.50"),       C_PURP, "*", "2s $R_{X3}$", (0.58, 1.35), "right"),
         (arms24.get("v24_2s_X5r4_Z3r1__b6.50"),   C_BLUE, "^", "2s $X_{5,4}$", (0.55, 2.35), "right"),
         (arms24b.get("v24b_3s_X2_X2_Z2__b6.50"),  C_PURP, "*", "3s $XXZ$\n($347\\times$)", (0.95, 4.10), "center"),
+        (arms25.get("v25_4s_XXXZ__b6.50"),        C_PURP, "*", "4s $XXXZ$\n($2.1\\times$)", (1.05, 4.10), "center"),
     ]
+
+    # The other seven four-step orders at the same N = 2,391,168 (open stars): all below the 3s XXZ record
+    for seq, lbl_mult in [("ZXXZ", 1.00), ("XZXZ", 1.00), ("XXZX", 1.00), ("XXZZ", None), ("XZXX", None), ("XZZZ", None), ("XXXX", None)]:
+        arm = arms25.get(f"v25_4s_{seq}__b6.50")
+        if arm is None:
+            continue
+        d = arm["decoders"]["bposd"]
+        plot_dstat(ax_b, arm["N"], d, C_PURP, "*", 5.0, hollow=True)
+        if lbl_mult is not None:
+            ax_b.text(arm["N"] * 1.40, d["t_80"] * lbl_mult, f"${seq}$", fontsize=5.1, color=C_PURP, ha="left", va="center")
+    if "v25_4s_XXZZ__b6.50" in arms25 and "v25_4s_XXXX__b6.50" in arms25:
+        y_mid = math.sqrt(arms25["v25_4s_XXZZ__b6.50"]["decoders"]["bposd"]["t_80"] * arms25["v25_4s_XXXX__b6.50"]["decoders"]["bposd"]["t_80"])
+        ax_b.text(arms25["v25_4s_XXXX__b6.50"]["N"] * 1.40, y_mid, "$XXZZ$, $XZXX$,\n$XZZZ$, $XXXX$", fontsize=4.9, color=C_PURP, ha="left", va="center")
     cxs, cys = [], []
     for arm, col, mk, txt, mult, ha_al in frontier_color:
         if arm is None:
@@ -1245,7 +1260,7 @@ def render_fig_paper3(v20, v21, v22, v24, v24b):
 
     ax_b.set_xscale("log")
     ax_b.set_yscale("log")
-    ax_b.set_xlim(50.0, 2.2e6)
+    ax_b.set_xlim(50.0, 4.0e7)
     ax_b.set_ylim(80.0, 6.5e9)
     ax_b.set_xlabel("Physical qubits $N$ ($\\beta = 6.5$)")
     ax_b.set_ylabel("BP-OSD $t_{0.80}$")
@@ -1396,6 +1411,8 @@ def main():
     v24 = json.load(open(v24_p)) if v24_p.exists() else {"arms": {}, "iid_arms": {}}
     v24b_p = ROOT / "parsed_v24b_xxz_clincher.json"
     v24b = json.load(open(v24b_p)) if v24b_p.exists() else {"arms": {}, "iid_arms": {}}
+    v25_p = ROOT / "parsed_v25_four_step.json"
+    v25 = json.load(open(v25_p)) if v25_p.exists() else {"arms": {}}
     ext_p = ROOT / "verified_v23_extensionA.json"
     ext_geom = json.load(open(ext_p)) if ext_p.exists() else {}
 
@@ -1408,7 +1425,7 @@ def main():
     render_fig7(v20, v21, v22)
     render_fig8(v20, v21, v22)
     render_fig9(v20, v21, v22, v23, ext_geom)
-    render_fig_paper3(v20, v21, v22, v24, v24b)
+    render_fig_paper3(v20, v21, v22, v24, v24b, v25)
     render_fig_paper4(v20, v22, v23, v24, v24b, ext_geom)
 
 

@@ -1,0 +1,118 @@
+{
+  "duality": {
+    "X|Z": {
+      "N": 240,
+      "exact": true
+    },
+    "XX|ZZ": {
+      "N": 5088,
+      "exact": true
+    },
+    "XZ|ZX": {
+      "N": 5088,
+      "exact": true
+    },
+    "XXX|ZZZ": {
+      "N": 110400,
+      "exact": true
+    },
+    "XXZ|ZZX": {
+      "N": 110400,
+      "exact": true
+    },
+    "XZX|ZXZ": {
+      "N": 110400,
+      "exact": true
+    },
+    "XZZ|ZXX": {
+      "N": 110400,
+      "exact": true
+    }
+  },
+  "embedding": {
+    "XZXZ": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "ZXXZ": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "XXXZ": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "XXZX": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "XXZZ": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "XZXX": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "XZZZ": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    },
+    "XXXX": {
+      "planar_L_blk": 81,
+      "planar_F": 298896,
+      "planar_N": 2391168,
+      "R_max": 4.649607224848249,
+      "rho_max_per_unit_cube": 933,
+      "mean_qubits_per_occupied_cube": 31.66690504568931,
+      "dim_F": 2.869040128129581
+    }
+  },
+  "four_step_classes": [
+    "XXXX",
+    "XXXZ",
+    "XXZX",
+    "XXZZ",
+    "XZXX",
+    "XZXZ",
+    "XZZZ",
+    "ZXXZ"
+  ],
+  "R_max_all_orders": 4.649607224848249,
+  "rho_max_all_orders": 933
+}
