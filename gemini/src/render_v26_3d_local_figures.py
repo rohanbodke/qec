@@ -1560,6 +1560,89 @@ def render_fig_paper6(v27):
     save_fig(fig, "fig_v31_6_loop_checks")
 
 
+def render_fig_paper7(v28):
+    """Welding scan (V28): loop-code lifetime of fifteen two-step weldings against qubit count at two
+    temperatures, and the lifetimes of the two error types against each other."""
+    tab = v28.get("table_bposd", {})
+    bud = v28.get("budget", {})
+    if not tab:
+        return
+    fig = plt.figure(figsize=(7.20, 3.05))
+    gs = GridSpec(1, 3, figure=fig, wspace=0.36, top=0.79, bottom=0.155, left=0.075, right=0.99)
+    first = [("X3r1", "o", "$X_{3,1}$"), ("X3r2", "s", "$X_{3,2}$"), ("X4r3", "^", "$X_{4,3}$"), ("X5r4", "D", "$X_{5,4}$")]
+    second = [("Z2r1", C_AMBER, "$Z_{2,1}$"), ("Z3r1", C_GREEN, "$Z_{3,1}$"), ("Z3r2", C_BLUE, "$Z_{3,2}$")]
+    points = [(f"{a}_{s}", mk, col) for a, mk, _ in first for s, col, _ in second]
+    points += [("X3jog1_Z3jog1", "o", C_SLATE), ("X3r2_Z3jog1", "s", C_SLATE), ("X4r3_Z3jog1", "^", C_SLATE)]
+    haah = [("haah7_H2c", "P", "$L{=}7$, 2 sets"), ("haah7_H3c", "X", "$L{=}7$, 3 sets"),
+            ("haah17_H2c", "P", "$L{=}17$, 2 sets"), ("haah17_H3c", "X", "$L{=}17$, 3 sets")]
+    ref = "X5r4_Z3r1"
+
+    def dstat(row):
+        return {"t_80": row["t_80"], "t_80_ci95": row["ci95"], "t_80_status": row["status"]}
+
+    # Panels (a, b): lifetime with loops against the number of qubits
+    for j, (b, lbl) in enumerate([("3.00", "a"), ("3.50", "b")]):
+        ax = fig.add_subplot(gs[0, j])
+        style_ax(ax, lbl, x_off=-0.20, y_off=1.05)
+        row = tab.get(b, {})
+        for w, mk, col in points:
+            r = row.get(f"{w}_S2")
+            if not r:
+                continue
+            x = bud[f"{w}_S2"]["N"]
+            if w == ref:
+                ax.plot([x], [r["t_80"]], marker="o", ms=10.5, mfc="none", mec=C_DARK, mew=0.8, ls="none", zorder=3)
+            plot_dstat(ax, x, dstat(r), col, mk, 4.3)
+        for hk, mk, _ in haah:
+            if hk in row:
+                plot_dstat(ax, bud[hk]["N"], dstat(row[hk]), C_RED, mk, 4.6)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(450, 2.2e4)
+        ax.set_xlabel("Qubits $N$")
+        ax.set_ylabel(f"BP-OSD $t_{{0.80}}$ at $\\beta = {float(b):.1f}$")
+
+    # Panel (c): the two error types against each other
+    ax = fig.add_subplot(gs[0, 2])
+    style_ax(ax, "c", x_off=-0.20, y_off=1.05)
+    row = tab.get("3.00", {})
+    lo, hi = float("inf"), 0.0
+    for w, mk, col in points:
+        r = row.get(f"{w}_S2")
+        if not r:
+            continue
+        x, y = r["t_80_Z"], r["t_80_X"]
+        x_bound, y_bound = (r[k].startswith("lower_bound") for k in ("t_80_Z_status", "t_80_X_status"))
+        if w == ref:
+            ax.plot([x], [y], marker="o", ms=10.5, mfc="none", mec=C_DARK, mew=0.8, ls="none", zorder=3)
+        ax.plot([x], [y], marker=mk, ms=4.3, mfc="white" if (x_bound or y_bound) else col, mec=col, mew=1.2, ls="none", zorder=4)
+        if y_bound:
+            bound_arrow(ax, x, y, col, up=True)
+        lo, hi = min(lo, x, y), max(hi, x, y)
+    if hi > 0.0:
+        lo, hi = 10.0 ** math.floor(math.log10(lo)), 10.0 ** math.ceil(math.log10(hi))
+        ax.plot([lo, hi], [lo, hi], color=C_SLATE, ls=":", lw=0.9, zorder=2)
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("$Z$-error $t_{0.80}$ at $\\beta = 3.0$")
+    ax.set_ylabel("$X$-error $t_{0.80}$ at $\\beta = 3.0$")
+
+    handles = [plt.Line2D([], [], marker=mk, ls="none", ms=4.3, mfc="#94a3b8", mec="#64748b", label=f"first step {lb}") for _, mk, lb in first]
+    handles += [plt.Line2D([], [], marker="s", ls="none", ms=4.6, mfc=col, mec=col, label=f"second step {lb}") for _, col, lb in second]
+    handles += [plt.Line2D([], [], marker="s", ls="none", ms=4.6, mfc=C_SLATE, mec=C_SLATE, label="staggered second step")]
+    handles += [plt.Line2D([], [], marker="o", ls="none", ms=8.5, mfc="none", mec=C_DARK, mew=0.8, label="welding of Fig. 6")]
+    handles += [plt.Line2D([], [], marker="P", ls="none", ms=4.6, mfc=C_RED, mec=C_RED, label="Haah, 2 cube sets paired"),
+                plt.Line2D([], [], marker="X", ls="none", ms=4.6, mfc=C_RED, mec=C_RED, label="Haah, 3 cube sets paired")]
+    fig.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.53, 0.995),
+        ncol=6, frameon=True, framealpha=0.95, edgecolor="#cbd5e1",
+        fontsize=5.4, columnspacing=0.8, handlelength=1.2, borderpad=0.26, labelspacing=0.20,
+    )
+    save_fig(fig, "fig_v32_7_welding_scan")
+
+
 def main():
     with open(ROOT / "verified_3d_local_L3_geometry.json") as f:
         geom = json.load(f)
@@ -1593,6 +1676,8 @@ def main():
     v26d = json.load(open(v26d_p)) if v26d_p.exists() else {}
     v27_p = ROOT / "parsed_v27_redundancy_tests.json"
     v27 = json.load(open(v27_p)) if v27_p.exists() else {}
+    v28_p = ROOT / "parsed_v28_welding_scan.json"
+    v28 = json.load(open(v28_p)) if v28_p.exists() else {}
     ext_p = ROOT / "verified_v23_extensionA.json"
     ext_geom = json.load(open(ext_p)) if ext_p.exists() else {}
 
@@ -1609,6 +1694,7 @@ def main():
     render_fig_paper4(v20, v22, v23, v24, v24b, ext_geom)
     render_fig_paper5(v26d)
     render_fig_paper6(v27)
+    render_fig_paper7(v28)
 
 
 if __name__ == "__main__":
