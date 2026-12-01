@@ -1,0 +1,489 @@
+\documentclass[aps,prx,reprint,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\dbltopfraction}{0.86}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{4}
+
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Fb}{\mathbb{F}_2}
+
+\begin{document}
+
+\title{Design Principles for Compact Three-Dimensional Self-Correcting Quantum Memories}
+
+\author{Harshil Avlani}
+\affiliation{Department of Physics and Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
+\author{Rohan Bodke}
+\affiliation{Department of Physics and Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
+\author{Rushil Shah}
+\affiliation{Department of Physics and Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
+\author{Yichen Li}
+\affiliation{Department of Physics and Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
+
+\date{November 2026 --- MIT 6.S980: Quantum Error Correction}
+
+\begin{abstract}
+Balasubramanian, Davydova, and Lin (BDL) recently showed that a local stabilizer Hamiltonian in three dimensions can store a qubit for a time exponential in a power of the system size, by alternately refining and doubling a two-dimensional sheaf code. Their explicit construction is tuned for the proof rather than for finite sizes: one full cycle at the proof's scale factor $\ell = 8$ already uses $56{,}312$ qubits, and in our kinetic Monte Carlo simulations at inverse temperature $\beta = 7$ it survives $58$ times shorter than an eight-qubit seed. Here we take the construction apart and identify four design choices that control finite-size behavior: the seed topology and rib connectivity, the refinement scale and subdivision rule, the order of the $X$ and $Z$ doubling steps, and the trade-off between the number of checks acting on each qubit and the weight of those checks. Closed seeds refined at $\ell \in \{2, 3\}$ give lifetimes that grow at every recursion step for $\beta \ge 6.5$, reaching $t_{80} = 3.0 \times 10^8$ with $8{,}552$ qubits. Using these choices we build compact BDL-derived codes in open $\mathbb{R}^3$, including rank-three sheaves twisted by a flat $\mathrm{PSL}(2,7)$ bundle on a genus-two surface and rotation-symmetric self-dual codes that fold into non-CSS memories with as few as $938$ qubits. Local block lifts that place four checks on every qubit give the longest lifetimes when all checks have equal strength (above $3.6 \times 10^{11}$ at $6{,}720$ qubits), whereas bounded-weight sheaf codes win by factors of $5.6 \times 10^2$ to $6.8 \times 10^6$ once check strength falls off as $4/w$ with check weight $w$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+A self-correcting quantum memory stores quantum information in the ground space of a local Hamiltonian coupled to a thermal bath, without measurements or feedback, for a time that diverges with system size below a nonzero temperature~\cite{quantumMemories, selfcorrecting4D}. The four-dimensional toric code has this property~\cite{selfcorrecting4D, alicki4D}, while two-dimensional stabilizer codes cannot~\cite{selfcorrecting2D, alicki2009thermalization}. In three dimensions the obstacles are well known. Codes described by topological field theories have string-like logical operators~\cite{yoshida2011}; Haah's cubic code has no strings but only a logarithmic energy barrier and a short lifetime~\cite{haah2011cubic, bravyi_haah2013, stengele2026haah}; translation-invariant stabilizer codes are generally limited in the same way~\cite{haah2013commuting}; and welded and layer codes with polynomial barriers inherit the thermal weaknesses of their components~\cite{michnicki2014, siva2017, layercodesydney, layercodesyale, williamson2026layer}. Local check redundancy appears to be necessary for long-lived memories in finite dimensions~\cite{yin2026redundancies}.
+
+Balasubramanian, Davydova, and Lin (BDL) resolved this question with an explicit construction~\cite{selfcorrecting3D}. Starting from a small seed code, they alternate two operations: $\mathcal{R}_X$, which doubles the syndrome cost of $X$-type errors, and $\mathcal{R}_Z$, which does the same for $Z$-type errors. Each operation first refines the geometry and then glues two copies of the refined complex along a cylinder. After $m$ full cycles, a renormalization-group (RG) decoder and a Peierls argument give a memory time of at least $2^{2^{m-1}}$ for $\beta$ above a constant $\beta_c$, while a refinement procedure keeps every check within $O(1)$ distance and every unit ball with $O(1)$ qubits in $\mathbb{R}^3$. Their explicit version (Sec.~6.2 of Ref.~\cite{selfcorrecting3D}) uses a two-dimensional sheaf code on a square complex embedded in the cubic lattice $\mathbb{Z}^3$, with scale factor $\ell = 8$ and two parallel attaching ribs per cell.
+
+The explicit construction is designed so that its proof is transparent. At finite size this has a cost. Each step multiplies the number of faces by $2\ell(\ell + r) = 160$, so one cycle maps a two-qubit seed to $56{,}312$ qubits and two cycles to $1.44 \times 10^9$. Each additional cycle doubles the proven lower bound on the energy barrier while adding roughly $\ln 25{,}600 \approx 10.2$ to the logarithm of the number of places where a thermal error can start. In our simulations the one-cycle $\ell = 8$ code survives for $t_{80} = 5.9 \times 10^2$ at $\beta = 7$, while an eight-qubit closed seed survives for $3.4 \times 10^4$.
+
+This raises a practical question: which parts of the BDL construction matter at accessible sizes, and how should they be chosen? Lee \emph{et al.} recently answered the analogous question for ultra-high-rate active codes~\cite{lee2026design} by separating the construction template, the degree parameters, and the lift size, and by showing how each affects distance and check weight. We follow the same approach for BDL memories. Walking through the construction step by step, we isolate four design choices (Sec.~\ref{sec:principles}): (1) the topology of the seed and the connectivity of the attaching ribs; (2) the refinement scale, the subdivision rule, and the decoder; (3) the order of the $X$ and $Z$ doubling steps; and (4) the number of checks acting on each qubit versus the weight of those checks. We test each choice in a controlled set of $6{,}324$ kinetic Monte Carlo runs (Sec.~\ref{sec:ablations}), and use the results to build compact BDL-derived codes in open $\mathbb{R}^3$ (Sec.~\ref{sec:sheaf_codes}). Finally we map how the best code depends on how check strength scales with check weight (Sec.~\ref{sec:pinning}).
+
+\section{BDL Construction and Design Choices}
+\label{sec:principles}
+
+\subsection{Sheaf codes on square complexes}
+\label{subsec:sheaf}
+
+We use the sheaf-code language of BDL Sec.~2.4~\cite{selfcorrecting3D, lin2024sheaf, li2025poincar}. Let $X$ be a two-dimensional cell complex with vertices $X(0)$, edges $X(1)$, and faces $X(2)$. A sheaf $\F$ assigns $\F_f = \Fb$ to every face and, to every edge $e$ with face degree $d_e = |X_{\ge e}(2)|$, a subspace $\F_e \subseteq \Fb^{d_e}$. The cochain complex $C^0(X,\F) \to C^1(X,\F) \to C^2(X,\F)$ defines a CSS code with $X$-checks on vertices, qubits on edges, and $Z$-checks on faces. In BDL's explicit construction each edge with $d_e \ne 2$ is colored. A blue edge carries the repetition code ($\dim \F_e = 1$, one qubit). A red edge carries the even-parity code ($\dim \F_e = d_e - 1$, so a degree-three red edge holds two qubits). Ordinary sheet edges with $d_e = 2$ carry $\{00, 11\}$, one qubit. Every face is therefore locally a patch of surface code, and the colored edges are boundaries between patches. Poincar\'e duality for locally acyclic sheaves, $H^i(X, \F^\perp) \cong H_{2-i}(X, \F)$ (BDL Thm.~2.2~\cite{li2025poincar}), exchanges blue and red and maps the $Z$-error problem of $\F$ to the $X$-error problem of $\F^\perp$.
+
+\subsection{Refinement and doubling}
+\label{subsec:doubling}
+
+One BDL step maps $X_{(i)}$ to $X_{(i+1)}$ in two stages (Fig.~\ref{fig:anatomy}). \emph{Refinement} scales the complex by $\ell$ and subdivides each face into an $\ell \times \ell$ grid. \emph{Doubling} makes a shifted copy [by $(1,1,1)$ in BDL's lattice version] and joins the two copies with a cylinder $X_{\mathrm{cyl}}$ attached along interior lines of each refined face, the \emph{ribs}. New edges of degree $\ne 2$ are colored blue in $\mathcal{R}_X$ and red in $\mathcal{R}_Z$. In BDL Sec.~6.2 the seed $X_{(0)}$ is a single open square (two blue and two red boundary edges, $N_0 = 2$), $\ell = 8$, and the ribs lie on the two parallel planes $\{4, 5\} \bmod 8$, forming a hashtag (\#) cross-section. Four boxed perturbation gadgets keep all cells on integer planes $\{-2, 0, 2\} \bmod \ell$ for the original copy and $\{-1, 1, 3\} \bmod \ell$ for the shifted copy, which yields a $(30,1)$ embedding in $\mathbb{R}^3$ at every $k$.
+
+The choice $\ell = 8$ is the smallest that satisfies two separate requirements (Appendix~\ref{app:counting}). First, on $\mathbb{Z}^3$ the cylinder must sit on planes $\{4, \ldots, \ell - 3\}$ that collide with neither copy; this leaves no plane for $\ell \le 6$, one plane at $\ell = 7$ (BDL note that the construction is valid for $\ell \ge 7$), and two parallel planes from $\ell = 8$. Second, BDL's local RG decoder cleans syndromes from the interior of each doubled square onto its boundary without increasing their weight, and BDL Sec.~6.2 states that this uses two parallel ribs in each direction. An exhaustive check of the one-dimensional boundary ladder confirms this: with one rung, $2$ of the $64$ valid interior syndromes cannot be cleaned without doubling their weight; with two rungs, none of the $512$ can.
+
+Table~\ref{tab:counting} lists the resulting qubit counts. With frozen subdivision ($L_e = 1$), edges created in the previous step's cylinder are not subdivided again; this keeps $H_X H_Z^{\mathsf{T}} = 0$ and the number of logical qubits unchanged but removes $18\%$ to $64\%$ of the qubits at $k = 2$--$4$. All codes considered in this paper are built from closed or open seeds by BDL steps, followed in Secs.~\ref{sec:sheaf_codes} and~\ref{sec:pinning} by local modifications, and are embedded in open $\mathbb{R}^3$ with no periodic connections, Euclidean check diameter $R_{\max} \le 11.3$, and bounded occupancy of every unit cube.
+
+\begin{table*}[t]
+\caption{Number of physical qubits $N_k$ after $k$ BDL steps, for uniform ($L_e = \ell$) and frozen ($L_e = 1$) subdivision of previous cylinder edges. The open square seed is BDL's $X_{(0)}$; the closed seed $\T$ is the smallest square-cell torus. All rows except the last are exact counts from the cell recurrences in Appendix~\ref{app:counting}; the last row comes from explicit construction.}
+\label{tab:counting}
+{\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{6pt}
+\begin{ruledtabular}
+\begin{tabular}{llrrrrr}
+Seed, $(\ell, r)$ & $L_e$ & $k=0$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
+\colrule
+Square, $(8,2)$ & $\ell$ & $2$ & $284$ & $56{,}312$ & $7{,}362{,}416$ & $1{,}443{,}243{,}488$ \\
+Square, $(8,2)$ & $1$ & $2$ & $284$ & $46{,}200$ & $5{,}006{,}320$ & $805{,}535{,}968$ \\
+Square, $(3,2)$ & $\ell$ & $2$ & $44$ & $2{,}152$ & $42{,}416$ & $1{,}959{,}328$ \\
+Square, $(3,2)$ & $1$ & $2$ & $44$ & $1{,}480$ & $22{,}160$ & $709{,}408$ \\
+Square, $(2,1)$ & $\ell$ & $2$ & $19$ & $323$ & $2{,}911$ & $47{,}387$ \\
+Square, $(2,1)$ & $1$ & $2$ & $19$ & $254$ & $1{,}942$ & $25{,}148$ \\
+Torus $\T$, $(2,1)$ & $\ell$ / $1$ & $8$ & $76$ & $1{,}292$ / $1{,}016$ & $11{,}644$ / $7{,}768$ & $189{,}548$ / $100{,}592$ \\
+\end{tabular}
+\end{ruledtabular}
+}
+\end{table*}
+
+\subsection{Physical model and two counting relations}
+\label{subsec:model}
+
+For a CSS code with check matrices $H_X$ and $H_Z$ we study the Hamiltonian
+\begin{equation}
+  H(\alpha) = \frac{1}{2} \sum_a J_a(\alpha) \bigl(1 - S_a\bigr),
+  \label{eq:hamiltonian}
+\end{equation}
+with check strengths $J_a(\alpha) = \min\bigl(1, (4/w_a)^{\alpha}\bigr)$,
+where $S_a$ runs over all $X$- and $Z$-checks and $w_a$ is the weight of check $a$. At $\alpha = 0$ all checks have unit strength. For $\alpha > 0$ heavier checks are weaker, which models the reduced fidelity of high-weight interactions in engineered dissipation or circuit-based implementations; $\alpha = 1$ gives each check the same total budget, analogous to the $1/w$ scaling of circuit thresholds used by Lee \emph{et al.}~\cite{lee2026design}. The code is coupled to independent $X$ and $Z$ baths at inverse temperatures $\beta_X$ and $\beta_Z$ (equal unless stated), with single-qubit Glauber rates $(1 + e^{\beta \Delta E})^{-1}$~\cite{davies1974, bkl1975}.
+
+Two simple relations organize the design space. First, counting the edges of the Tanner graph gives $N \overline{\gamma}_{\mathrm{tot}} = M \overline{w}$, where $M = M_X + M_Z$ is the number of checks, $\overline{w}$ the mean check weight, and $\overline{\gamma}_{\mathrm{tot}}$ the mean number of checks acting on a qubit. With $\Omega_\sigma = M_\sigma - \operatorname{rank} H_\sigma$ redundant checks of type $\sigma$,
+\begin{equation}
+  \frac{K}{N} = \underbrace{1 - \frac{\overline{\gamma}_{\mathrm{tot}}}{\overline{w}}}_{R_{\mathrm{des}}} + \frac{\Omega_X + \Omega_Z}{N}.
+  \label{eq:counting}
+\end{equation}
+Ultra-high-rate active codes choose $R_{\mathrm{des}} > 0$ and few redundancies~\cite{lee2026design}. A self-correcting memory needs local redundancies in both sectors so that syndromes form closed membranes rather than free point defects~\cite{yin2026redundancies}; with $K$ fixed by topology this forces $R_{\mathrm{des}} \le 0$ and hence $\overline{w} \ge \overline{\gamma}_{\mathrm{tot}} \ge 2 \gamma_{\min}$, where $\gamma_{\min}$ is the smallest number of checks of one type acting on any qubit. Raising $\gamma_{\min}$ therefore raises check weight.
+
+Second, a CSS memory fails when either sector nucleates an error that crosses its energy barrier. A useful heuristic~\cite{kramers1940, chesi2010} is
+\begin{equation}
+  \ln t_{80} \approx \min_{\sigma \in \{X, Z\}} \Bigl[\beta_\sigma \Delta_\sigma^{\mathrm{eff}}(\alpha) - \ln N_{\mathrm{nuc}, \sigma} + c_\sigma\Bigr],
+  \label{eq:arrhenius}
+\end{equation}
+where $\Delta_\sigma^{\mathrm{eff}}$ is an effective barrier, $N_{\mathrm{nuc}, \sigma} \propto N$ counts the places where an error can start, and $c_\sigma = O(1)$. In active codes below threshold a larger code is always better. Here a larger code pays $\ln N_{\mathrm{nuc}}$, so a recursion step helps only if it raises $\beta \Delta^{\mathrm{eff}}$ by more than the logarithm of the factor by which it grows the code.
+
+We measure $t_{80}$ as follows (Appendix~\ref{app:kmc}). We run continuous-time kinetic Monte Carlo separately for each sector, starting from the code space, with $48$ trajectories per sector at each parameter point. At logarithmically spaced times we decode the current syndrome once with Union-Find (UF)~\cite{delfosse_uf, delfosse_qldpc_uf}, BP-OSD~\cite{panteleev_bposd, roffe_bposd2020}, or a hierarchical RG decoder modeled on BDL's coarse-graining decoder, and record the fraction $p_\sigma(t)$ of trajectories decoded to the correct logical state. The lifetime $t_{80}$ is the time at which $p_X(t) p_Z(t)$ first drops below $0.80$, with $95\%$ confidence intervals from $10{,}000$ bootstrap resamples. Time is measured in units of the inverse single-qubit attempt rate. We report UF values; BP-OSD agrees within the confidence intervals in the low-temperature regime studied here.
+
+\subsection{Four design choices}
+\label{subsec:levers}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../slides/figs/slide_fig_0_bdl_diagram.pdf}
+  \caption{Three-stage BDL sheaf workflow and finite-size design simplifications. Starting from a closed $2 \times 2$ torus seed ($8$ qubits, $K = 2$, removing open boundaries), each step subdivides faces into an $\ell \times \ell$ grid ($\ell \in \{2, 3\}$ directly in $\mathbb{R}^3$ versus the proof's $\ell = 8$ on $\mathbb{Z}^3$, shrinking two-step blocklengths by $25$--$65\times$), copies the sheet, and welds the two copies along vertical rib walls ($1$-rib $+$ or $2$-rib $\#$) while keeping check weights $w \le 6$.}
+  \label{fig:anatomy}
+\end{figure*}
+
+Following the BDL construction step by step exposes four design choices. Each is summarized below in the format of Lee \emph{et al.}~\cite{lee2026design}: what BDL does and why, what happens at finite size, and the resulting guideline. Figure~\ref{fig:anatomy} illustrates the three-stage geometry and finite-size simplifications; Secs.~\ref{sec:ablations}--\ref{sec:pinning} provide the quantitative evidence.
+
+\emph{1. Seed topology and rib connectivity.} BDL use an open square seed, which is enough for the asymptotic proof. At finite size, open boundaries leave qubits acted on by a single check, so thermal defects can enter and leave cheaply. In addition, if the ribs do not connect every cycle of the refined surface, doubling creates spurious logical qubits with low energy barriers. Guideline: use a closed seed and a connected rib graph that carries every cycle of the surface (Proposition~\ref{prop:ribs}). On surfaces of genus two or more, twisting a rank-three sheaf by a flat bundle removes logical operators that wind around a single handle (Proposition~\ref{prop:twist}).
+
+\emph{2. Refinement scale, subdivision rule, and decoder.} BDL use $\ell = 8$ because of the lattice constraints above and the requirements of their local RG decoder. At finite size, $\ell = 8$ grows the code much faster than its barrier. Guideline: embed directly in open $\mathbb{R}^3$ with $O(1)$ check range at $\ell \in \{2, 3\}$ and decode globally, which removes the need for two parallel ribs. Freeze previous cylinder edges ($L_e = 1$) for two steps; subdivide uniformly ($L_e = \ell$) from three steps on.
+
+\emph{3. Order of doubling steps.} BDL alternate $\mathcal{R}_X$ and $\mathcal{R}_Z$. At finite size, the last step acts on the largest complex and dominates the qubit count, and red edges hold more qubits than blue ones, so alternation leaves one sector far weaker than the other. Guideline: order the steps so that both sectors fail at similar times, for example $Z_{3,2} X_{2,1}$ or $Z_{2,1} Z_{2,1} X_{2,1}$ (we write $\sigma_{\ell,r}$ for a $\mathcal{R}_\sigma$ step with scale $\ell$ and $r$ ribs per direction), or make the code self-dual; stop when the next step would grow the code faster than its barrier. Under biased baths, use only the steps the noisier sector needs.
+
+\emph{4. Checks per qubit versus check weight.} Every BDL sheet interior is surface code, so $\gamma_{\min} = 2$ at every recursion depth, while checks stay light ($w \le 6$--$7$). At finite size, $\gamma_{\min} = 2$ allows cheap one- and two-qubit excitations, much as column weight two limits the distance of active LDPC codes~\cite{lee2026design}. Raising $\gamma_{\min}$ with local block lifts suppresses these excitations but makes checks heavier [Eq.~\eqref{eq:counting}]. Guideline: use $\gamma_{\min} = 4$ lifts that also block two-qubit relaxation when check strength does not depend on weight ($\alpha \lesssim 0.25$), and bounded-weight sheaf codes when it does ($\alpha \gtrsim 0.5$).
+
+\section{Controlled Ablations}
+\label{sec:ablations}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{../slides/figs/slide_fig_1_bdl_stall_vs_compact.pdf}
+  \caption{Memory lifetime $t_{80}$ at $\beta = 7$ and unit check strength ($\alpha = 0$, $J = 1$; UF decoder, $95\%$ bootstrap intervals). The one-cycle planar BDL code at the proof scale $\ell = 8$ ($N = 56{,}312$) survives for $5.87 \times 10^2$, $58$ times shorter than the eight-qubit closed-torus seed ($3.38 \times 10^4$, dashed line); closing the seed and refining at $\ell = 2$ raises $t_{80}$ to $2.37 \times 10^5$ after two uniform steps ($N = 1{,}292$) and to $3.00 \times 10^8$ under the balanced three-step schedule $Z_{2,1}Z_{2,1}X_{2,1}$ ($N = 8{,}552$). Controlled single-choice ablations across seed genus, scale, ribs, and embeddings are listed in Table~\ref{tab:ablations}.}
+  \label{fig:stall}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Controlled ablations at $\alpha = 0$, $\beta = 7.0$ (UF decoder, $95\%$ bootstrap intervals). Each block changes one choice relative to the reference row (ratio $1$). Seed rows use the schedule $Z_{3,2} X_{2,1}$; all other rows use two frozen steps $X_{\ell,r} Z_{\ell,r}$ on the closed torus $\T$ unless marked $L_e{=}\ell$. Wire rows list the $X$-sector qubit count.}
+\label{tab:ablations}
+{\scriptsize
+\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{3.0pt}
+\begin{ruledtabular}
+\begin{tabular}{llrrrlr}
+Choice & Variant & $N$ & $K$ & $R_{\max}$ & $t_{80}$ [$95\%$ CI] & Ratio \\
+\colrule
+Seed & Planar square, $g{=}0$ & $518$ & $1$ & $2.00$ & $2.688{\times}10^{5}$ $[1.191{\times}10^{5}, 5.573{\times}10^{5}]$ & $3.08{\times}10^{-3}$ \\
+ & Hollow torus $\T$, $g{=}1$ & $2{,}072$ & $2$ & $2.00$ & $8.739{\times}10^{7}$ $[3.798{\times}10^{7}, 1.736{\times}10^{8}]$ & $1$ \\
+ & Genus-two $\Sigma_2$ & $3{,}108$ & $4$ & $2.00$ & $3.340{\times}10^{7}$ $[2.301{\times}10^{7}, 5.635{\times}10^{7}]$ & $0.382$ \\
+ & Genus-three $\Sigma_3$ & $4{,}144$ & $6$ & $2.00$ & $1.016{\times}10^{7}$ $[5.027{\times}10^{6}, 1.998{\times}10^{7}]$ & $0.116$ \\
+\colrule
+Scale, ribs & $\ell{=}3$, $r{=}2$ (\#) & $5{,}920$ & $2$ & $3.00$ & $7.049{\times}10^{5}$ $[2.817{\times}10^{5}, 2.461{\times}10^{6}]$ & $1$ \\
+ & $\ell{=}3$, $r{=}2$, $L_e{=}\ell$ & $8{,}608$ & $2$ & $1.12$ & $8.093{\times}10^{5}$ $[5.013{\times}10^{5}, 1.207{\times}10^{6}]$ & $1.15$ \\
+ & $\ell{=}2$, $r{=}1$ ($+$) & $1{,}016$ & $2$ & $2.00$ & $5.046{\times}10^{5}$ $[2.683{\times}10^{5}, 8.535{\times}10^{5}]$ & $0.716$ \\
+ & $\ell{=}3$, running bond & $4{,}392$ & $2$ & $3.00$ & $3.115{\times}10^{4}$ $[1.732{\times}10^{4}, 5.372{\times}10^{4}]$ & $0.0442$ \\
+ & $\ell{=}3$, $r{=}1$ ($+$) & $4{,}144$ & $2$ & $3.00$ & $2.582{\times}10^{4}$ $[1.141{\times}10^{4}, 5.572{\times}10^{4}]$ & $0.0366$ \\
+ & $\ell{=}4$, $r{=}2$ (\#) & $15{,}584$ & $2$ & $4.00$ & $6.651{\times}10^{4}$ $[3.833{\times}10^{4}, 1.128{\times}10^{5}]$ & $0.0944$ \\
+ & $\ell{=}8$, $r{=}2$ (\#) & $184{,}800$ & $2$ & $8.00$ & $4.400{\times}10^{2}$ $[2.769{\times}10^{2}, 5.795{\times}10^{2}]$ & $6.24{\times}10^{-4}$ \\
+\colrule
+Rib graph & Gapped odd rows & $3{,}832$ & $30$ & $3.00$ & $1.508{\times}10^{1}$ $[9.890{\times}10^{0}, 2.590{\times}10^{1}]$ & $2.14{\times}10^{-5}$ \\
+ & Three-segment T ribs & $3{,}820$ & $44$ & $3.00$ & $7.870{\times}10^{-3}$ $[3.162{\times}10^{-3}, 1.474{\times}10^{-2}]$ & $1.12{\times}10^{-8}$ \\
+ & Two-segment L ribs & $4{,}108$ & $126$ & $1.12$ & $1.576{\times}10^{-2}$ $[9.698{\times}10^{-3}, 2.608{\times}10^{-2}]$ & $2.24{\times}10^{-8}$ \\
+\colrule
+Embedding & Direct, $\ell{=}2$, $r{=}1$ & $1{,}016$ & $2$ & $2.00$ & $5.046{\times}10^{5}$ $[2.683{\times}10^{5}, 8.535{\times}10^{5}]$ & $1$ \\
+ & Ancilla wires, $w{=}2$ & $1{,}480$ & $2$ & $1.00$ & $1.256{\times}10^{5}$ $[8.962{\times}10^{4}, 2.134{\times}10^{5}]$ & $0.249$ \\
+ & Ancilla wires, $w{=}4$ & $2{,}408$ & $2$ & $1.00$ & $7.725{\times}10^{4}$ $[4.642{\times}10^{4}, 1.053{\times}10^{5}]$ & $0.153$ \\
+ & Ancilla wires, $w{=}8$ & $4{,}264$ & $2$ & $1.00$ & $2.212{\times}10^{4}$ $[1.270{\times}10^{4}, 3.613{\times}10^{4}]$ & $0.0438$ \\
+ & $\mathbb{Z}^3$ step scales $(3,5)$, $r{=}1$ & $9{,}712$ & $2$ & $5.00$ & $4.451{\times}10^{3}$ $[3.179{\times}10^{3}, 6.798{\times}10^{3}]$ & $8.82{\times}10^{-3}$ \\
+ & $\mathbb{Z}^3$ step scales $(4,6)$, $r{=}2$ & $29{,}152$ & $2$ & $6.00$ & $5.170{\times}10^{3}$ $[3.215{\times}10^{3}, 8.994{\times}10^{3}]$ & $7.34{\times}10^{-3}$ \\
+\end{tabular}
+\end{ruledtabular}
+\par\vspace{1pt}\raggedright\tiny The last row is compared with the $\ell{=}3$, $r{=}2$ reference; all other embedding rows with the direct $\ell{=}2$, $r{=}1$ code.
+}
+\end{table*}
+
+\subsection{Closing the seed and connecting the ribs}
+\label{subsec:seed}
+
+Closing the seed is the single largest improvement we find (Fig.~\ref{fig:stall} and Table~\ref{tab:ablations}). With the same schedule $Z_{3,2} X_{2,1}$, replacing the open square ($N = 518$) by the closed torus $\T$ ($N = 2{,}072$, $K = 2$) raises $t_{80}$ at $\beta = 7$ from $2.69 \times 10^5$ to $8.74 \times 10^7$, a factor of $325$. On the closed surface no qubit is acted on by fewer than two checks of each type ($\gamma_{\min} = 2$ instead of $1$). Genus-two and genus-three seeds give $K = 4$ and $6$ at lower overhead per logical qubit ($N/K = 777$ and $691$ versus $1{,}036$) and live $2.6$ and $8.6$ times shorter.
+
+Which rib graphs preserve the code? Write $Y = X' \times \{0, 1\} \cup R \times [0, 1]$ for the doubled complex, where $R \subset X'$ is the rib graph and $i : R \to X'$ its inclusion. A Mayer--Vietoris computation (Appendix~\ref{app:ribs}) gives:
+
+\begin{proposition}[Rib connectivity]
+\label{prop:ribs}
+For connected $X'$ and nonempty $R$, over $\Fb$,
+\begin{align}
+  b_1(Y) &= b_1(X') + \dim \operatorname{coker} i_* + c(R) - 1, \\
+  b_2(Y) &= 2\, b_2(X') + \dim \ker i_*,
+\end{align}
+where $i_* : H_1(R) \to H_1(X')$ and $c(R)$ is the number of connected components of $R$.
+\end{proposition}
+
+For the surface-code part of the sheaf, $b_1$ counts logical qubits and $b_2$ counts redundant face checks. Doubling therefore preserves the logical qubits if and only if $R$ is connected and every cycle of $X'$ is homologous to a cycle in $R$. Each rib cycle that bounds in $X'$ adds a closed surface, i.e., a local check redundancy, without changing $K$. Proposition~\ref{prop:ribs} reproduces the logical-qubit counts of all five rib layouts we tested on $\T$, including a subtle case: three-segment T ribs give a connected $R$ in which one torus cycle is not carried by the ribs, so $K$ grows from $2$ to $3$ after one step and to $30$ after two (Appendix~\ref{app:ribs}). The full colored sheaf codes show the same behavior. When the conditions fail, $t_{80}$ collapses by $4.7 \times 10^4$ to $9.0 \times 10^7$ (Fig.~\ref{fig:ribs}a and Table~\ref{tab:ablations}): gapped rows, three-segment T ribs, and two-segment L ribs give $K = 30$, $44$, and $126$, almost all from spurious logical operators with barriers of one or two, and fail on times of order $10^{-2}$ to $10^{1}$ regardless of $\beta$.
+
+\subsection{Refinement scale, embedding, and decoder}
+\label{subsec:scale}
+
+At fixed closed seed and two alternating frozen steps, smaller refinements are better (Fig.~\ref{fig:ribs}a and Table~\ref{tab:ablations}). The proof-scale $\ell = 8$ code ($N = 184{,}800$) reaches only $t_{80} = 4.4 \times 10^2$ at $\beta = 7$, $1{,}602$ times below $\ell = 3$ with two ribs, and $\ell = 4$ already loses a factor of $10.6$. At $\ell = 3$, removing one rib per direction or replacing the crossing ribs by a running-bond layout costs a factor of $27$ and $23$.
+
+The $\mathbb{Z}^3$ lattice requirements also cost lifetime when imposed at finite depth. Two-step schedules with $\mathbb{Z}^3$-compatible scales $(\ell_1, \ell_2) = (3, 5)$ or $(4, 6)$ lose a factor of $113$ and $136$ relative to $(2,2)$ and $(3,3)$. Replacing each check of range $R_{\max} = 2$ by a chain of $w$ ancilla qubits with unit-range couplings (so $R_{\max} = 1$) leaves the code distance and check weight unchanged but costs factors of $4.0$, $6.5$, and $22.8$ for $w = 2$, $4$, $8$: defects move freely along the degree-two wires, which multiplies the number of low-energy configurations. At the depths we study ($k \le 4$), a direct embedding with $O(1)$ range is preferable. Unlike BDL's $\mathbb{Z}^3$ construction, this embedding is not shown to have bounded density as $k \to \infty$.
+
+The two-rib requirement comes from BDL's local RG decoder. Figure~\ref{fig:ribs}b compares decoders on independent errors. On planar codes with two ribs, the RG decoder fails with probability $0.005$ at $p = 0.01$ for $Z$ errors, versus $0.035$ with one rib. Global decoders do not need the second rib: BP-OSD gives $P_L = 0$ up to $p = 0.04$ in both sectors on all five codes tested ($p = 0.06$ for $Z$ errors in Fig.~\ref{fig:ribs}b), including the closed tori with one rib. Under independent errors the RG decoder we implemented performs poorly on the closed torus ($P_L = 0.158$ at $p = 0.01$ for $Z$ errors), because it was designed for BDL's planar partition. In the thermal simulations, however, all decoders agree: at $\beta = 6$ the mean $X$-error lifetime on the two-rib planar code is $1.90 \times 10^4$ with RG and $1.73 \times 10^4$ with UF, and on the closed torus RG reaches $3.42 \times 10^4$ versus $3.66 \times 10^4$ with BP-OSD. Low-temperature errors are sparse, local clusters rather than percolating random errors. With global decoding we therefore use one rib where it helps compactness.
+
+\subsection{Multi-step growth and the subdivision rule}
+\label{subsec:multistep}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.79\textwidth]{../slides/figs/slide_fig_2_self_correcting_growth.pdf}
+  \caption{Self-correcting growth across full recursion cycles at $\alpha = 0$ (UF decoder, shaded $95\%$ bootstrap intervals). (a)~$t_{80}$ versus full recursion step $k = 0, 2, 3, 4$ ($N = 8$, $1{,}292$, $11{,}644$, $189{,}548$) for the uniform closed-torus $\T$ family with $(\ell, r) = (2, 1)$ at $\beta = 6.5$, $7.0$, and $7.5$, compared with planar BDL at $(\ell, r) = (8, 2)$, $k = 2$ at $\beta = 7.0$. (b)~Memory lifetime versus physical qubit count $N$ at $\beta = 7.0$ for the compact closed-torus BDL family ($k = 0 \to 4$), the 2D toric code on $\mathbb{T}^2$ ($L = 12 \to 20 \to 30$, single-sector mean failure time $\langle t_{\mathrm{fail}} \rangle$), and planar BDL at $\ell = 8$ ($N = 56{,}312$).}
+  \label{fig:multistep}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.81\textwidth]{../slides/figs/slide_fig_3_ribs_and_decoders.pdf}
+  \caption{Rib connectivity and readout decoding. (a)~$t_{80}$ at $\beta = 7$ ($\alpha = 0$, UF decoder, $95\%$ bootstrap intervals) for two-step frozen codes on $\T$: two parallel ribs ($\#$, $\ell = 3$), one rib per direction ($+$, $\ell = 2$ and $\ell = 3$), and two rib graphs at $\ell = 3$ that fail Proposition~\ref{prop:ribs} (gapped odd rows and broken three-segment T ribs). (b)~Logical failure probability $P_L$ of $Z$ errors versus independent physical error rate $p$ ($\pm 1$ standard error) for the local RG decoder on open planar codes ($\ell = 3$, two ribs versus one rib) and on the closed torus ($\ell = 2$, one rib), compared with global BP-OSD decoding on the closed torus ($\ell = 2$, one rib).}
+  \label{fig:ribs}
+\end{figure*}
+
+Figure~\ref{fig:multistep}a shows how full-cycle lifetime depends on recursion depth across $\beta = 6.5$, $7.0$, and $7.5$, and Fig.~\ref{fig:multistep}b contrasts this monotonic growth with system size $N$ against the 2D toric code, whose lifetime falls from $1.96 \times 10^4$ to $2.15 \times 10^3$ across $L = 12 \to 20 \to 30$. Planar BDL at $\ell = 8$ improves from $k = 0$ to $k = 2$ but stays at $t_{80} = 5.9 \times 10^2$ for $N = 56{,}312$, far below the closed seed. Small refinement helps even for open seeds: planar BDL at $(\ell, r) = (2,1)$ grows from $9.4 \times 10$ at $k = 1$ to $4.75 \times 10^6$ at $k = 4$. The closed torus with uniform subdivision grows at every full step: at $\beta = 7$, $t_{80} = 3.38 \times 10^4$, $2.37 \times 10^5$, $2.04 \times 10^6$, and $1.54 \times 10^7$ for $k = 0, 2, 3, 4$ ($N = 8$, $1{,}292$, $11{,}644$, $189{,}548$), with non-overlapping $95\%$ intervals (Appendix~\ref{app:kmc}). The half step $k = 1$ thickens only the $X$ sector: $t_{80}$ of $X$ errors rises by a factor of $175$ ($6.1 \times 10^4 \to 1.07 \times 10^7$), but the unrefreshed $Z$ sector spreads over $9.5$ times more qubits and the combined lifetime drops to $6.45 \times 10^3$. This multi-step growth requires low temperature: for $\beta \le 5.5$ the third and fourth steps shorten the lifetime, as Eq.~\eqref{eq:arrhenius} predicts when the barrier gain is smaller than the entropy cost; for $\beta \ge 6.5$ each full step increases $t_{80}$ (Fig.~\ref{fig:multistep}a).
+
+The subdivision rule shows a crossover. At $k = 2$, frozen subdivision uses $21\%$ fewer qubits ($1{,}016$ versus $1{,}292$) at a similar barrier and lives $2.13$ times longer. From $k = 3$ on, the frozen cylinder edges act as shortcuts: they lower the distance (already at $k = 2$ the distance upper bounds drop from $(18, 24)$ to $(16, 20)$) and stretch check range (at $k = 4$, $R_{\max} = 2.65$ versus $1.60$). Uniform subdivision, as in BDL, then wins by $2.56$ at $(k, \beta) = (3, 6.5)$ and $1.72$ at $(4, 7)$. Subdividing cylinder walls also seals small pockets into local check redundancies; on a two-step code it raises the fraction of $Z$-checks covered by local redundancies from $27.6\%$ to $75.0\%$ for $20\%$ more qubits.
+
+\subsection{Ordering the steps and matching the bath}
+\label{subsec:order}
+
+Alternating $X$ and $Z$ steps leaves the two sectors badly unbalanced at finite size. On $\T$ with two frozen steps, $X_{2,1} Z_{2,1}$ has $t_{80} = 5.18 \times 10^5$ for $X$ errors and $1.85 \times 10^9$ for $Z$ errors at $\beta = 7$, and the mirror schedule $Z_{2,1} X_{2,1}$ has the opposite imbalance. Two effects add up (Appendix~\ref{app:counting}). The second step acts on a complex twelve times larger and creates $70.6\%$ of all seam edges. When the second step is $\mathcal{R}_Z$, these edges are red and each holds $d_e - 1 = 2$ or $3$ qubits, so $70.6\%$ of all qubits sit on red edges. Each such qubit touches only two $Z$-checks, of weight five or six, so a single $X$ error on it costs less energy than in the bulk.
+
+The remedy is to give the first step more weight. Running a two-rib step at $\ell = 3$ first and a one-rib step at $\ell = 2$ second ($Z_{3,2} X_{2,1}$, $N = 2{,}072$) brings the sectors to within a factor of four ($4.39 \times 10^8$ and $1.14 \times 10^8$) and gives $t_{80} = 8.74 \times 10^7$, $229$ times longer than $Z_{2,1} X_{2,1}$. Two compact $Z$ steps followed by one $X$ step ($Z_{2,1} Z_{2,1} X_{2,1}$, $N = 8{,}552$) reach $t_{80} = 3.00 \times 10^8$ $[1.74 \times 10^8, 3.77 \times 10^8]$ at $\beta = 7$ and $1.13 \times 10^9$ at $\beta = 7.5$, $148$ times longer than the alternating three-step code with $27\%$ fewer qubits. A fourth step ($N = 85{,}392$) lowers $t_{80}$ by a factor of $26$ at $\beta = 7$, so the optimal depth here is three.
+
+Under biased baths, the two sectors decouple, $t_{80}(\beta_X, \beta_Z) \approx \min[t_X(\beta_X), t_Z(\beta_Z)]$. For $ZZX$, whose $X$ sector is the weaker one, moving from $(\beta_X, \beta_Z) = (5.5, 5.5)$ to $(7, 6)$ increases $t_{80}$ by a factor of $1{,}243$, from $7.93 \times 10^4$ to $9.85 \times 10^7$. If one sector's bath is much quieter, a single doubling step in the other sector suffices: at $(\beta_X, \beta_Z) = (5.5, 7)$ the one-step $[[4,2,2]]$ lift of Sec.~\ref{sec:pinning} ($N = 1{,}264$, $N/K = 316$) reaches $9.18 \times 10^5$, twice the two-step $\T$ sheaf code $Z_{3,2}X_{2,1}$ at $3.3$ times lower overhead per logical qubit.
+
+\section{Compact BDL Sheaf Codes}
+\label{sec:sheaf_codes}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig_4_compact_bdl_constructions.pdf}
+  \caption{Compact BDL-derived constructions. (a)~Genus-two seed $\Sigma_2$ with rank-three sheaf twisted by six order-seven elements of $\mathrm{GL}(3, \Fb) \cong \mathrm{PSL}(2,7)$ on dual edges; no handle loop has a fixed vector, so logical operators must branch across at least two handles ($K = 6$, $w_{\max} = (8,6)$). (b)~Self-dual wall code: a punctured $2 \times 2$ torus $\mathcal{A}$ in $\{y > 0\}$ joined to its rotation $\mathcal{R}_x(\pi)\mathcal{A}$ across an $e \leftrightarrow m$ domain wall ($N = 1{,}876$, $K = 4$, $w = 6$), and its symplectic fold onto $\{y > 0\}$ ($n = 938$, $k = 2$, $w = 6$). (c)~Basis-rotated block lifts of a BDL shell: $[[4,2,2]]$ ($\gamma_{\min} = 3$, $w \le 12$), $[[8,6,2]]$ ($\gamma_{\min} = 4$, $w \le 12$), and StrongPair ($\gamma_{\min} = 4$, two-qubit excitation energy $\Delta E_2 = 4$).}
+  \label{fig:constructions}
+\end{figure*}
+
+We now use the design choices to build compact codes. Table~\ref{tab:catalogue} lists their parameters; all are CSS (or symplectically folded from CSS) codes in open $\mathbb{R}^3$ with $H_X H_Z^{\mathsf{T}} = 0$, exact $K$, and explicit logical bases with $L_X L_Z^{\mathsf{T}} = I_K$.
+
+\begin{table*}[t]
+\caption{Compact BDL-derived codes in open $\mathbb{R}^3$. $N/K$ is the overhead per logical qubit, $\gamma_{\min}$ the smallest number of checks of one type on any qubit, $w_{\max}$ and $\overline{w}$ the largest and mean check weights, $\langle J_a(1) \rangle$ the mean check strength at $\alpha = 1$ for $(X, Z)$ checks, $(\Omega_X, \Omega_Z)$ the redundancies, and $d$ an upper bound on $(d_X, d_Z)$ from a logical-operator search ($^\dagger$: the search covers all $2^K - 1$ nonzero logical cosets). Folded non-CSS codes list the smallest numbers of $X$-, $Y$-, and $Z$-components per qubit and the largest Pauli weight.}
+\label{tab:catalogue}
+{\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.4pt}
+\begin{ruledtabular}
+\begin{tabular}{llrrrcccccc}
+Code & Schedule & $N$ & $K$ & $N/K$ & $\gamma_{\min}$ & $w_{\max}$ ($\overline{w}$) & $\langle J_a(1) \rangle$ & $(\Omega_X, \Omega_Z)$ & $d$ & $R_{\max}$ \\
+\colrule
+$\T$ sheaf & $Z_{2,1}X_{2,1}$ & $840$ & $2$ & $420.0$ & $2$ & $(5,6)$ ($4.50$) & $(0.87,0.93)$ & $(5,21)$ & $(48,18)$ & $2.00$ \\
+$\T$ sheaf, $L_e{=}\ell$ & $Z_{2,1}X_{2,1}$ & $1{,}012$ & $2$ & $506.0$ & $2$ & $(5,6)$ ($4.50$) & $(0.86,0.93)$ & $(5,33)$ & $(48,20)$ & $1.21$ \\
+$\T$ sheaf & $Z_{3,2}X_{2,1}$ & $2{,}072$ & $2$ & $1036.0$ & $2$ & $(5,6)$ ($4.55$) & $(0.88,0.91)$ & $(17,41)$ & $(117,28)$ & $2.00$ \\
+$\T$ sheaf, running bond & $Z_{3}X_{3}$ & $3{,}592$ & $2$ & $1796.0$ & $2$ & $(5,6)$ ($4.38$) & $(0.88,0.96)$ & $(5,49)$ & $(163,40)$ & $3.00$ \\
+\colrule
+$\Sigma_2$ sheaf & $Z_{2,1}X_{2,1}$ & $1{,}260$ & $4$ & $315.0$ & $2$ & $(6,6)$ ($4.53$) & $(0.86,0.93)$ & $(5,27)$ & $(16,18)^\dagger$ & $2.00$ \\
+$\Sigma_2$ sheaf & $Z_{3,2}X_{2,1}$ & $3{,}108$ & $4$ & $777.0$ & $2$ & $(6,6)$ ($4.56$) & $(0.87,0.91)$ & $(23,57)$ & $(24,28)^\dagger$ & $2.00$ \\
+$\Sigma_2$ twisted sheaf & $Z_{2,1}X_{2,1}$ & $3{,}780$ & $6$ & $630.0$ & $2$ & $(8,6)$ ($4.66$) & $(0.84,0.90)$ & $(12,78)$ & $(32,27)^\dagger$ & $2.00$ \\
+$\Sigma_2$ twisted, triplet rot. & $Z_{2,1}X_{2,1}$ & $3{,}780$ & $6$ & $630.0$ & $3$ & $(14,12)$ ($7.59$) & $(0.57,0.61)$ & $(12,78)$ & $(32,27)^\dagger$ & $2.01$ \\
+$\T$ decoupled rank three & $Z_{2,1}X_{2,1}$ & $2{,}520$ & $6$ & $420.0$ & $3$ & $(10,12)$ ($7.50$) & $(0.58,0.62)$ & $(15,63)$ & $(48,18)$ & $2.00$ \\
+\colrule
+Self-dual wall & $Z_{2,1}X_{2,1}$ & $1{,}876$ & $4$ & $469.0$ & $2$ & $(6,6)$ ($4.48$) & $(0.90,0.90)$ & $(28,28)$ & $(27,27)$ & $7.45$ \\
+$\hookrightarrow$ folded, non-CSS & & $938$ & $2$ & $469.0$ & $[2,2,2]$ & $6$ & $0.90$ & --- & --- & $7.45$ \\
+Self-dual wall & $Z_{3,2}X_{2,1}$ & $4{,}036$ & $4$ & $1009.0$ & $2$ & $(6,6)$ ($4.52$) & $(0.90,0.90)$ & $(60,60)$ & $(35,35)$ & $11.30$ \\
+$\hookrightarrow$ folded, non-CSS & & $2{,}018$ & $2$ & $1009.0$ & $[2,2,2]$ & $6$ & $0.90$ & --- & --- & $11.30$ \\
+Self-dual wall, $[[4,2,2]]$ & $Z_{2,1}X_{2,1}$ & $7{,}504$ & $8$ & $938.0$ & $3$ & $(12,12)$ ($6.51$) & $(0.72,0.72)$ & $(56,56)$ & $(66,66)$ & $7.48$ \\
+$\hookrightarrow$ folded, non-CSS & & $3{,}752$ & $4$ & $938.0$ & $[3,6,3]$ & $12$ & $0.72$ & --- & --- & $7.48$ \\
+\colrule
+$[[4,2,2]]$ lift & $X_{4,3}$ & $1{,}264$ & $4$ & $316.0$ & $3$ & $(10,8)$ ($6.47$) & $(0.73,0.71)$ & $(2,74)$ & $(50,16)$ & $1.16$ \\
+$[[4,2,2]]$ lift & $Z_{2,1}X_{2,1}$ & $3{,}360$ & $4$ & $840.0$ & $3$ & $(10,12)$ ($6.54$) & $(0.72,0.72)$ & $(10,42)$ & $(96,36)$ & $2.00$ \\
+$[[4,2,2]]$ lift & $Z_{3,2}X_{2,1}$ & $8{,}288$ & $4$ & $2072.0$ & $3$ & $(10,12)$ ($6.58$) & $(0.72,0.72)$ & $(34,82)$ & $(234,56)$ & $2.00$ \\
+$[[8,6,2]]$ lift & $Z_{2,1}X_{2,1}$ & $6{,}720$ & $12$ & $560.0$ & $4$ & $(10,12)$ ($8.76$) & $(0.45,0.47)$ & $(30,126)$ & $(96,36)$ & $2.01$ \\
+StrongPair lift & $Z_{2,1}X_{2,1}$ & $6{,}720$ & $8$ & $840.0$ & $4$ & $(20,24)$ ($11.10$) & $(0.62,0.60)$ & $(20,84)$ & $(96,36)$ & $2.01$ \\
+\end{tabular}
+\end{ruledtabular}
+}
+\end{table*}
+
+\subsection{Rank-one sheaves on closed surfaces}
+\label{subsec:rank_one}
+
+The simplest compact codes apply Secs.~\ref{subsec:seed}--\ref{subsec:order} directly. On $\T$, $Z_{3,2} X_{2,1}$ ($N = 2{,}072$) balances the two sectors with $w_{\max} = (5, 6)$, and a running-bond layout removes all four-way rib crossings ($d_e \le 3$) and gives the lowest mean check weight, $\overline{w} = 4.38$. The $X$-checks on vertices adjacent to red edges come from a vertex space $\F_v$ of dimension up to four; choosing a minimum-weight basis of $\F_v$ instead of a reduced row-echelon basis lowers the largest $X$-check weight from $10$ to $6$ at $k = 2$ (Appendix~\ref{app:counting}). On genus-two and genus-three seeds the same schedules give $K = 2g$.
+
+\subsection{Twisted sheaves on a genus-two surface}
+\label{subsec:twisted}
+
+On $\Sigma_2$ the shortest logical operators of a rank-one sheaf wind around a single handle. BDL's sheaf framework allows $\F_f = \Fb^r$ on faces. We obtain a genuinely coupled rank-$r$ sheaf by twisting with a flat bundle: choose a representation $\rho : \pi_1(\Sigma_g) \to \mathrm{GL}(r, \Fb)$ and insert $\rho$ as a transition matrix on each dual edge of the seed that is not in a spanning tree, so that the product around every face is the identity.
+
+\begin{proposition}[Twisted sheaves]
+\label{prop:twist}
+Let $L_\rho$ be the local system defined by $\rho$ on $\Sigma_g$. (i)~The twisted sheaf is locally isomorphic to $\F \otimes \Fb^r$, so local acyclicity and Poincar\'e duality hold as in the untwisted case. (ii)~On the seed, the number of logical qubits is
+\begin{align}
+  K &= \dim H^1(\Sigma_g; L_\rho) \nonumber \\
+    &= r(2g - 2) + \dim H^0(\Sigma_g; L_\rho) + \dim H^2(\Sigma_g; L_\rho).
+  \label{eq:euler}
+\end{align}
+(iii)~If $\rho(\gamma)$ has no nonzero fixed vector for a loop $\gamma$, every cocycle supported in an annular neighborhood of $\gamma$ is the coboundary of a cochain supported there, so no logical operator fits in that neighborhood.
+\end{proposition}
+
+Equation~\eqref{eq:euler} follows from the Euler characteristic $\chi(\Sigma_g; L_\rho) = r \chi(\Sigma_g)$. On the torus ($g = 1$), $K > 0$ requires $H^0$ or $H^2$ to be nonzero, i.e., an invariant or coinvariant vector, which carries a copy of the untwisted short loops; twisting therefore cannot help on $\T$. On $\Sigma_2$ we use $r = 3$ and assign order-seven elements of $\mathrm{GL}(3, \Fb) \cong \mathrm{PSL}(2,7)$ to the six non-tree dual edges. An order-seven element such as the companion matrix of $x^3 + x + 1$ satisfies $\det(M - I) = 1$, so it has no fixed vector. The chosen twists give $H^0 = H^2 = 0$ and $K = 6$, and the stabilizer ranks ($1{,}764$ and $2{,}010$) differ from three times the untwisted ranks, confirming that the three layers are coupled. By (iii), every logical operator must branch across at least two handles. On the seed this raises the exact distance from $(2,2)$ to $(4,3)$; after two steps the all-coset upper bound rises from $(16, 18)$ for the untwisted $\Sigma_2$ code to $(32, 27)$, with $w_{\max} = (8, 6)$.
+
+The twisted code ($N = 3{,}780$, $K = 6$) lives $18.9$, $65.3$, $144$, and $22.0$ times longer than the untwisted $\Sigma_2$ code ($N = 1{,}260$, $K = 4$) at $\alpha = 0$, $0.25$, $0.5$, and $1$ (Table~\ref{tab:crossover}). The comparison is not at equal blocklength, but three decoupled copies of the untwisted code ($N = 3{,}780$, $K = 12$) can only fail sooner than one copy, so the gain over that control is at least as large. As a negative control, we also built three decoupled copies of a $\T$ sheaf code and rotated each triple of checks by an invertible $3 \times 3$ matrix. This raises $\gamma_{\min}$ to three without changing the stabilizer group. Applying the same rotation to the twisted sheaf gives $t_{80} = 2.54 \times 10^9$ at $\alpha = 0$, $4.44$ times the decoupled control; this advantage disappears at $\alpha = 1$, where the rotated checks are heavy ($w_{\max} = 14$).
+
+\subsection{Self-dual domain walls and symplectic halving}
+\label{subsec:selfdual}
+
+BDL's outlook suggests exploring constructions with exotic domain walls~\cite{selfcorrecting3D}. A simple example removes the sector asymmetry of Sec.~\ref{subsec:order} exactly. Take a $2 \times 2$ torus $\mathcal{A}$ in the half-space $\{y > 0\}$ with one face removed, let $\mathcal{B} = \mathcal{R}_x(\pi) \mathcal{A}$ be its image under the $180^\circ$ rotation $(x, y, z) \mapsto (x, -y, -z)$, and join the two punctures across $y = 0$ with a collar that exchanges $e$ and $m$ (Fig.~\ref{fig:constructions}b). The rotation composed with the exchange is a fixed-point-free involution $\pi$ of the qubits with $\pi(H_X) = H_Z$. Because the collar loop bounds $\mathcal{A}$, it is a stabilizer, and every logical operator passes through the welded bulk.
+
+\begin{proposition}[Self-duality and folding]
+\label{prop:selfdual}
+(i)~Under isotropic baths, $p_X(t) = p_Z(t)$ exactly, and under biased baths $t_{80}(\beta_X, \beta_Z) = t_{80}(\beta_Z, \beta_X)$. (ii)~Folding each pair $\{q, \pi(q)\}$ into one qubit~\cite{lee2026design, breuckmann2024fold} gives a non-CSS stabilizer code with $n = N/2$, $k = K/2$, distance between $\lceil d/2 \rceil$ and $d$, and check weights no larger than those of the parent.
+\end{proposition}
+
+Part (ii) is the symplectic halving of Lee \emph{et al.}, Sec.~IV~\cite{lee2026design}. The $2 \times 2$ wall code has $N = 1{,}876$, $K = 4$, $w_{\max} = (6, 6)$, and equal redundancies $(28, 28)$; its fold is a $938$-qubit non-CSS code in open $\mathbb{R}^3$ with $k = 2$ and Pauli weight at most six. Under biased baths it behaves symmetrically within statistics: $t_{80} = 2.00 \times 10^3$ at $(\beta_X, \beta_Z) = (5.5, 7)$ and $2.09 \times 10^3$ at $(7, 5.5)$. The $Z_{3,2} X_{2,1}$ wall code ($N = 4{,}036$, fold $n = 2{,}018$) reaches $1.93 \times 10^9$ at $(\alpha, \beta) = (0.5, 9.5)$ and $1.87 \times 10^9$ at $(1, 10.5)$, and the $[[4,2,2]]$-lifted version folds to $n = 3{,}752$, $k = 4$. We simulated only the CSS parents; the folded codes have different thermal dynamics and remain to be studied.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.74\textwidth]{../slides/figs/slide_fig_4_pinning_vs_weight.pdf}
+  \caption{Crossover between higher-degree block lifts and bounded-weight sheaf codes at fixed $\beta = 8.5$ across the check-weight penalty exponent $\alpha \in \{0.25, 0.50, 1.00\}$ in $J_a = \min\bigl(1, (4/w_a)^\alpha\bigr)$ (UF decoder, shaded $95\%$ bootstrap intervals): light-check BDL ($\T$ sheaf $Z_{3,2}X_{2,1}$, $w \le 6$, $\gamma_{\min} = 2$), the three-check $[[4,2,2]]$ block lift ($Z_{3,2}X_{2,1}$, $w \le 12$, $\gamma_{\min} = 3$), and the four-check $[[8,6,2]]$ block lift ($Z_{2,1}X_{2,1}$, $w \le 12$, $\gamma_{\min} = 4$).}
+  \label{fig:crossover}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{$t_{80}$ (UF) across the check-strength exponent $\alpha$, at the inverse temperature $\beta$ indicated for each $\alpha$. The upper block lifts one $840$-qubit shell; the lower block lists the best compact code of each family. ${>}$ marks a lower bound (survival above $0.80$ at the end of the simulated time).}
+\label{tab:crossover}
+{\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.4pt}
+\begin{ruledtabular}
+\begin{tabular}{lrccrrrr}
+Code & $N$ ($K$) & $\gamma_{\min}$ & $w_{\max}$ & $\alpha{=}0$, $\beta{=}7$ & $\alpha{=}0.25$, $\beta{=}8.5$ & $\alpha{=}0.5$, $\beta{=}9.5$ & $\alpha{=}1$, $\beta{=}10.5$ \\
+\colrule
+$\T$ sheaf $Z_{2,1}X_{2,1}$ & $840$ ($2$) & $2$ & $(5,6)$ & $3.810{\times}10^{5}$ & $1.228{\times}10^{7}$ & $1.271{\times}10^{8}$ & $8.370{\times}10^{7}$ \\
+$[[4,2,2]]$ lift & $3{,}360$ ($4$) & $3$ & $(10,12)$ & $2.890{\times}10^{7}$ & $1.487{\times}10^{8}$ & $3.769{\times}10^{7}$ & $5.961{\times}10^{5}$ \\
+$[[8,6,2]]$ lift & $6{,}720$ ($12$) & $4$ & $(10,12)$ & $3.662{\times}10^{11}$ & $4.640{\times}10^{11}$ & $5.820{\times}10^{9}$ & $1.639{\times}10^{5}$ \\
+StrongPair lift & $6{,}720$ ($8$) & $4$ & $(20,24)$ & ${>}5.484{\times}10^{11}$ & $3.559{\times}10^{10}$ & $7.101{\times}10^{7}$ & $9.926{\times}10^{4}$ \\
+\colrule
+$\T$ sheaf $Z_{3,2}X_{2,1}$ & $2{,}072$ ($2$) & $2$ & $(5,6)$ & $8.739{\times}10^{7}$ & $4.154{\times}10^{10}$ & ${>}5.864{\times}10^{11}$ & $6.765{\times}10^{11}$ \\
+$\Sigma_2$ sheaf $Z_{3,2}X_{2,1}$ & $3{,}108$ ($4$) & $2$ & $(6,6)$ & $3.340{\times}10^{7}$ & $6.246{\times}10^{9}$ & $1.189{\times}10^{11}$ & $7.658{\times}10^{10}$ \\
+$\Sigma_2$ sheaf $Z_{2,1}X_{2,1}$ & $1{,}260$ ($4$) & $2$ & $(6,6)$ & $1.179{\times}10^{5}$ & $4.588{\times}10^{6}$ & $1.423{\times}10^{7}$ & $2.675{\times}10^{7}$ \\
+$\Sigma_2$ twisted sheaf & $3{,}780$ ($6$) & $2$ & $(8,6)$ & $2.235{\times}10^{6}$ & $2.995{\times}10^{8}$ & $2.051{\times}10^{9}$ & $5.886{\times}10^{8}$ \\
+$\Sigma_2$ twisted, triplet rotation & $3{,}780$ ($6$) & $3$ & $(14,12)$ & $2.542{\times}10^{9}$ & $2.267{\times}10^{9}$ & $6.547{\times}10^{7}$ & $9.305{\times}10^{3}$ \\
+$\T$ decoupled rank three & $2{,}520$ ($6$) & $3$ & $(10,12)$ & $5.728{\times}10^{8}$ & $6.138{\times}10^{8}$ & $3.970{\times}10^{7}$ & $3.809{\times}10^{4}$ \\
+Self-dual wall $Z_{3,2}X_{2,1}$ & $4{,}036$ ($4$) & $2$ & $(6,6)$ & $1.659{\times}10^{6}$ & $1.134{\times}10^{8}$ & $1.930{\times}10^{9}$ & $1.868{\times}10^{9}$ \\
+$[[4,2,2]]$ lift $Z_{3,2}X_{2,1}$ & $8{,}288$ ($4$) & $3$ & $(10,12)$ & $1.200{\times}10^{10}$ & $6.862{\times}10^{10}$ & $8.541{\times}10^{9}$ & $1.041{\times}10^{6}$ \\
+\end{tabular}
+\end{ruledtabular}
+}
+\end{table*}
+
+\section{Checks per Qubit versus Check Weight}
+\label{sec:pinning}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../slides/figs/slide_fig_5_vs_existing_codes.pdf}
+  \caption{Head-to-head lifetime comparison of representative open-$\mathbb{R}^3$ BDL codes against external 2D and 3D baselines. (a)~Equal check strength ($\alpha = 0$, $\beta = 7.0$): one-cycle planar BDL at $\ell = 8$ ($N = 56{,}312$), a 1-cycle Michnicki welded surface code ($L = 4$, $N = 2{,}926$)~\cite{michnicki2014}, the 2D toric code on $\mathbb{T}^2$ ($L = 20$, $N = 800$, single-sector mean failure time $\langle t_{\mathrm{fail}} \rangle$), an instance-averaged Gu--Caha 3D random layer code ($n = 11$, $\langle N \rangle = 2{,}194$, single-sector $\langle t_{\mathrm{fail}} \rangle$)~\cite{layercodesyale}, open-$\mathbb{R}^3$ compact BDL ($w \le 6$, $\T$ sheaf $Z_{3,2}X_{2,1}$, $N = 2{,}072$), the four-check $[[8,6,2]]$ block lift ($N = 6{,}720$), and Haah's cubic code on periodic $\mathbb{T}^3$ ($L = 7$, $N = 686$)~\cite{haah2011cubic}. (b)~Linear check-weight penalty ($\alpha = 1$, $\beta = 10.5$): the four-check BDL block lift ($N = 6{,}720$), Haah's cubic code on $\mathbb{T}^3$ at $L = 7$ ($N = 686$) and $L = 13$ ($N = 4{,}394$), and open-$\mathbb{R}^3$ compact BDL ($w \le 6$, $N = 2{,}072$). Hatched bars with arrowheads mark simulation-cap lower bounds; error bars show $95\%$ intervals ($\pm 1$ standard error across instances for layer codes).}
+  \label{fig:frontiers}
+\end{figure*}
+
+
+\subsection{Raising \texorpdfstring{$\gamma_{\min}$}{the check count} with block lifts}
+\label{subsec:lifts}
+
+All codes so far have $\gamma_{\min} = 2$. To raise it we replace each qubit of a BDL shell by an $m$-qubit block of an $[[m, k_{\mathrm{in}}]]$ CSS code with inner checks of mean weight $w_{\mathrm{in}}$, and replace each parent check acting on that qubit by $k_{\mathrm{in}}$ checks that act on weight-$w_{\mathrm{rep}}$ representatives of the block's logical operators. Choosing a different basis of representatives for each parent check spreads the incidences evenly. Counting incidences per sector gives
+\begin{align}
+  \overline{\gamma} &= \frac{w_{\mathrm{in}}}{2}\bigl(1 - R_{\mathrm{in}}\bigr) + \gamma_0\, \overline{w}_{\mathrm{rep}} R_{\mathrm{in}}, \nonumber \\
+  w_{\max} &= \max\bigl(w_{\mathrm{in}}, w_{\mathrm{rep}, \max} w_0\bigr),
+  \label{eq:lift}
+\end{align}
+where $R_{\mathrm{in}} = k_{\mathrm{in}} / m$, $\gamma_0 = 2$ and $w_0 \le 6$ are the parent's degree and largest check weight, and the inner checks are split evenly between sectors. The $[[4,2,2]]$ code ($w_{\mathrm{in}} = 4$, $w_{\mathrm{rep}} = 2$) gives $\overline{\gamma} = 1 + 2 = 3$ and $w_{\max} \le 12$; the $[[8,6,2]]$ code ($w_{\mathrm{in}} = 8$, $R_{\mathrm{in}} = 3/4$, $w_{\mathrm{rep}} = 2$) gives $\overline{\gamma} = 1 + 3 = 4$ with $w_{\max} \le 12$. With suitable bases every qubit attains the mean, so $\gamma_{\min} = \overline{\gamma}$ (Table~\ref{tab:catalogue}).
+
+The upper block of Table~\ref{tab:crossover} lifts the same $840$-qubit shell $Z_{2,1} X_{2,1}$. At $\alpha = 0$ and $\beta = 7$, $t_{80}$ rises from $3.81 \times 10^5$ ($\gamma_{\min} = 2$) to $2.89 \times 10^7$ with $[[4,2,2]]$ ($\gamma_{\min} = 3$) and to $3.66 \times 10^{11}$ with $[[8,6,2]]$ ($\gamma_{\min} = 4$, $K = 12$).
+
+Raising $\gamma_{\min}$ is not enough by itself. In the $[[8,6,2]]$ lift a single flip costs four units of energy, but a second flip in the same block can return the energy to two: a pair $X_i X_j$ commutes with the weight-eight inner $Z$-check and may anticommute with only two outer checks. A thermal error can therefore relax downhill from a single flip to a cheap pair. The StrongPair lift ($[[8,4,2]]$ built from two cross-locked $[[4,2,2]]$ blocks) chooses its bases so that every nonzero combination of representatives has weight at least two in both sectors. Every intra-block pair then excites at least four checks ($\Delta E_2 = 4$ versus $2$). On the same shell and at the same $N = 6{,}720$, StrongPair lives $3.2$, $5.6$, and more than $4.4$ times longer than $[[8,6,2]]$ at $\beta = 5.5$, $6$, and $6.5$, despite its heavier checks ($w_{\max} = 24$ versus $12$) and smaller $K$ ($8$ versus $12$). Single-qubit pinning and two-qubit blocking should be designed together.
+
+\subsection{Crossover with check-strength scaling}
+\label{subsec:crossover}
+
+
+
+Heavier checks become weaker as $\alpha$ grows [Eq.~\eqref{eq:hamiltonian}], and the ordering of code families changes (Fig.~\ref{fig:crossover} and Table~\ref{tab:crossover}). We raise $\beta$ with $\alpha$ so that lifetimes stay within the simulated time window, and also compare at fixed $\beta = 8.5$.
+\begin{itemize}
+  \item At $\alpha = 0$ the $\gamma_{\min} = 4$ lifts lead: StrongPair exceeds $5.48 \times 10^{11}$ and $[[8,6,2]]$ reaches $3.66 \times 10^{11}$ $[2.68, 6.08] \times 10^{11}$, three orders of magnitude above the best $\gamma_{\min} = 2$ code with $\le 2{,}072$ qubits.
+  \item At $\alpha = 0.25$ the lighter $[[8,6,2]]$ lift ($w_{\max} = 12$, $4.64 \times 10^{11}$) overtakes StrongPair ($w_{\max} = 24$) by a factor of $13$, and the bounded-weight sheaf already reaches $4.15 \times 10^{10}$.
+  \item At $\alpha = 0.5$ the bounded-weight sheaves overtake every lift. At fixed $\beta = 8.5$ the $\T$ sheaf $Z_{3,2} X_{2,1}$ reaches $3.34 \times 10^9$, $30.4$ times the $[[8,6,2]]$ lift; at $\beta = 9.5$ it exceeds $5.86 \times 10^{11}$ and the $\Sigma_2$ sheaf reaches $1.19 \times 10^{11}$ with $K = 4$.
+  \item At $\alpha = 1$ the bounded-weight sheaf codes with schedule $Z_{3,2}X_{2,1}$ and the twisted sheaf ($5.89 \times 10^8$ to $6.76 \times 10^{11}$) beat every two-step $[[4,2,2]]$, $[[8,6,2]]$, and StrongPair lift ($9.93 \times 10^4$ to $1.04 \times 10^6$) by factors of $5.65 \times 10^2$ to $6.82 \times 10^6$. At fixed $\beta = 8.5$ (Fig.~\ref{fig:crossover}) the $\T$ sheaf $Z_{3,2}X_{2,1}$ ($1.81 \times 10^8$) beats the three-check $[[4,2,2]]$ and four-check $[[8,6,2]]$ lifts ($1.67 \times 10^4$ and $4.44 \times 10^3$) by $1.08 \times 10^4$ and $4.08 \times 10^4$ (and StrongPair, $4.08 \times 10^3$, by $4.45 \times 10^4$).
+\end{itemize}
+The matched-shell block of Table~\ref{tab:crossover} shows the reversal most clearly: at $\alpha = 0$, $\gamma_{\min} = 2, 3, 4$ is the order from worst to best; at $\alpha = 1$ the order is reversed, and the unlifted shell beats StrongPair by a factor of $843$. In active codes Lee \emph{et al.} found that higher column weight pays off at a physical error rate of $0.1\%$ despite heavier checks~\cite{lee2026design}. Here the analogous statement depends on $\alpha$: higher $\gamma_{\min}$ pays off only while check strength is roughly independent of weight.
+
+\subsection{Finite-size frontiers}
+\label{subsec:frontiers}
+
+
+Across all simulated BDL families (Tables~\ref{tab:catalogue} and~\ref{tab:crossover}), the leading compact codes at $\alpha = 0$, $\beta = 7$ are block lifts—from the one-step $[[8,6,2]]$ lift ($N/K = 211$, $t_{80} = 1.75 \times 10^8$) and the twisted sheaf with triplet rotation ($N/K = 630$, $2.54 \times 10^9$) to the two-step $[[8,6,2]]$ lift ($N/K = 560$, $3.66 \times 10^{11}$)—whereas at $\alpha = 1$, $\beta = 10.5$ the bounded-weight sheaf codes lead, from the twisted sheaf ($N/K = 630$, $5.89 \times 10^8$) and self-dual wall code ($N/K = 1{,}009$, $1.87 \times 10^9$) to the $\Sigma_2$ and $\T$ sheaves ($N/K = 777$, $7.66 \times 10^{10}$; $N/K = 1{,}036$, $6.76 \times 10^{11}$), while all block lifts lie between $10^4$ and $10^6$.
+
+Figure~\ref{fig:frontiers} compares representative open-$\mathbb{R}^3$ BDL codes head-to-head against external baselines. At $\alpha = 0$, $\beta = 7$ (Fig.~\ref{fig:frontiers}a), the 2D toric code on $\mathbb{T}^2$~\cite{alicki2009thermalization, selfcorrecting2D} has single-sector mean failure time $\langle t_{\mathrm{fail}} \rangle$ falling with lattice size from $1.96 \times 10^4$ ($L = 12$, $N/K = 144$) to $7.08 \times 10^3$ ($L = 20$, $N/K = 400$, shown) and $2.15 \times 10^3$ ($L = 30$, $N/K = 900$) as string nucleation sites multiply, while a 1-cycle Michnicki welded surface code in open $\mathbb{R}^3$ ($L = 4$, $N/K = 2{,}926$)~\cite{michnicki2014} reaches $t_{80} = 5.71 \times 10^3$. Instance-averaged Gu--Caha random layer codes in open $\mathbb{R}^3$~\cite{layercodesyale} reach single-sector $\langle t_{\mathrm{fail}} \rangle = 3.52 \times 10^4$ ($n = 11$, $\langle N \rangle / K = 2{,}194$, shown), $2.86 \times 10^4$ ($n = 15$, $\langle N \rangle / K = 5{,}602$), and $2.79 \times 10^4$ ($n = 19$, $\langle N \rangle / K = 10{,}955$), three to seven orders of magnitude below the compact BDL sheaf ($8.74 \times 10^7$) and four-check lift ($3.66 \times 10^{11}$). On periodic $\mathbb{T}^3$, Haah's cubic code ($w = 8$)~\cite{haah2011cubic, bravyi_haah2013} has no string logical operators and exceeds our simulation cap at $\alpha = 0$, $\beta = 7$, with $t_{80} > 5.34 \times 10^{13}$ at $L = 7$ ($N/K = 343$, shown) and $t_{80} > 2.15 \times 10^{16}$ at $L = 13$ ($N/K = 2{,}197$). At $\alpha = 1$, $\beta = 10.5$ (Fig.~\ref{fig:frontiers}b), however, its weight-eight checks drop to half strength ($J_a = 1/2$), bringing the $L = 7$ cubic code down to $t_{80} = 2.21 \times 10^9$ ($[1.36, 4.01] \times 10^9$) while $L = 13$ reaches its flip cap at $t_{80} > 4.58 \times 10^{10}$; in open $\mathbb{R}^3$ without periodic boundary conditions, the bounded-weight $\Sigma_2$ and $\T$ sheaf codes ($N/K = 777$ and $1{,}036$) exceed the $L = 7$ cubic code by factors of $34.6$ and $306$.
+
+\section{Discussion}
+\label{sec:discussion}
+
+We have taken apart the BDL construction and identified four design choices that govern its finite-size behavior: seed topology and rib connectivity, refinement scale and subdivision rule, the order of doubling steps, and the trade-off between checks per qubit and check weight. Each choice has a simple explanation in terms of Eqs.~\eqref{eq:counting} and~\eqref{eq:arrhenius}, and each moves $t_{80}$ by one to eight orders of magnitude in controlled simulations. Following them, compact codes with $10^3$ to $10^4$ qubits reach $t_{80} = 3.0 \times 10^8$ at $\beta = 7$ with checks of weight at most six, beyond $3.6 \times 10^{11}$ with four checks per qubit, and $6.8 \times 10^{11}$ at $\beta = 10.5$ when check strength scales as $4/w$. The comparison with active codes is instructive: there, larger codes are always better below threshold, and the design problem is to reach a target distance at small blocklength~\cite{lee2026design}; here, the number of places where an error can start grows with the code, so each refinement or doubling step must earn its added size.
+
+A different way to suppress cheap excitations is to modify the Hamiltonian rather than the code. One can raise $(\Delta E_1, \Delta E_2)$ on a fixed code space by adding redundant products of stabilizers, for example loops of checks that enclose a defect pair, to $H = -\sum_a S_a$; such terms leave the code space and logical operators unchanged. The cost is more terms per qubit (roughly $1.5$ times or more in the cases we examined), which adds energy density and thermal transition channels, and heavier terms, since each product is heavier than the generators it combines. Comparing this Hamiltonian-level redundancy with the generator-level designs studied here is a natural next step.
+
+Our results have clear limitations. We study finite depth ($k \le 4$), where a direct open-$\mathbb{R}^3$ embedding is sufficient; BDL's perturbation gadgets are needed to keep the density bounded as $k \to \infty$. Our lifetime $t_{80}$ uses single-shot decoding of the instantaneous syndrome, which differs from the thermal-encoding definition used in the BDL proof~\cite{selfcorrecting3D, chesi2010}, and we model the bath with independent single-qubit Glauber flips. Distances in Table~\ref{tab:catalogue} are upper bounds. The folded non-CSS codes were not simulated. Natural directions include passive preparation of the thermal encoding (BDL Outlook), perturbative stability of compact codes~\cite{hayden2026}, implementation in reconfigurable atom arrays~\cite{guo2026neutral}, and low-weight logical bases for code surgery.
+
+\appendix
+
+\section{Counting, Lattice Constraints, and Local Expansion}
+\label{app:counting}
+
+\emph{Cell recurrences.} For a complex $(V, E, F)$ refined uniformly with scale $\ell$ and $r$ ribs per direction,
+\begin{align}
+  F_k &= \bigl[2\ell(\ell + r)\bigr] F_{k-1}, \nonumber \\
+  E_k &= (2\ell + r) E_{k-1} + \bigl[4\ell(\ell - 1) + 2r(\ell - 1) - r^2\bigr] F_{k-1}, \nonumber \\
+  V_k &= 2\bigl[V_{k-1} + (\ell - 1) E_{k-1} + (\ell - 1)^2 F_{k-1}\bigr].
+\end{align}
+Each step creates $4r\ell F_{k-1}$ edges of degree three and $r^2 F_{k-1}$ of degree four, all blue in $\mathcal{R}_X$ and red in $\mathcal{R}_Z$, and every parent edge produces $2\ell + r$ children of the same class. The qubit count is $N_k = E_k - E_{1,\mathrm{red}}^{(k)} + E_{3,\mathrm{red}}^{(k)} + 2 E_{4,\mathrm{red}}^{(k)}$, since a red edge of degree $d$ holds $d - 1$ qubits. These recurrences give Table~\ref{tab:counting}; each step at $\ell = 8$, $r = 2$ multiplies the face count by $160$.
+
+\emph{Lattice constraints.} With BDL's perturbation planes $\{-2, 0, 2\} \bmod \ell$, the shifted copy occupies $\{-1, 1, 3\} \bmod \ell$. For $\ell = 3$ and $5$ these sets collide; for $\ell = 2, 4, 6$ no plane in $\{4, \ldots, \ell - 3\}$ remains for the cylinder; $\ell = 7$ leaves one plane and $\ell = 8$ two. Thus $\ell = 8$ is the smallest scale with two parallel ribs on $\mathbb{Z}^3$.
+
+\emph{Check weights.} At $\ell = 8$, $k = 2$, a reduced row-echelon basis of each vertex space $\F_v$ gives $X$-checks of weight $3$ to $10$ (mean $4.75$); a minimum-weight basis gives weights $3$ to $6$ (mean $4.02$, with $93.6\%$ of $X$-checks of weight four) and the same stabilizer group.
+
+\emph{Local expansion.} The local coboundary expansion of $X$ errors at a vertex, defined as the smallest ratio between the syndrome weight and the weight of an error modulo local stabilizers in the vertex star, is $1$ in flat sheet interiors, $3/2$ at blue T-junctions, $2$ at blue four-way crossings, $2/3$ at red T-junctions and crossings, $1$ where a blue and a red seam meet, and $4/5$ at red crossings on degree-four blue edges. The last case does not occur with running-bond ribs or with BDL's crossing gadget. Every vertex star in the four complexes we checked (open-square and $\T$ seeds, one and two steps, including running-bond ribs) has vanishing local cohomology, so Poincar\'e duality applies there without the gadgets.
+
+\emph{Sector imbalance.} On $\T$ with two uniform steps at $\ell = 2$, the schedules $X_{2,1}Z_{2,1}$ and $Z_{2,1}X_{2,1}$ share the same cell complex ($V = 312$, $E = 812$, $F = 576$) but have $N = 1{,}292$ and $1{,}012$. In the first, $70.6\%$ of qubits lie on red edges; at $\alpha = 0.5$ the mean single-flip energy is $1.955$ for $X$ errors and $2.404$ for $Z$ errors. The frozen schedule $Z_{3,2} X_{2,1}$ has $51.0\%$ red and $35.9\%$ blue qubits, and its single-flip energies ($2.119$ and $2.254$) are balanced.
+
+\section{Rib Connectivity and the Two-Rib Condition}
+\label{app:ribs}
+
+\emph{Proof of Proposition~\ref{prop:ribs}.} Write $Y = A \cup B$ with $A$ a neighborhood of $X' \times \{0, 1\}$ and $B$ a neighborhood of $R \times [0, 1]$, so $A \cap B \simeq R \sqcup R$. The Mayer--Vietoris sequence over $\Fb$ contains
+\begin{align*}
+  H_1(R)^2 &\xrightarrow{\ \phi\ } H_1(X')^2 \oplus H_1(R) \to H_1(Y) \\
+  &\to H_0(R)^2 \xrightarrow{\ \psi\ } H_0(X')^2 \oplus H_0(R),
+\end{align*}
+with $\phi(a, b) = (i_* a, i_* b, a + b)$. Subtracting $\phi(c, 0)$ removes the $H_1(R)$ component of any class, so $\operatorname{coker} \phi \cong H_1(X')^2 / \{(i_* a, i_* a)\} \cong H_1(X') \oplus \operatorname{coker} i_*$. Further, $\ker \psi = \{(u, u) : i_* u = 0\}$ has dimension $c(R) - 1$ when $X'$ is connected. Exactness gives the formula for $b_1(Y)$. In degree two, $H_2(R) = 0$ and $\ker \phi = \{(a, a) : i_* a = 0\} \cong \ker i_*$, which gives $b_2(Y) = 2 b_2(X') + \dim \ker i_*$.
+
+\emph{Rib layouts on $\T$.} After one step from $\T$ ($b_1 = 2$): one-direction ribs give $c(R) = 2$ and $\operatorname{rank} i_* = 1$, so $K = 2 + 1 + 1 = 4$; isolated L-shaped ribs give $c(R) = 4$ and $i_* = 0$, so $K = 2 + 2 + 3 = 7$; three-segment T ribs give $c(R) = 1$ but $\operatorname{rank} i_* = 1$, so $K = 3$; full crossing ribs give $c(R) = 1$, surjective $i_*$, $K = 2$, and $\dim \ker i_* = 3$ closed surfaces. After two steps these become $K = 12$, $66$, $30$, and $2$, and running-bond ribs also keep $K = 2$. All agree with the colored sheaf codes.
+
+\emph{Two-rib condition.} BDL's RG decoder cleans each doubled square locally. Along the boundary ladder between two copies, a single rung forms a tree with no interior cycle, so a weight-one syndrome on the rung can only be moved to both endpoints. We enumerated all valid interior syndromes: with one rung, $2$ of $64$ cannot be cleaned without weight increase; with two rungs, $0$ of $512$ (repetition steps) and $0$ of $64$ (parity steps). A global decoder pairs syndromes across unit boundaries directly and does not need this property (Sec.~\ref{subsec:scale}).
+
+\section{Twisted Sheaves, Lifts, and Folding}
+\label{app:twist}
+
+\emph{Twisted sheaves.} The twisted sheaf assigns $\Fb^3$ to faces and multiplies by $\rho(e^*) \in \mathrm{GL}(3, \Fb)$ when crossing a non-tree dual edge $e^*$; seam spaces are $\mathrm{Rep}_d \otimes \Fb^3$ or $\mathrm{Par}_d \otimes \Fb^3$, which are invariant under the diagonal action of $\mathrm{GL}(3, \Fb)$, so the local structure of Sec.~\ref{subsec:sheaf} is unchanged. Zero curvature (the product of transition matrices around each face is the identity) is verified explicitly. For Proposition~\ref{prop:twist}(iii), compactly supported cohomology of an annulus $S^1 \times (0, 1)$ with coefficients in $L_\rho$ satisfies $H^1_c \cong H^0(S^1; L_\rho) = \ker(\rho(\gamma) - I)$, which vanishes when $\rho(\gamma)$ has no fixed vector. Distances of the genus-two codes were bounded by searching all $2^K - 1$ nonzero logical cosets ($63$ for $K = 6$) with random information sets and simulated annealing; on the seed they were computed exactly.
+
+\emph{Basis-rotated lifts.} Equation~\eqref{eq:lift} counts, per block and sector, $(m - k_{\mathrm{in}}) w_{\mathrm{in}} / 2$ inner incidences and $\gamma_0 k_{\mathrm{in}} \overline{w}_{\mathrm{rep}}$ outer incidences, divided by $m$. For $[[8,6,2]]$, two forests of the eight block qubits whose components all have odd size provide representative bases with incidence counts that add up to three outer checks on every qubit. StrongPair couples two $[[4,2,2]]$ blocks through $M_X \in \mathrm{GL}(4, \Fb)$ and $M_Z = (M_X^{-1})^{\mathsf{T}}$, chosen by exhaustive search over all $20{,}160$ elements so that every nonzero column combination has weight at least two in both matrices.
+
+\emph{Folding.} For the wall codes, $\pi$ pairs each qubit in $\{y > 0\}$ with its rotated image. Choosing one member of each pair as the $X$ component and its partner as the $Z$ component maps each parent $X$-check to a Pauli check on $n = N/2$ qubits; commutation follows from $\pi(H_X) = H_Z$ and $H_X H_Z^{\mathsf{T}} = 0$~\cite{lee2026design}. We verified symplectic commutation of all folded checks and the logical dimension $k = K/2$.
+
+\section{Simulation Protocol and Additional Data}
+\label{app:kmc}
+
+\emph{Dynamics and decoding.} The simulator evolves the $X$- and $Z$-error chains independently with the Bortz--Kalos--Lebowitz algorithm~\cite{bkl1975}, using rates $(1 + e^{\beta \Delta E})^{-1}$ under $H(\alpha)$ with check strengths discretized to $1/4{,}000$. Snapshots at logarithmically spaced times are decoded independently (UF, BP-OSD, and, for the decoder study, a hierarchical RG decoder modeled on BDL's coarse-graining decoder, in a strict and a relaxed variant). Each $(\alpha, \beta)$ point uses $48$ trajectories per sector. Survival is $p_X(t) p_Z(t)$, and $t_{80}$ is its first crossing of $0.80$ on a logarithmic time grid. If survival stays above $0.80$ until the last time point we report a lower bound. Confidence intervals use $10{,}000$ bootstrap resamples of trajectories for single-temperature points and $2{,}000$ for biased-bath points. All runs used uniform check strength or the weight dependence of Eq.~\eqref{eq:hamiltonian}; no spatially varying couplings were used.
+
+\emph{Recursion depth data.} The $95\%$ intervals for the uniform $\T$ family at $\beta = 7$ are $[2.278, 5.721] \times 10^4$ ($k = 0$), $[1.116, 3.455] \times 10^5$ ($k = 2$), $[1.151, 3.681] \times 10^6$ ($k = 3$), and $[1.167, 2.493] \times 10^7$ ($k = 4$). For planar BDL at $\ell = 8$, $k = 2$, the value is $5.875 \times 10^2$ $[4.734 \times 10^2, 9.713 \times 10^2]$. Selected intervals for the codes of Table~\ref{tab:crossover} are $[3.534 \times 10^{11}, {>}5.864 \times 10^{11}]$ and $[5.179 \times 10^{11}, 1.016 \times 10^{12}]$ for the $\T$ sheaf $Z_{3,2}X_{2,1}$ at $\alpha = 0.5$ and $1$; $[7.813 \times 10^8, 2.850 \times 10^9]$ and $[2.221 \times 10^8, 9.324 \times 10^8]$ for the twisted sheaf at $\alpha = 0.5$ and $1$; $[1.601 \times 10^9, 3.623 \times 10^9]$ for the twisted sheaf with triplet rotation at $\alpha = 0$; and $[2.210 \times 10^{11}, 8.692 \times 10^{11}]$ for the $[[8,6,2]]$ lift at $\alpha = 0.25$.
+
+\emph{Data availability.} Code builders, verification scripts, simulation outputs, and figure scripts are available at \url{https://github.com/rohanbodke/qec/tree/main/gemini}.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}
