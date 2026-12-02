@@ -1643,6 +1643,111 @@ def render_fig_paper7(v28):
     save_fig(fig, "fig_v32_7_welding_scan")
 
 
+def render_fig_paper8(v29):
+    """Third welding step with loop checks (V29): lifetime against beta for one, two and three steps of
+    the ladder X4r3 -> X4r3_Z3r2 -> X4r3_X4r3_Z3r2 with and without loops, the lifetimes of the two error
+    types on the two- and three-step loop codes, and the ratio of three steps to two."""
+    tab = v29.get("table_bposd", {})
+    con = v29.get("contrasts", {})
+    if not tab:
+        return
+    betas = sorted(tab, key=float)
+    xs = [float(b) for b in betas]
+    codes = [("1s_X4r3", C_SLATE, "o", "1 step, $X_{4,3}$ ($448$ qubits)"),
+             ("2s_X4r3_Z3r2", C_BLUE, "s", "2 steps, $X_{4,3} Z_{3,2}$ ($9{,}216$)"),
+             ("3s_X4r3_X4r3_Z3r2", C_AMBER, "^", "3 steps, $X_{4,3} X_{4,3} Z_{3,2}$ ($345{,}600$)")]
+    two, three = codes[1][0], codes[2][0]
+
+    def series(ax, pts, color, marker, ls="-", ms=4.3, lw=1.1, dx=0.0):
+        """pts: (beta, value, ci95, status). Measured points are joined; a bound is drawn open with an
+        arrow and left out of the line."""
+        joined = [(x + dx, y) for x, y, _, st in pts if st == "measured"]
+        ax.plot([q[0] for q in joined], [q[1] for q in joined], ls=ls, color=color, lw=lw, zorder=3)
+        for x, y, ci, st in pts:
+            plot_dstat(ax, x + dx, {"t_80": y, "t_80_ci95": ci, "t_80_status": st}, color, marker, ms)
+
+    def ratio_pts(key, part):
+        pts = []
+        for b, x in zip(betas, xs):
+            c = con.get(key.format(b=b))
+            if not c:
+                continue
+            src = c if part == "bposd" else c[part]
+            num, den = src.get("numerator_status", "measured"), src.get("denominator_status", "measured")
+            if num != "measured" and den != "measured":
+                continue                                    # a bound over a bound says nothing
+            st = num if den == "measured" else "upper_bound_grid_start"
+            pts.append((x, c[part]["ratio"], c[part]["ci95"], st))
+        return pts
+
+    fig = plt.figure(figsize=(7.20, 3.05))
+    gs = GridSpec(1, 3, figure=fig, wspace=0.36, top=0.79, bottom=0.155, left=0.075, right=0.99)
+
+    # Panel (a): lifetime against beta, with loops (solid) and without (dotted)
+    ax = fig.add_subplot(gs[0, 0])
+    style_ax(ax, "a", x_off=-0.20, y_off=1.05)
+    for name, col, mk, _ in codes:
+        for var, ls, ms in (("S2", "-", 4.3), ("base", ":", 3.2)):
+            pts = [(x, r["t_80"], r["ci95"], r["status"]) for b, x in zip(betas, xs) if (r := tab[b].get(f"{name}_{var}"))]
+            series(ax, pts, col, mk, ls=ls, ms=ms)
+    ax.text(0.04, 0.90, "with loops", transform=ax.transAxes, fontsize=6.6, color=C_DARK, ha="left", va="center")
+    ax.text(0.04, 0.215, "without loops", transform=ax.transAxes, fontsize=6.6, color=C_DARK, ha="left", va="center")
+    ax.set_yscale("log")
+    ax.set_ylim(2.0, 1.0e10)
+    ax.set_ylabel("BP-OSD $t_{0.80}$")
+
+    # Panel (b): the two error types on the two- and three-step loop codes
+    ax = fig.add_subplot(gs[0, 1])
+    style_ax(ax, "b", x_off=-0.20, y_off=1.05)
+    kinds = [("Z", "-", "o", "$Z$ errors"), ("X", "--", "D", "$X$ errors")]
+    for (name, col, _, _), dx in ((codes[1], -0.012), (codes[2], 0.012)):
+        for sec, ls, mk, _ in kinds:
+            pts = [(x, r[f"t_80_{sec}"], r[f"t_80_{sec}_ci95"], r[f"t_80_{sec}_status"])
+                   for b, x in zip(betas, xs) if (r := tab[b].get(f"{name}_S2"))]
+            series(ax, pts, col, mk, ls=ls, ms=3.9, dx=dx)
+    ax.set_yscale("log")
+    ax.set_ylim(1.0e5, 1.0e12)
+    ax.set_ylabel("$t_{0.80}$ per error type")
+    ax.legend(
+        handles=[plt.Line2D([], [], color=C_DARK, ls=ls, lw=1.1, marker=mk, ms=3.9, label=lb) for _, ls, mk, lb in kinds],
+        loc="upper left", frameon=True, framealpha=0.95, edgecolor="#cbd5e1", fontsize=5.8, handlelength=2.6, borderpad=0.3,
+    )
+
+    # Panel (c): three steps over two
+    ax = fig.add_subplot(gs[0, 2])
+    style_ax(ax, "c", x_off=-0.20, y_off=1.05)
+    ax.axhline(1.0, color=C_SLATE, ls=":", lw=0.9, zorder=2)
+    loops_key = f"{three}_S2_vs_{two}_S2_b{{b}}"
+    base_key = f"{three}_base_vs_{two}_base_b{{b}}"
+    rows = [(base_key, "bposd", "#94a3b8", "x", ":", 0.0, "both types, without loops"),
+            (loops_key, "bposd_Z", C_GREEN, "o", "-", -0.012, "$Z$ errors, with loops"),
+            (loops_key, "bposd_X", C_PURP, "D", "--", 0.012, "$X$ errors, with loops"),
+            (loops_key, "bposd", C_DARK, "s", "-", 0.0, "both types, with loops")]
+    for key, part, col, mk, ls, dx, _ in rows:
+        series(ax, ratio_pts(key, part), col, mk, ls=ls, ms=4.5 if part == "bposd" and key == loops_key else 3.9,
+               lw=1.5 if part == "bposd" and key == loops_key else 1.0, dx=dx)
+    ax.set_yscale("log")
+    ax.set_ylim(0.012, 3.0e3)
+    ax.set_ylabel("$t_{0.80}$ ratio, 3 steps / 2 steps")
+    ax.legend(
+        handles=[plt.Line2D([], [], color=col, ls=ls, lw=1.1, marker=mk, ms=3.9, label=lb) for _, _, col, mk, ls, _, lb in rows[::-1]],
+        loc="upper left", frameon=True, framealpha=0.95, edgecolor="#cbd5e1", fontsize=5.4, handlelength=2.6, borderpad=0.3, labelspacing=0.25,
+    )
+
+    for ax in fig.axes:
+        ax.set_xlim(xs[0] - 0.09, xs[-1] + 0.09)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([f"{x:.2f}" if round(x * 10) != x * 10 else f"{x:.1f}" for x in xs])
+        ax.set_xlabel("Inverse temperature $\\beta$")
+    fig.legend(
+        handles=[plt.Line2D([], [], color=col, ls="-", lw=1.1, marker=mk, ms=4.3, label=lb) for _, col, mk, lb in codes],
+        loc="upper center", bbox_to_anchor=(0.53, 0.995),
+        ncol=3, frameon=True, framealpha=0.95, edgecolor="#cbd5e1",
+        fontsize=5.8, columnspacing=1.4, handlelength=2.0, borderpad=0.30,
+    )
+    save_fig(fig, "fig_v33_8_three_step_loops")
+
+
 def main():
     with open(ROOT / "verified_3d_local_L3_geometry.json") as f:
         geom = json.load(f)
@@ -1678,6 +1783,8 @@ def main():
     v27 = json.load(open(v27_p)) if v27_p.exists() else {}
     v28_p = ROOT / "parsed_v28_welding_scan.json"
     v28 = json.load(open(v28_p)) if v28_p.exists() else {}
+    v29_p = ROOT / "parsed_v29_three_step.json"
+    v29 = json.load(open(v29_p)) if v29_p.exists() else {}
     ext_p = ROOT / "verified_v23_extensionA.json"
     ext_geom = json.load(open(ext_p)) if ext_p.exists() else {}
 
@@ -1695,6 +1802,7 @@ def main():
     render_fig_paper5(v26d)
     render_fig_paper6(v27)
     render_fig_paper7(v28)
+    render_fig_paper8(v29)
 
 
 if __name__ == "__main__":
