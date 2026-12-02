@@ -1,0 +1,1195 @@
+%this is a little chopped i might change it later
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% Short title in brackets appears in the footer; full title on the cover.
+\title[]{(s)Haah Code}%Partial Self-Correction in Three-Dimensional Welded Quantum Memories}
+\subtitle{} % Optional
+\author{Harshil Avlani, Rohan Bodke, Rushil Shah, and Yichen Li}
+\institute{Massachusetts Institute of Technology}
+\date{Fall 2026}
+\newcommand{\courseline}{6.S980 Quantum Error Correction}
+\newif\ifbarontop
+\barontoptrue % Change to \barontopfalse to move navigation to the bottom.
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\GF}{\mathbb{F}_2}
+\newcommand{\Pauli}{\mathcal{P}}
+\newcommand{\Stab}{\mathcal{S}}
+\newcommand{\logicalX}{\overline{X}}
+\newcommand{\logicalZ}{\overline{Z}}
+\newcommand{\qcode}[3]{[\![#1,#2,#3]\!]}
+
+% Change Accent for the active section and highlights.
+\definecolor{Accent}{HTML}{A31F34}
+\definecolor{Ink}{HTML}{181818}
+\definecolor{Muted}{HTML}{666666}
+\definecolor{Pale}{HTML}{EEEEEE}
+
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{alerted text}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{block title}{fg=Ink,bg=Pale}
+\setbeamercolor{block body}{fg=Ink,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{Accent}\small\textbullet}
+\newdimen\sidemargin
+\sidemargin=8mm
+\setbeamersize{text margin left=\sidemargin,text margin right=\sidemargin}
+\newcommand{\framecount}{\insertframenumber\,/\,\inserttotalframenumber}
+
+\makeatletter
+\newcount\barsections
+\newdimen\barwidth
+\newdimen\bargap
+\bargap=1pt
+\newcommand{\sectionbar}{%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \barsections=0\relax
+  \def\slideentry##1##2##3##4##5##6{}%
+  \def\sectionentry##1##2##3##4##5{%
+    \ifnum##5=\c@part\relax\advance\barsections by 1\relax\fi}%
+  \dohead
+  \ifnum\barsections>0\relax
+    \barwidth=\dimexpr(\paperwidth-2\sidemargin+\bargap)/\barsections-\bargap\relax
+    \def\sectionentry##1##2##3##4##5{%
+      \ifnum##5=\c@part\relax
+        \ifnum##1=\c@section\relax
+          \def\barbg{Accent}\def\barfg{white}\def\barweight{\bfseries}%
+        \else
+          \def\barbg{Pale}\def\barfg{Muted}\def\barweight{\mdseries}%
+        \fi
+        \hyperlink{Navigation##3}{\colorbox{\barbg}{%
+          \makebox[\barwidth][c]{\rule[-2.4pt]{0pt}{10.7pt}%
+          \color{\barfg}\sffamily\scriptsize\barweight ##2}}}%
+        \hskip\bargap
+      \fi}%
+    \hbox to \paperwidth{\hskip\sidemargin\dohead\hss}%
+  \else
+    \hbox{\rule[-2.4pt]{0pt}{10.7pt}}%
+  \fi
+  \endgroup}
+\makeatother
+
+\setbeamertemplate{headline}{%
+  \ifbarontop\vskip1.5mm\sectionbar\vskip1mm\fi}
+\setbeamertemplate{frametitle}{%
+  \vskip2mm\usebeamerfont{frametitle}\insertframetitle\par
+  \ifx\insertframesubtitle\empty\else
+    {\small\sffamily\color{Muted}\insertframesubtitle\par}%
+  \fi}
+\setbeamertemplate{footline}{%
+  \ifbarontop\else\sectionbar\vskip1.6mm\fi
+  \hbox to \paperwidth{\hskip\sidemargin
+    {\usebeamerfont{footline}\color{Muted}\insertshorttitle}%
+    \hfill{\usebeamerfont{footline}\color{Ink}\framecount}%
+    \hskip\sidemargin}\vskip2mm}
+
+\setbeamertemplate{title page}{%
+  \vbox{}\vfill
+  {\centering
+  {\usebeamercolor[fg]{normal text}\LARGE\bfseries\inserttitle\par}
+  \ifx\insertsubtitle\empty\else\vspace{2mm}{\large\insertsubtitle\par}\fi
+  \vspace{4mm}{\color{Accent}\rule{.82\textwidth}{.6pt}\par}
+  \vspace{5mm}{\large\insertauthor\par}
+  \vspace{2mm}{\small\insertinstitute\par\courseline\par}
+  \vspace{3mm}{\small\insertdate\par}
+  \par}
+  \vfill
+  \hfill{\scriptsize\color{Muted}\framecount}\par
+}
+
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% four graphs:
+% time vs beta, time vs number of qubits, mean qubit count vs code type, avg check degree vs code type, regular and loop check degree breakdown
+
+\section{Motivation}
+
+% --- Slide 1: Active and passive quantum memory ---
+\begin{frame}[t]{Active and passive quantum memory}
+\vspace{1mm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=.87cm, >=Stealth, font=\small,
+  stage/.style={font=\sffamily\small\bfseries, text=Ink},
+  fine/.style={font=\footnotesize, text=Muted},
+  flow/.style={->, line width=0.85pt, Ink!65},
+  acard/.style={draw=Ink!30, fill=Pale!45, rounded corners=2pt},
+  pcard/.style={draw=Accent!70, fill=Accent!5, rounded corners=2pt}
+]
+  \path[use as bounding box] (0,0.15) rectangle (14.0,4.75);
+
+  % Stage headers
+  \node[stage] at (1.45, 4.52) {Encode};
+  \node[stage] at (6.85, 4.52) {Store for time $t$};
+  \node[stage] at (12.25, 4.52) {Readout};
+
+  % --- Left: Encode ---
+  \node at (1.45, 3.55) {$\alpha\ket{0}+\beta\ket{1}$};
+  \draw[flow] (1.45, 3.22) -- (1.45, 2.70);
+  \node at (1.45, 2.38) {$\alpha\ket{0_L}+\beta\ket{1_L}$};
+  \begin{scope}[shift={(0.65, 1.18)}, x={(0.36cm, 0.025cm)}, y={(0.12cm, 0.26cm)}]
+    \filldraw[fill=Pale!65, draw=Ink!25] (-0.35,-0.38) rectangle (4.35,1.38);
+    \foreach \i in {0,...,4} \foreach \j in {0,1}
+      \fill[draw=Ink!65, fill=white] (\i,\j) circle (1.55pt);
+  \end{scope}
+  \node[fine, align=center] at (1.45, 0.65) {ground space of local $H$};
+
+  % Branching connectors
+  \draw[Ink!50, line width=0.8pt] (2.75, 2.38) -- (3.18, 2.38);
+  \draw[flow] (3.18, 2.38) |- (3.62, 3.28);
+  \draw[->, line width=0.85pt, Accent] (3.18, 2.38) |- (3.62, 1.25);
+
+  % --- Top Track: Active QEC ---
+  \draw[acard] (3.65, 2.45) rectangle (10.05, 4.10);
+  \node[anchor=west, font=\small\bfseries, text=Ink] at (3.85, 3.80) {Active};
+  \node[anchor=west, fine] at (5.15, 3.80) {Repeated syndrome measurements};
+  \draw[flow] (3.92, 3.22) -- (9.78, 3.22);
+  \foreach \x/\i in {4.95/1, 6.45/2, 7.95/3} {
+    \draw[draw=Ink!60, fill=white, rounded corners=1pt] (\x-0.30, 3.00) rectangle (\x+0.30, 3.44);
+    \node[font=\footnotesize] at (\x, 3.22) {$s_{\i}$};
+  }
+  \node[font=\footnotesize, text=Muted] at (9.08, 3.22) {$\cdots$};
+
+  % Active arrow -> Active Recover
+  \draw[flow] (10.05, 3.28) -- (10.52, 3.28);
+  \draw[acard] (10.55, 2.45) rectangle (13.95, 4.10);
+  \node[font=\footnotesize\bfseries, text=Ink, align=center] at (12.25, 3.60) {Decode from history};
+  \node[font=\footnotesize, text=Muted] at (12.25, 3.12) {$\{s_1, s_2, \dots, s_m\}$};
+  \node[font=\footnotesize, text=Ink] at (12.25, 2.68) {$\longrightarrow\ \text{Pauli recovery}$};
+
+  % --- Bottom Track: Passive Storage ---
+  \draw[pcard] (3.65, 0.42) rectangle (10.05, 2.08);
+  \node[anchor=west, font=\small\bfseries, text=Accent] at (3.85, 1.78) {Passive};
+  \node[anchor=west, fine] at (5.30, 1.78) {Static $H$ coupled to bath at $T$};
+  \draw[->, line width=1.0pt, Accent] (3.92, 1.22) -- (9.78, 1.22);
+  \node[fill=Accent!5, inner xsep=4pt, font=\footnotesize, text=Accent] at (6.85, 1.22) {no measurements during storage};
+  \node[anchor=west, fine] at (3.85, 0.68) {Energy penalties in $H$ suppress flips.};
+
+  % Passive arrow -> Passive Recover
+  \draw[->, line width=0.85pt, Accent] (10.05, 1.25) -- (10.52, 1.25);
+  \draw[pcard] (10.55, 0.42) rectangle (13.95, 2.08);
+  \node[font=\footnotesize\bfseries, text=Accent, align=center] at (12.25, 1.72) {Decode at readout};
+  \foreach \i/\sign in {0/+, 1/-, 2/-, 3/+}{
+    \draw[Accent!55, fill=white] (11.29+0.49*\i, 1.04) rectangle +(0.42, 0.36);
+    \node[font=\footnotesize] at (11.50+0.49*\i, 1.22) {$\sign$};
+  }
+  \node[font=\footnotesize, text=Muted] at (12.25, 0.68) {final syndrome $s(t)$ only};
+\end{tikzpicture}
+
+\vspace{2mm}
+\noindent\colorbox{Pale}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{1mm}
+    \textbf{Memory lifetime $\tau(L,T)$:} longest time $t$ for which an arbitrary encoded qubit can still be recovered to fixed target accuracy (linear size $L$, temperature $T$).\par
+    \vspace{.8mm}%
+  }%
+}
+\par\vspace*{2mm}
+\end{frame}
+
+% --- Slide 2: Full and partial self-correction ---
+\begin{frame}[t]{Full and partial self-correction}
+\vspace{1mm}
+Compare lifetimes $\tau(L,T)$ at a fixed recovery accuracy.
+\par\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\begin{block}{\textbf{Full self-correction}}
+\vspace{1mm}
+At any sufficiently low, fixed $T>0$, increasing $L$ alone gives arbitrarily long passive storage:
+\[
+  \lim_{L\to\infty}\tau(L,T)=\infty .
+\]
+\end{block}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{block}{\textbf{\textcolor{Accent}{Partial self-correction}}}
+\vspace{1mm}
+At fixed $T$, $\tau(L,T)$ increases with $L$ up to a temperature-dependent cutoff $L^*(T)$. Cooling extends $L^*(T)$, and at $L \approx L^*(T)$ the lifetime grows faster than $e^{c\beta}$ for any fixed $c$ ($\beta = 1/(k_B T)$).
+\end{block}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\par
+Haah's cubic code has polynomial lifetime growth in $L$ up to $L^*(T)$.
+\end{frame}
+
+% --- Slide 3: Why passive storage fails in 2D and standard 3D codes ---
+\begin{frame}[t]{Why passive storage fails in 2D and standard 3D codes}
+\vspace{1mm}
+A local flip creates two defects. Further flips move the endpoints at $\Delta E = 0$ (each defect costs one unit).
+\par\vspace{1mm}
+\centering
+\begin{tikzpicture}[x=.68cm,y=.44cm,>=Stealth]
+  \foreach \offset in {0,7.0,14.0}{
+    \begin{scope}[shift={(\offset,0)}]
+      \draw[step=1,Ink!20,thin] (0,0) grid (4,3);
+    \end{scope}
+  }
+  \draw[Accent,very thick] (1,1) -- (2,1);
+  \foreach \p in {(1,1),(2,1)}\fill[Accent] \p circle (3pt);
+  \draw[Accent,very thick] (7,1) -- (10,1);
+  \foreach \p in {(7,1),(10,1)}\fill[Accent] \p circle (3pt);
+  \draw[Accent,very thick] (14,1) -- (18,1);
+  \foreach \x in {14,18} \draw[Ink!70,dashed] (\x,0)--(\x,3);
+  \draw[->,Ink!65] (4.5,1.5) -- (6.35,1.5);
+  \draw[->,Ink!65] (11.5,1.5) -- (13.35,1.5);
+  \node[align=center,font=\small] at (2,-.85) {Create a pair\\$E=2$};
+  \node[align=center,font=\small] at (9,-.85) {Separate endpoints\\$E=2$};
+  \node[align=center,font=\small] at (16,-.85) {Wind around torus\\$E=0$};
+\end{tikzpicture}
+\par\vspace{1mm}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item A winding string implements a logical operator with energy barrier $2$ at every $L$.
+  \item The 3D toric code retains string logical operators in one sector. Haah's cubic code has a logarithmic barrier.
+  \item \textcolor{Accent}{\textbf{Solution:}} Break translation invariance by \textbf{welding sheets} so crossing a seam forces defects to split.
+\end{itemize}
+\par\vspace*{2mm}
+\end{frame}
+
+\newcommand{\sheetsquare}[1]{%
+  \begin{scope}[shift={(0,#1)}]
+    \filldraw[fill=Ink!4,draw=Ink!65] (0,0)--(2.25,0)--(3.05,.70)--(.80,.70)--cycle;
+    \foreach \q in {1,2,3}{\draw[Ink!22,thin] (.5625*\q,0) -- ++(.8,.70)
+       (.20*\q,.175*\q) -- ++(2.25,0);}
+  \end{scope}}
+
+    
+% --- Haah 1: Local stabilizers and defect mobility ---
+\begin{frame}[t]{Haah's cubic code}
+
+Two qubits per vertex of a periodic cubic lattice; one weight-eight check
+of each Pauli type per elementary cube.
+
+\par\vspace{1.5mm}
+\centering
+\begin{tikzpicture}[>=Stealth,yscale=.75,
+  cubeedge/.style={draw=Ink!48,line width=.55pt},
+  word/.style={fill=white,inner sep=1.5pt,font=\small},
+  guide/.style={draw=Ink!45,densely dashed,line width=.55pt},
+  defect/.style={draw=Accent,line width=1pt}]
+
+  % Exact Z-type stabilizer support.
+  \begin{scope}[shift={(.9cm,0cm)},
+      x={(1.70cm,0cm)},y={(.83cm,.59cm)},z={(0cm,1.52cm)}]
+    \foreach \i in {0,1}{
+      \foreach \j in {0,1}{
+        \draw[cubeedge] (0,\i,\j)--(1,\i,\j);
+        \draw[cubeedge] (\i,0,\j)--(\i,1,\j);
+        \draw[cubeedge] (\i,\j,0)--(\i,\j,1);
+      }
+    }
+    \node[word] at (0,0,0) {$II$};
+    \foreach \a/\b/\c in {1/0/0,0/1/0,0/0/1}
+      \node[word] at (\a,\b,\c) {$ZI$};
+    \foreach \a/\b/\c in {1/1/0,1/0/1,0/1/1}
+      \node[word] at (\a,\b,\c) {$IZ$};
+    \node[word] at (1,1,1) {$ZZ$};
+  \end{scope}
+
+  \node at (2.15cm,2.76cm) {$Z$-type cube stabilizer};
+  \node[font=\small] at (2.15cm,-.54cm)
+    {Two-qubit Pauli labels};
+
+  % A single X_2 flip violates Z checks with anchors
+  % at 0, e_x, e_y, e_z.
+  \begin{scope}[shift={(8.05cm,.10cm)},
+      x={(1.48cm,-.13cm)},y={(.92cm,.61cm)},z={(-.24cm,1.60cm)}]
+    \draw[guide]
+      (0,0,0)--(1,0,0)--(0,1,0)--cycle
+      (0,0,0)--(0,0,1)--(1,0,0)
+      (0,0,1)--(0,1,0);
+
+    \fill[Ink] (0,0,0) circle (2.1pt);
+
+    \foreach \a/\b/\c in {0/0/0,1/0/0,0/1/0,0/0/1}
+      \draw[defect] (\a,\b,\c) circle (3.4pt);
+  \end{scope}
+
+  \node at (8.68cm,2.76cm) {Syndrome of a single flip};
+  \node[font=\small] at (8.68cm,-.54cm) {Four defects};
+
+  % Legend
+  \fill[Ink] (10.36cm,1.58cm) circle (2.1pt);
+  \node[anchor=west,font=\small]
+    at (10.52cm,1.58cm) {$X_2$ flip};
+
+  \draw[defect] (10.36cm,.97cm) circle (3.4pt);
+  \node[anchor=west,font=\small]
+    at (10.52cm,.97cm) {Violated $Z$ check};
+
+\end{tikzpicture}
+
+\par\vspace{1mm}
+$H=\frac12\sum_c(2I-S_c^X-S_c^Z)$.
+
+\par\vspace{1mm}\raggedright
+Each violated check costs one energy unit. Unlike in the toric code,
+an isolated defect cannot be moved arbitrarily far by a bounded-width string.
+
+\end{frame}
+
+
+% --- Haah 2: Fractal errors and thermal protection ---
+\begin{frame}[t]{Fractal errors and partial self-correction}
+
+Four translated copies of an error pattern double the tetrahedron's linear
+extent $r$; overlapping syndromes cancel, leaving four defects.
+
+\par\vspace{1mm}
+\centering
+\begin{tikzpicture}[>=Stealth,yscale=.70,
+    guide/.style={draw=Ink!40,densely dashed,line width=.55pt},
+    defect/.style={draw=Accent,line width=.9pt}]
+
+  % All panels use identical lattice scales and projections.
+  % Error supports: 1, f, f^3.
+  % Syndromes: f, f^2, f^4, where f=1+x+y+z over F_2.
+
+  % Level 0: one physical error
+  \begin{scope}[shift={(1.25cm,0cm)},
+      x={(.70cm,-.14cm)},y={(.50cm,.40cm)},z={(-.12cm,.65cm)}]
+
+    \draw[guide]
+      (0,0,0)--(1,0,0)--(0,1,0)--cycle
+      (0,0,0)--(0,0,1)--(1,0,0)
+      (0,0,1)--(0,1,0);
+
+    \fill[Ink] (0,0,0) circle (1.7pt);
+
+    \foreach \a/\b/\c in {0/0/0,1/0/0,0/1/0,0/0/1}
+      \draw[defect] (\a,\b,\c) circle (3.0pt);
+
+  \end{scope}
+
+  % Level 1: four physical errors
+  \begin{scope}[shift={(5.0cm,0cm)},
+      x={(.70cm,-.14cm)},y={(.50cm,.40cm)},z={(-.12cm,.65cm)}]
+
+    \draw[guide]
+      (0,0,0)--(2,0,0)--(0,2,0)--cycle
+      (0,0,0)--(0,0,2)--(2,0,0)
+      (0,0,2)--(0,2,0);
+
+    \foreach \a/\b/\c in {0/0/0,1/0/0,0/1/0,0/0/1}
+      \fill[Ink] (\a,\b,\c) circle (1.7pt);
+
+    \foreach \a/\b/\c in {0/0/0,2/0/0,0/2/0,0/0/2}
+      \draw[defect] (\a,\b,\c) circle (3.0pt);
+
+  \end{scope}
+
+  % Level 2: sixteen physical errors.
+  % Four translated copies of the level-1 error.
+  \begin{scope}[shift={(9.0cm,0cm)},
+      x={(.70cm,-.14cm)},y={(.50cm,.40cm)},z={(-.12cm,.65cm)}]
+
+    \draw[guide]
+      (0,0,0)--(4,0,0)--(0,4,0)--cycle
+      (0,0,0)--(0,0,4)--(4,0,0)
+      (0,0,4)--(0,4,0);
+
+    \foreach \i/\j/\k in {0/0/0,2/0/0,0/2/0,0/0/2}{
+      \foreach \a/\b/\c in {0/0/0,1/0/0,0/1/0,0/0/1}{
+        \fill[Ink] ({\i+\a},{\j+\b},{\k+\c})
+          circle (1.7pt);
+      }
+    }
+
+    \foreach \a/\b/\c in {0/0/0,4/0/0,0/4/0,0/0/4}
+      \draw[defect] (\a,\b,\c) circle (3.0pt);
+
+  \end{scope}
+
+  % Recursion arrows
+  \draw[->,Ink!60] (2.70cm,.50cm)--(4.25cm,.50cm);
+  \draw[->,Ink!60] (6.95cm,.50cm)--(8.30cm,.50cm);
+
+  % Panel labels
+  \node[font=\small] at (1.60cm,-1.0cm) {1 flip, $r=1$};
+  \node[font=\small] at (5.65cm,-1.0cm) {4 flips, $r=2$};
+  \node[font=\small] at (10.20cm,-1.0cm) {16 flips, $r=4$};
+
+  % Legend
+  \fill[Ink] (1.10cm,2.22cm) circle (1.7pt);
+  \node[anchor=west,font=\small]
+    at (1.26cm,2.22cm) {$X_2$ flip};
+
+  \draw[defect] (3.35cm,2.22cm) circle (3.0pt);
+  \node[anchor=west,font=\small]
+    at (3.51cm,2.22cm) {$Z$ defect};
+
+\end{tikzpicture}
+
+\par\vspace{1mm}\raggedright
+For the four-flip pattern, one path has syndrome weights
+$0\to4\to6\to6\to4$. The intermediate energy exceeds the final energy.
+
+\par\vspace{1mm}
+Bravyi and Haah obtain a logarithmic barrier and a size-limited lifetime bound:
+
+\par\vspace{.5mm}
+\centering
+$\displaystyle
+  \Delta E_{\rm log}=\Theta(\log L),
+  \qquad
+  \tau(L,T)\gtrsim L^{c\beta}
+  \quad (L\lesssim e^{\beta/3}).
+$
+
+\end{frame}
+
+% --- Slide 5: BDL's local seam mechanism ---
+% BDL arXiv:2605.10943, Sec. 6.2.1.
+% The cross-section is normal to the edge e. The variables are
+% binary incidences of the string, not individual physical qubits.
+\begin{frame}[t]{BDL: error branching at a welded seam}
+Balasubramanian, Davydova and Lin (2026) introduce a network of code sheets.
+Along a seam $e$, three faces can meet.
+\par\vspace{1mm}
+\centering
+\begin{tikzpicture}[>=Stealth,yscale=.70,
+  sheet/.style={draw=Ink!48,fill=Ink!4,line width=.65pt},
+  seam/.style={draw=Ink!85,line width=1.1pt},
+  err/.style={draw=Accent,line width=1.5pt,line cap=round},
+  facearm/.style={draw=Ink!42,line width=1.3pt,line cap=round}]
+  % Local 3D geometry: A,B coplanar; C orthogonal; common edge e.
+  \begin{scope}[shift={(1.85cm,.18cm)},
+      x={(1.02cm,0cm)},y={(.58cm,-.68cm)},z={(0cm,.87cm)}]
+    \filldraw[sheet] (-1.43,0,0)--(0,0,0)--(0,0,2.0)--(-1.43,0,2.0)--cycle;
+    \filldraw[sheet] (0,0,0)--(1.43,0,0)--(1.43,0,2.0)--(0,0,2.0)--cycle;
+    \filldraw[sheet,fill=Accent!10,fill opacity=.88]
+      (0,0,0)--(0,1.38,0)--(0,1.38,2.0)--(0,0,2.0)--cycle;
+    \draw[seam] (0,0,0)--(0,0,2.0);
+    \draw[Ink!65,densely dashed] (-1.43,0,1)--(1.43,0,1);
+    \draw[Ink!65,densely dashed] (0,0,1)--(0,1.38,1);
+    \node at (-.8,0,1.58) {$A$};
+    \node at (.98,0,1.58) {$B$};
+    \node at (0,1.06,.48) {$C$};
+    \node[above] at (0,0,2.0) {$e$};
+  \end{scope}
+  \node[font=\small] at (1.95cm,-1.05cm) {Three incident faces};
+  \draw[->,Ink!55] (3.85cm,.78cm)--(4.70cm,.78cm);
+
+  % Transverse cross-sections through e: A and B horizontally
+  % opposite, C perpendicular. Bit 1 denotes an arriving segment.
+  \foreach \xx/\branch in {6.70/0,11.25/1}{
+    \begin{scope}[shift={(\xx cm,.80cm)}]
+      \draw[facearm] (-1.55,0)--(1.55,0) (0,0)--(0,-1.30);
+      \draw[err] (-1.13,0)--(1.13,0);
+      \node[above=3pt] at (-.90,0) {$a=1$};
+      \node[above=3pt] at (.90,0) {$b=1$};
+      \ifnum\branch=0\relax
+        \fill[Accent] (0,0) circle (3.1pt);
+        \node[right=2pt] at (0,-.83) {$c=0$};
+        \node[font=\small] at (0,1.34) {Straight through};
+        \node[align=center,font=\small] at (0,-1.90) {$s=(0,1)$\\seam defect};
+      \else
+        \draw[err] (0,0)--(0,-1.07);
+        \node[right=2pt] at (0,-.83) {$c=1$};
+        \node[font=\small] at (0,1.34) {Branch};
+        \node[align=center,font=\small] at (0,-1.90) {$s=(0,0)$\\no seam defect};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\par\vspace{1mm}\raggedright
+For the constrained error sector, $s=(a+b,b+c)$ over $\GF$.
+\begin{center}
+$\mathcal C_{\rm rep}=\{000,111\},\qquad\mathcal C_{\rm rep}^{\perp}=\{000,011,101,110\}.$
+\end{center}
+A two-face string can pass in the dual parity sector. Switching the seam
+type exchanges the roles of $X$ and $Z$ errors.
+\end{frame}
+
+% --- Slide 6: Recursive amplification and lifetime proof ---
+% BDL arXiv:2605.10943, Secs. 1.2.2--1.2.3, 4--5.
+\begin{frame}[t]{BDL: protecting both sectors across length scales}
+Refine, double and reconnect the cells at each level; alternate $\mathcal R_X$ and $\mathcal R_Z$.
+\par\vspace{1mm}
+\centering
+\begin{tikzpicture}[x=1cm,y=.62cm,>=Stealth]
+  % Lower bounds implied by the coarse-graining inequalities
+  % for the two error sectors, conditioned on a unit residual
+  % at the initial coarse scale. Dots count violations;
+  % they are not positions in the physical lattice.
+  \node[anchor=west,font=\small] at (0,1.18) {Coarse};
+  \node[anchor=east,font=\small] at (13.25,1.18) {Fine};
+  \foreach \x/\y/\lab in {3.00/4.81/X,5.28/7.09/Z,7.56/9.37/X,9.84/11.65/Z}{
+    \draw[->,Ink!65] (\x,.92)--(\y,.92)
+      node[midway,above,font=\small] {$\mathcal R_{\lab}$};
+  }
+  \node[anchor=west] at (0,.12) {$X$ errors};
+  \node[anchor=west] at (0,-.72) {$Z$ errors};
+  \foreach \x/\nx/\nz in {2.75/1/1,5.03/2/1,7.31/2/2,9.59/4/2,11.87/4/4}{
+    \foreach \j in {1,...,\nx}{
+      \fill[Accent] ({\x+.17*(\j-(\nx+1)/2)},.12) circle (2.35pt);
+    }
+    \foreach \j in {1,...,\nz}{
+      \fill[Ink!75] ({\x+.17*(\j-(\nz+1)/2)},-.72) circle (2.35pt);
+    }
+  }
+  \node[anchor=west,font=\small,text=Muted] at (0,-1.64)
+    {Lower bounds on syndrome weight for a nonzero residual at a coarse scale.};
+\end{tikzpicture}
+\par\vspace{1mm}\raggedright
+An unstable syndrome is one for which a local flip can change the decoded
+logical. After $2k$ levels it requires a connected witness of $\Omega(2^k)$
+violations. At low $T$, Gibbs suppression dominates the exponential witness count.
+\par\vspace{1mm}
+For BDL's randomly embedded family ($n=\exp(\Theta(k))$) with thermal encoding,
+\[
+  \tau(n,T)\geq\exp(c\,n^\eta)\quad
+  \text{for sufficiently low, fixed }T>0.
+\]
+\end{frame}
+
+% --- Slide 7: Connection to the finite-size construction ---
+% BDL Sec. 6.2, Example 6.5 / Fig. 14: interior of the flat-square
+% doubling, at ell=8. Original sheet [0,8]^2 at z=0, copy
+% translated by (1,1,1); ribs lie on x=4,5 and y=4,5.
+% Only the common interior is shown for the bands; the boundary
+% attachments and junction gadgets are deliberately not represented.
+\begin{frame}[t]{From asymptotic existence to finite-size simulation}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+\centering
+\textbf{BDL's explicit construction}
+\par\vspace{.5mm}
+\begin{tikzpicture}[yscale=.76,x={(.46cm,-.052cm)},y={(.22cm,.21cm)},z={(0cm,.57cm)},
+    sheet/.style={draw=Ink!62,fill=Ink!5,line width=.55pt},
+    rib/.style={draw=Accent!78,fill=Accent!19,fill opacity=.80,line width=.55pt},
+    seam/.style={draw=Accent!90,line width=.7pt}]
+  \filldraw[sheet] (0,0,0)--(8,0,0)--(8,8,0)--(0,8,0)--cycle;
+  \foreach \i in {1,...,7}{
+    \draw[Ink!25,thin] (\i,0,0)--(\i,8,0) (0,\i,0)--(8,\i,0);
+  }
+  \foreach \i in {4,5}{
+    \draw[seam] (\i,1,0)--(\i,8,0) (1,\i,0)--(8,\i,0);
+    \filldraw[rib] (\i,1,0)--(\i,8,0)--(\i,8,1)--(\i,1,1)--cycle;
+    \filldraw[rib] (1,\i,0)--(8,\i,0)--(8,\i,1)--(1,\i,1)--cycle;
+  }
+  \foreach \i in {4,5}\foreach \j in {4,5}
+    \draw[seam] (\i,\j,0)--(\i,\j,1);
+  \filldraw[sheet,fill opacity=.60] (1,1,1)--(9,1,1)--(9,9,1)--(1,9,1)--cycle;
+  \foreach \i in {2,...,8}{
+    \draw[Ink!30,thin] (\i,1,1)--(\i,9,1) (1,\i,1)--(9,\i,1);
+  }
+  \foreach \i in {4,5}
+    \draw[seam] (\i,1,1)--(\i,8,1) (1,\i,1)--(8,\i,1);
+  \node[font=\small,anchor=north] at (4.5,4.5,-2.25) {$\ell=8$, two ribs per direction};
+\end{tikzpicture}
+
+\end{column}
+\begin{column}{.45\textwidth}
+\centering
+\textbf{Compact welded geometry}
+\par\vspace{.5mm}
+\begin{tikzpicture}[yscale=.76,x={(1.24cm,-.14cm)},y={(.56cm,.55cm)},z={(0cm,1.05cm)},
+    sheet/.style={draw=Ink!62,fill=Ink!5,line width=.55pt},
+    rib/.style={draw=Accent!78,fill=Accent!19,fill opacity=.80,line width=.55pt},
+    seam/.style={draw=Accent!90,line width=.7pt}]
+  \filldraw[sheet] (0,0,0)--(3,0,0)--(3,3,0)--(0,3,0)--cycle;
+  \foreach \i in {1,2}
+    \draw[Ink!25,thin] (\i,0,0)--(\i,3,0) (0,\i,0)--(3,\i,0);
+  \filldraw[rib] (1,0,0)--(1,3,0)--(1,3,1)--(1,0,1)--cycle;
+  \filldraw[rib] (0,1,0)--(3,1,0)--(3,1,1)--(0,1,1)--cycle;
+  \draw[seam] (1,1,0)--(1,1,1);
+  \filldraw[sheet,fill opacity=.60] (0,0,1)--(3,0,1)--(3,3,1)--(0,3,1)--cycle;
+  \foreach \i in {1,2}
+    \draw[Ink!30,thin] (\i,0,1)--(\i,3,1) (0,\i,1)--(3,\i,1);
+  \draw[seam] (1,0,1)--(1,3,1) (0,1,1)--(3,1,1);
+  \node[font=\small,anchor=north] at (1.5,1.5,-1.22) {$L=3$, one rib per direction};
+\end{tikzpicture}
+
+\end{column}
+\end{columns}
+\par\vspace{.1mm}
+{\small\color{Muted}Interior geometry; junctions omitted. Panels shown at different scales.}
+\par\vspace{1.5mm}
+BDL use paired ribs for syndrome cleaning. For this explicit geometry,
+the lifetime proof is incomplete. Smaller welds permit deeper simulations.
+\par\vspace{.5mm}
+\textbf{Our question.} Which geometric and Hamiltonian features improve
+passive memory lifetime with increasing size at fixed temperature?
+\end{frame}
+
+
+\section{Construction}
+\begin{frame}[t]{BDL's construction and our finite-size study}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.46\textwidth}
+    \begin{block}{BDL's explicit construction}
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item Subdivision factor $\ell=8$
+        \item Two ribs per direction and junction gadgets
+        \item Rapid qubit growth limits thermal simulations
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{.49\textwidth}
+    \begin{block}{Our changes}
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item Use $4.8.8$ color-code sheets
+        \item Vary rib count and weld order
+        \item Add local loop terms to the Hamiltonian
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\vspace{2mm}
+\noindent\colorbox{Accent!8}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{1mm}
+    \textbf{At fixed temperature, how does memory lifetime change
+    with welding depth?}
+    \par\vspace{1mm}%
+  }%
+}
+
+\par\vspace{2mm}
+We simulate up to four levels of the compact geometry. BDL's proof applies to their recursive family; our simulations measure finite-size lifetimes.
+
+\vspace*{2mm}
+\end{frame}
+
+% Check types on a flat patch of the square--octagon tiling.
+\definecolor{FaceCheck}{HTML}{DFEAF2}
+\definecolor{VertexCheck}{HTML}{EDDFE7}
+\definecolor{EdgeCheck}{HTML}{F4E6CE}
+
+\begin{frame}[t]{Why use \(4.8.8\) color-code sheets?}
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{.45\textwidth}
+    On a flat color-code sheet, each qubit belongs to one square and two octagons. That gives it three checks per Pauli sector.
+
+    \par\vspace{4mm}
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      Bulk sheet & First-flip energy \\
+      \midrule
+      Surface code & $2J$ \\
+      $4.8.8$ color code & $3J$ \\
+      \bottomrule
+    \end{tabular}
+
+    \par\vspace{4mm}
+    An isolated error costs more to create, even between welds.
+  \end{column}
+  \begin{column}{.52\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1.02cm,y=1.02cm,
+      pics/octagon/.style={code={
+        \path[pic actions] (-.4142,-1)--(.4142,-1)--(1,-.4142)--(1,.4142)--
+          (.4142,1)--(-.4142,1)--(-1,.4142)--(-1,-.4142)--cycle;
+      }}
+    ]
+      \begin{scope}
+        \clip (-1.58,-1.55) rectangle (3.02,2.56);
+        \foreach \x in {-2.8284,0,2.8284}{
+          \foreach \y in {-2.8284,0,2.8284}{
+            \pic[draw=Ink!55,fill=FaceCheck] at (\x,\y) {octagon};
+          }
+        }
+        \foreach \x in {-1.4142,1.4142,4.2426}{
+          \foreach \y in {-1.4142,1.4142}{
+            \pic[draw=Ink!55,fill=VertexCheck] at (\x,\y) {octagon};
+          }
+        }
+        \foreach \x in {0,2.8284}{
+          \foreach \y in {-1.4142,1.4142}{
+            \filldraw[draw=Ink!55,fill=EdgeCheck]
+              ({\x-.4142},{\y-.4142}) rectangle ({\x+.4142},{\y+.4142});
+          }
+        }
+        \foreach \x in {-1.4142,1.4142}{
+          \foreach \y in {0,2.8284}{
+            \filldraw[draw=Ink!55,fill=EdgeCheck]
+              ({\x-.4142},{\y-.4142}) rectangle ({\x+.4142},{\y+.4142});
+          }
+        }
+        % Mark the shared corner qubits after filling the polygons.
+        \foreach \x in {-2.8284,0,2.8284}{
+          \foreach \y in {-2.8284,0,2.8284}{
+            \foreach \sx in {-1,1}{
+              \foreach \sy in {-1,1}{
+                \fill[Ink] ({\x+\sx},{\y+.4142*\sy}) circle (1.45pt);
+                \fill[Ink] ({\x+.4142*\sx},{\y+\sy}) circle (1.45pt);
+              }
+            }
+          }
+        }
+      \end{scope}
+      \node at (0,0) {$S_f$};
+      \node at (1.4142,0) {$S_e$};
+      \node at (1.4142,1.4142) {$S_v$};
+      \draw[Accent,line width=.7pt] (1,.4142) circle (3.1pt);
+    \end{tikzpicture}
+
+    \par\vspace{1mm}
+    {\small $S_f$ face, $S_e$ edge, $S_v$ vertex.\par Dots are flag qubits.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Why choose $L=3$?}
+Each level scales linear size by $L$, so the face count can grow by at most $L^3$ at bounded density.
+\par\vspace{3mm}\centering
+\begin{tikzpicture}[x=.92cm,y=.76cm,
+    gridline/.style={draw=Ink!40,thin},
+    rib/.style={draw=Accent,line width=.9pt}]
+  \begin{scope}
+    \draw[gridline,step=1.2] (0,0) grid (2.4,2.4);
+    \draw[rib] (1.2,0)--(1.2,2.4) (0,1.2)--(2.4,1.2);
+    \node[font=\bfseries] at (1.2,2.95) {$L=2$};
+    \node[align=center] at (1.2,-.78) {$d_{\rm pack}\simeq3.30$\\Exceeds the 3D bound};
+  \end{scope}
+  \node[align=center,text=Muted] at (4.45,1.2) {One face\\One rib per direction};
+  \begin{scope}[shift={(6.5,0)}]
+    \draw[gridline,step=.8] (0,0) grid (2.4,2.4);
+    \draw[rib] (.8,0)--(.8,2.4) (0,.8)--(2.4,.8);
+    \node[font=\bfseries] at (1.2,2.95) {$L=3$};
+    \node[align=center] at (1.2,-.78) {$d_{\rm pack}\simeq2.72$\\Passes the packing test};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3mm}\raggedright
+{\small $d_{\rm pack}$ is the face-growth exponent under repeated welding. $L=3$ is the smallest uniform subdivision that passes this necessary test. A finite code can still use a single $L=2$ step.}
+\end{frame}
+
+\begin{frame}[t]{Welding two subdivided sheets}
+\vspace{2mm}
+\centering
+\begin{tikzpicture}[
+  x={(1.02cm,-.14cm)}, y={(.48cm,.34cm)}, z={(0cm,.79cm)},
+  plane/.style={draw=Ink!60,fill=Ink!4,fill opacity=.76,line width=.65pt},
+  rib/.style={draw=Accent!75,fill=Accent!18,fill opacity=.85,line width=.65pt},
+  seam/.style={draw=Accent,line width=1.2pt},
+  face check/.style={draw=Ink!62,fill=FaceCheck,fill opacity=.68,line width=.7pt},
+  pics/subdivided sheet/.style={code={
+    \filldraw[plane] (0,0,0)--(3,0,0)--(3,3,0)--(0,3,0)--cycle;
+    \foreach \k in {1,2}{
+      \draw[Ink!30,thin] (\k,0,0)--(\k,3,0) (0,\k,0)--(3,\k,0);
+    }
+  }}
+]
+  \pic at (0,0,0) {subdivided sheet};
+  \pic at (0,0,1.8) {subdivided sheet};
+  \foreach \z in {0,1.8}{
+    \draw[Ink!65,densely dashed] (0,1,\z)--(3,1,\z) (1,0,\z)--(1,3,\z);
+  }
+  \node[font=\bfseries] at (1.5,1.5,3.6) {Two copies};
+  \node[align=center] at (1.5,1.5,-1.35) {Matching lines on\\the subdivided sheets};
+
+  \draw[-{Stealth[length=2.4mm]},Ink!70] (4.85cm,1.02cm)--(6.20cm,1.02cm);
+
+  \begin{scope}[xshift=6.85cm]
+    \pic at (0,0,0) {subdivided sheet};
+    \draw[seam] (0,1,0)--(3,1,0) (1,0,0)--(1,3,0);
+    \filldraw[rib] (1,0,0)--(1,3,0)--(1,3,1.8)--(1,0,1.8)--cycle;
+    \filldraw[rib] (0,1,0)--(3,1,0)--(3,1,1.8)--(0,1,1.8)--cycle;
+    \pic at (0,0,1.8) {subdivided sheet};
+    \draw[seam] (0,1,1.8)--(3,1,1.8) (1,0,1.8)--(1,3,1.8);
+    % One octagon in each of the three faces incident on the highlighted segment.
+    \foreach \y in {0,1}{
+      \path[face check]
+        (2.28,{\y+.12},1.8)--(2.72,{\y+.12},1.8)--
+        (2.88,{\y+.28},1.8)--(2.88,{\y+.72},1.8)--
+        (2.72,{\y+.88},1.8)--(2.28,{\y+.88},1.8)--
+        (2.12,{\y+.72},1.8)--(2.12,{\y+.28},1.8)--cycle;
+    }
+    \path[face check]
+      (2.28,1,.216)--(2.72,1,.216)--(2.88,1,.504)--(2.88,1,1.296)--
+      (2.72,1,1.584)--(2.28,1,1.584)--(2.12,1,1.296)--(2.12,1,.504)--cycle;
+    \draw[seam] (2,1,1.8)--(3,1,1.8);
+    \foreach \x in {2.28,2.72}{
+      \fill[Accent] (\x,.88,1.8) circle (1.65pt);
+      \fill[Accent] (\x,1.12,1.8) circle (1.65pt);
+      \fill[Accent] (\x,1,1.584) circle (1.65pt);
+    }
+    \node[font=\bfseries] at (1.5,1.5,3.6) {Welded module};
+    \node (seamlabel) at (2.90,2.8,2.55) {Seam};
+    \node (bridgelabel) at (1.50,.55,-1.27) {Bridge face};
+    \draw[-{Stealth[length=2mm]},Ink!70] (seamlabel.south)--(2.49,1,1.8);
+    \draw[-{Stealth[length=2mm]},Ink!70] (bridgelabel.north)--(1.58,1,.55);
+  \end{scope}
+\end{tikzpicture}
+
+\par\vspace{1.5mm}\raggedright
+Each face carries eight flag qubits. The six highlighted flags support two pair checks in one sector and one six-qubit check in the other.
+\end{frame}
+
+\begin{frame}[t]{Asymmetric seams force one error sector to branch}
+\vspace{2mm}
+At the seam shown on the previous slide, the three incident string segments must agree in the constrained sector.
+\par\vspace{2mm}\centering
+\begin{tikzpicture}[y=.70cm,>=Stealth,
+    sheet/.style={fill=Ink!4,draw=Ink!38,line width=.55pt},
+    error/.style={draw=Accent,line width=1.4pt,line cap=round}]
+  \foreach \shift/\title in {0/Straight through,7.1/Branch across the seam}{
+    \begin{scope}[shift={(\shift,0)}]
+      \filldraw[sheet] (0,.30)--(2.6,0)--(2.6,1.75)--(0,2.05)--cycle;
+      \filldraw[sheet] (2.6,0)--(4.8,-.68)--(4.8,1.07)--(2.6,1.75)--cycle;
+      \filldraw[sheet] (2.6,0)--(4.85,.80)--(4.85,2.55)--(2.6,1.75)--cycle;
+      \draw[Ink!80,line width=1.0pt] (2.6,0)--(2.6,1.75);
+      \draw[error] (.35,1.14)--(2.6,.88)--(4.48,1.56);
+      \fill[Accent] (.35,1.14) circle (2.1pt);
+      \fill[Accent] (4.48,1.56) circle (2.1pt);
+      \node[font=\bfseries] at (2.45,3.06) {\title};
+    \end{scope}
+  }
+  \fill[Accent] (2.6,.88) circle (3pt);
+  \node[below] (defect) at (2.13,-.99) {Defect on the seam};
+  \draw[-{Stealth[length=2mm]},Ink!65] (defect.north)--(2.53,.76);
+  \draw[error] (9.70,.88)--(11.52,.32);
+  \fill[Accent] (11.52,.32) circle (2.1pt);
+  \node[below] at (9.55,-.99) {Seam satisfied};
+\end{tikzpicture}
+
+\par\vspace{1.5mm}\raggedright
+An $X$ weld imposes the branching constraint on $Z$ errors. A $Z$ weld exchanges the roles of the two sectors.
+\end{frame}
+
+
+\begin{frame}[t]{Weld order sets the scale of protection}
+\small
+The first weld acts on the seed. Later subdivisions turn those early ribs into
+coarse features, while the last weld adds ribs within the smallest patches.
+\par\vspace{2mm}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Weld order & Coarse & Middle & Fine \\
+\midrule
+\textbf{$XZX$} & $X$ weld & $Z$ weld & $X$ weld \\
+Error sector protected & $Z$ & \textcolor{Accent}{$X$} & $Z$ \\
+\addlinespace[5pt]
+\textbf{$XXZ$} & $X$ weld & $X$ weld & $Z$ weld \\
+Error sector protected & $Z$ & $Z$ & \textcolor{Accent}{$X$} \\
+\bottomrule
+\end{tabular}
+
+\par\vspace{3mm}\raggedright
+We fixed $L=3$ and two ribs per direction at every step. Both codes use
+110,400 qubits. Moving the $Z$ weld to the fine scale makes an $X$ string
+encounter its branching constraint within a smaller patch.
+\end{frame}
+
+\begin{frame}[t]{Check degree sets the isolated-flip cost}
+\vspace{2mm}
+Welds obstruct propagation. Extra check terms can make isolated errors harder to create.
+\par\vspace{2mm}\centering
+\begin{tikzpicture}[x=1cm,y=.81cm,
+    check/.style={draw=Ink!60,fill=Ink!4,circle,minimum size=8mm},
+    edge/.style={draw=Ink!55,line width=.55pt}]
+  \foreach \shift/\head in {0/Original Hamiltonian,7.2/With a redundant check}{
+    \begin{scope}[shift={(\shift,0)}]
+      \node[font=\bfseries] at (2.25,2.65) {\head};
+      \coordinate (q) at (2.25,.17);
+      \foreach \x/\i in {.75/1,1.75/2,2.75/3}{
+        \node[check] (s\i) at (\x,1.65) {$S_{\i}$};
+        \draw[edge] (q)--(s\i.south);
+      }
+      \fill[Ink] (q) circle (2.7pt);
+      \node[below=4pt] at (q) {Flipped qubit};
+    \end{scope}
+  }
+  \node[check,draw=Accent!80,fill=Accent!8,minimum width=15mm] (pair) at (11.04,1.65) {$P$};
+  \draw[Accent,line width=.85pt] (9.45,.17)--(pair.south);
+  \node[below] at (2.25,-.70) {$d_i=3$\qquad $\Delta E_i=3J$};
+  \node[below] at (9.45,-.70) {$d_i=4$\qquad $\Delta E_i=4J$};
+\end{tikzpicture}
+\par\vspace{3mm}\raggedright
+Here $d_i$ counts checks that anticommute with the flip. Pairing two neighboring face checks gives a product $P$ that can raise $d_i$ while preserving the code space.
+\end{frame}
+
+\begin{frame}[t]{Two local loops on the \(4.8.8\) sheet}
+
+For either Pauli sector, multiply an octagon check by the four square
+edge checks it touches. The shared Pauli factors cancel.
+\par\vspace{2mm}\centering
+\begin{tikzpicture}[
+  x=.86cm,y=.68cm,
+  outline/.style={draw=Ink!52,line width=.55pt},
+  pics/oct/.style={code={
+    \path[pic actions]
+      (-.4142,-1)--(.4142,-1)--(1,-.4142)--(1,.4142)--
+      (.4142,1)--(-.4142,1)--(-1,.4142)--(-1,-.4142)--cycle;
+  }}
+]
+  \foreach \shift/\kind/\generator in {0/Face/f,6.35/Vertex/v}{
+    \begin{scope}[shift={(\shift,0)}]
+      \node[font=\bfseries] at (0,2.56) {\kind\ loop};
+      % The bulk tiling exchanges face and vertex octagons under translation.
+      \def\centertile{FaceCheck}
+      \def\surroundtiles{VertexCheck}
+      \if f\generator\else
+        \def\centertile{VertexCheck}
+        \def\surroundtiles{FaceCheck}
+      \fi
+      \begin{scope}
+        \clip (-2.1,-2.08) rectangle (2.1,2.08);
+        \foreach \x in {-1.4142,1.4142}{
+          \foreach \y in {-1.4142,1.4142}{
+            \pic[draw=Ink!27,fill=\surroundtiles!45] at (\x,\y) {oct};
+          }
+        }
+      \end{scope}
+      \pic[outline,fill=\centertile] at (0,0) {oct};
+      \node at (0,0) {$S_{\generator}$};
+
+      \foreach \angle in {0,90,180,270}{
+        \begin{scope}[rotate=\angle]
+          \filldraw[outline,fill=EdgeCheck]
+            (1,-.4142) rectangle (1.8284,.4142);
+          \node[font=\footnotesize] at (1.4142,0) {$S_e$};
+          \foreach \y in {-.4142,.4142}{
+            \filldraw[draw=Ink!48,fill=white] (1,\y) circle (1.7pt);
+            \fill[Accent] (1.8284,\y) circle (2.3pt);
+          }
+        \end{scope}
+      }
+      \draw[Accent!80,densely dashed,line width=.6pt]
+        (-.4142,-1.8284)--(.4142,-1.8284)--(1.8284,-.4142)--
+        (1.8284,.4142)--(.4142,1.8284)--(-.4142,1.8284)--
+        (-1.8284,.4142)--(-1.8284,-.4142)--cycle;
+    \end{scope}
+  }
+  \node at (0,-3) {$P_f=S_f\prod_{e\in\partial f}S_e$};
+  \node at (6.35,-3) {$P_v=S_v\prod_{e\ni v}S_e$};
+\end{tikzpicture}
+
+\par\vspace{1.5mm}\raggedright
+{\small Open dots cancel. Filled dots carry the loop operator.
+The diagrams show flat-sheet supports. At a weld the products use the modified seam checks.}
+\end{frame}
+
+\begin{frame}[t]{Checks on a three-face seam}
+\vspace{3mm}
+
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{.41\textwidth}
+    \centering
+    \begin{tikzpicture}[x=.96cm,y=.91cm,
+      face/.style={draw=Ink!55,line width=.65pt},
+      flag/.style={fill=Accent}
+    ]
+      % A and B lie in the sheet. C is the bridge face.
+      \filldraw[face,fill=FaceCheck]
+        (-1.55,-.86)--(0,-.86)--(0,.86)--(-1.55,.86)--cycle;
+      \filldraw[face,fill=EdgeCheck]
+        (0,-.86)--(1.55,-1.83)--(1.55,-.11)--(0,.86)--cycle;
+      \filldraw[face,fill=FaceCheck,fill opacity=.76]
+        (0,-.86)--(1.55,-.12)--(1.55,1.60)--(0,.86)--cycle;
+
+      \draw[Ink,line width=1pt] (0,-.86)--(0,.86);
+      \node[above left,inner sep=2pt] at (0,.86) {$u$};
+      \node[below left,inner sep=2pt] at (0,-.86) {$v$};
+      \node[left,inner sep=2pt] at (0,0) {$e$};
+
+      \node at (-.79,.07) {$A$};
+      \node at (1.18,1.07) {$B$};
+      \node at (1.18,-1.31) {$C$};
+
+      \foreach \y in {-.52,.52}{
+        \fill[flag] (-.20,\y) circle (2.2pt);
+        \fill[flag] (.25,{\y+.12}) circle (2.2pt);
+        \fill[flag] (.47,{\y-.29}) circle (2.2pt);
+      }
+    \end{tikzpicture}
+
+    \par\vspace{1mm}
+    {\small Two flag qubits per face along \(e=(u,v)\).}
+  \end{column}
+
+  \begin{column}{.56\textwidth}
+    For \(P=X\) or \(Z\), let \(Q_g^P=P_{g,u}P_{g,v}\)
+    act on the two seam flags of face \(g\).
+
+    \par\vspace{3mm}
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      Check & Weight & \(X\) weld & \(Z\) weld \\
+      \midrule
+      Pair \(AB\) & 4 & \(Q_A^X Q_B^X\) & \(Q_A^Z Q_B^Z\) \\
+      Pair \(BC\) & 4 & \(Q_B^X Q_C^X\) & \(Q_B^Z Q_C^Z\) \\
+      All three   & 6 & \(Q_A^Z Q_B^Z Q_C^Z\) & \(Q_A^X Q_B^X Q_C^X\) \\
+      \bottomrule
+    \end{tabular}
+  \end{column}
+\end{columns}
+
+\par\vspace{3mm}\raggedright
+The two pair checks enforce agreement across the three faces for \(Z\)
+errors at an \(X\) weld and for \(X\) errors at a \(Z\) weld.
+\end{frame}
+
+\begin{frame}[t]{A face loop crossing a welded seam}
+A face loop multiplies the face check $S_A$ by an edge check on each of
+its four sides. Here one side is a three-face seam $e$ and the other three are ordinary edges.
+\par\vspace{2mm}\centering
+
+\begin{tikzpicture}[x=1.05cm,y=.80cm,>=Stealth,
+    ordinary/.style={draw=Ink!32,fill=FaceCheck!36,line width=.55pt},
+    chosen/.style={draw=Ink!62,fill=FaceCheck,line width=.65pt},
+    bridge/.style={draw=Ink!50,fill=EdgeCheck!80,line width=.55pt},
+    live/.style={fill=Accent},
+    cancelled/.style={draw=Ink!65,fill=white,line width=.55pt}
+]
+  \foreach \offset/\sumsector/\heading in
+    {0/0/Pair-check sector,6.15/1/Sum-check sector}{
+    \begin{scope}[shift={(\offset,0)}]
+      % Flat face A and its three ordinary neighbors.
+      \filldraw[ordinary] (-1.91,-.82) rectangle (-1.25,.82);
+      \filldraw[ordinary] (-1.25,.82) rectangle (0,1.37);
+      \filldraw[ordinary] (-1.25,-1.37) rectangle (0,-.82);
+      \filldraw[chosen] (-1.25,-.82) rectangle (0,.82);
+
+      % Two additional faces incident on the same edge, in oblique projection.
+      \filldraw[bridge] (0,-.82)--(1.48,-1.82)--(1.48,-.18)--(0,.82)--cycle;
+      \filldraw[chosen,fill=FaceCheck!60,fill opacity=.78]
+        (0,-.82)--(1.48,-.10)--(1.48,1.54)--(0,.82)--cycle;
+      \draw[Ink!80,line width=1pt] (0,-.82)--(0,.82);
+      \node at (-.66,.04) {$A$};
+      \node[anchor=east,inner sep=1pt,font=\footnotesize] at (-.02,.04) {$e$};
+      \node at (1.23,1.13) {$B$};
+      \node at (1.22,-1.29) {$C$};
+
+      % Two surviving flags across each ordinary edge.
+      \foreach \y in {-.47,.47}{
+        \fill[live] (-1.45,\y) circle (2.2pt);
+      }
+      \foreach \x in {-.94,-.29}{
+        \fill[live] (\x,1.02) circle (2.2pt);
+        \fill[live] (\x,-1.02) circle (2.2pt);
+      }
+
+      % The flag pair on A at the seam cancels in both sectors.
+      \foreach \y in {-.50,.50}{
+        \draw[cancelled] (-.18,\y) circle (2.15pt);
+        \fill[live] (.24,{\y+.117}) circle (2.2pt);
+        \ifnum\sumsector=1\relax
+          \fill[live] (.43,{\y-.291}) circle (2.2pt);
+        \else
+          \fill[Ink!30] (.43,{\y-.291}) circle (1.8pt);
+        \fi
+      }
+
+      \node[font=\bfseries] at (-.17,1.91) {\heading};
+      \ifnum\sumsector=1\relax
+        \node[align=center] at (-.17,-2.11)
+          {$Q_A(Q_AQ_BQ_C)=Q_BQ_C$\\10-qubit loop};
+      \else
+        \node[align=center] at (-.17,-2.11)
+          {$Q_A(Q_AQ_B)=Q_B$\\8-qubit loop};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+
+\par\vspace{2mm}\raggedright
+{\small $Q_g$ acts on the two flags of face $g$ along the seam.
+Open dots cancel. Red dots are the qubits in the resulting loop.}
+\end{frame}
+
+\begin{frame}[t]{The two-step welding we used to test loops}
+\begin{block}{First weld: $X_{5,4}$}
+Split each seed face into a $5\times5$ grid, double the sheet, and join
+the copies along four ribs per direction. These coarse $X$ seams
+reinforce the sector that limited the two-step color code: $Z$ errors.
+\end{block}
+\begin{block}{Second weld: $Z_{3,1}$}
+Subdivide by three and join the new copies along one rib per direction.
+This gives $X$ errors a branching constraint at the fine scale.
+\end{block}
+On this 11,840-qubit torus we compare the original checks, face-pair
+products, and loops. The later scan found that $X_{4,3}Z_{3,1}$ gave
+comparable loop lifetimes with 7,488 qubits.
+\end{frame}
+
+% TODO: Add results once we get Rohan's results
+
+\section{Results}
+\begin{frame}[t]{At fixed temperature, geometry changes the size trend}
+\small At $\beta=6.5$, the unwelded 2D color code loses lifetime as the sheet grows.
+\par\vspace{1mm}\centering
+\begin{tikzpicture}[x=1cm,y=.64cm,font=\small]
+  \foreach \y in {4,5,6,7,8}{
+    \draw[Ink!15] (0,\y)--(5.2,\y);
+    \node[left] at (0,\y) {$10^{\y}$};
+  }
+  \node[rotate=90] at (-1.15,6) {$t_{0.80}$ (log scale)};
+  \draw[Ink,line width=1pt] (1,5.780)--(4,4.883);
+  \fill[Ink] (1,5.780) circle (2pt) (4,4.883) circle (2pt);
+  \node[above] at (1,5.780) {$6.02\times10^5$};
+  \node[above] at (4,4.883) {$7.63\times10^4$};
+  \node[below] at (1,4) {$L=3$}; \node[below] at (4,4) {$L=12$};
+  \node[anchor=west,align=left,text width=6.3cm] at (5.65,6.2)
+    {\textbf{Welded codes at the same $\beta$}\\[3pt]
+    BDL-style surface baseline: $1.11\times10^4$\\
+    Compact $L=3$ template, 709,408 qubits\\[5pt]
+    Color $XZX$: $6.16\times10^5$\\
+    Color $XXZ$: $2.14\times10^8$\\
+    Both use 110,400 qubits.};
+\end{tikzpicture}
+\par\vspace{1mm}\raggedright
+Changing the order gave a $347\times$ gain at matched size.
+{\scriptsize\color{Muted}\par Source: project report, Tables III--IV.}
+\end{frame}
+
+\begin{frame}[t]{Loop checks and Haah's code across temperatures}
+\small Larger $\beta$ means a colder bath. Entries give $t_{0.80}$.
+\par\vspace{2mm}\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Hamiltonian & Checks/qubit & $\beta=3.0$ & $\beta=3.5$ & $\beta=4.0$\\
+\midrule
+Welded, four face pairings & 1.51 & $3.17\times10^6$ & $9.37\times10^7$ & $3.22\times10^9$\\
+Welded, both loop families & 1.51 & $6.77\times10^7$ & $1.68\times10^{10}$ & $4.64\times10^{12}$\\
+Haah, original & 1.00 & $516$ & $5.67\times10^3$ & $2.19\times10^5$\\
+Haah, three paired cube sets & 1.43 & $3.48\times10^8$ & $\ge4.87\times10^{11}$ & ---\\
+\bottomrule
+\end{tabular}
+\par\vspace{3mm}\raggedright
+At $\beta=3.5$, loops beat face pairings by $180\times$ at equal check count.
+Haah's code with three paired cube sets lives longer with fewer checks per qubit.
+{\scriptsize\color{Muted}\par Source: project report, Table VII. Welded: 11,840 qubits. Haah $L=17$: 9,826 qubits. $\ge$ denotes a simulation lower bound.}
+\end{frame}
+\section{Conclusions}
+\begin{frame}[t]{What the finite-size simulations establish}
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item \textbf{Weld placement matters.} Even at fixed qubit count and rib
+count, the scale at which each error type must branch changes lifetime.
+\item \textbf{Check placement matters.} Face pairings leave two-qubit
+errors of energy 2. Vertex and face loops together raise that minimum
+to 4 on the reinforced two-step code.
+\item \textbf{Depth has a cost.} At $\beta=6.5$ only one of eight
+four-step orders beat the best three-step code, by $2.09\times$ for
+$21.7\times$ as many qubits. Asymptotic scaling remains open for these
+compact variants.
+\end{itemize}
+\note{Project report, Tables V and VII. BDL's self-correction theorem concerns its original construction.}
+\end{frame}
+
+\end{document}

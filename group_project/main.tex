@@ -1,0 +1,60 @@
+\documentclass[fleqn,12pt]{article}
+\addtolength{\hoffset}{-2cm} \addtolength{\textwidth}{4cm}
+\addtolength{\voffset}{-2cm} \addtolength{\textheight}{4cm}
+\usepackage{epsfig}
+\usepackage[latin1]{inputenc}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{slashed}
+\usepackage{indentfirst}
+\pagestyle{empty}
+\usepackage{parskip}
+\newcommand{\name}[1]{\gdef\name{#1}}
+\newcommand{\email}[1]{\gdef\email{#1}}
+\newcommand{\peername}[1]{\gdef\peername{#1}}
+\newcommand{\peeremail}[1]{\gdef\peeremail{#1}}
+\renewcommand{\title}[1]{\gdef\title{#1}}
+\renewcommand{\abstract}[1]{\noindent Abstract: \\ \indent #1}
+\renewcommand\maketitle{
+\begin{center}
+{\Large \bf Partial Self-Correction Simulations in Three-Dimensional Quantum Memories} \\~\\
+\end{center}
+\renewcommand*\arraystretch{1}
+\begin{tabular}{rll}
+Names: \textbf{\name}
+\end{tabular}
+}
+\usepackage[backend=biber, style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+%%%%%% Document Begins Here %%%%%%%%
+\begin{document}
+\name{Harshil Avlani, Rohan Bodke, Rushil Shah, Yichen Li}
+\maketitle
+
+\section*{Problem and Motivation} 
+
+In this proposal, we reference the idea of a self-correcting code which is a quantum error correcting code that uses a Hamiltonian coupled to a cold reservoir to preserve quantum information for a prolonged period of time \cite{quantumMemories}. Instead of the correction mechanisms of common codes, such as through syndrome measurements and applying phase/bit flips, self-correcting codes correct errors by using the intuition that more errors correspond to larger energies of the Hamiltonian, so the system prefers to evolve towards lower energy levels and thus has lower errors. These codes have been proven to exist in 4D as toric codes \cite{selfcorrecting4D} and have been shown to be impossible in 2D \cite{selfcorrecting2D}. Recently, Balasubramanian, Davydova, and Lin \cite{selfcorrecting3D, selfcorrectingvid} proposed a recursive three dimensional stabilizer construction with an encoded qubit. Although they theoretically prove the existence of a $3$-dimensional self-correcting quantum memory, a practical question that remains is how much the construction's geometric overhead is necessary to protect the system at a reasonable size.
+
+
+\section*{Project Idea}
+
+The paper's construction consists of repeated refinement and doubling. During refinement, the system's geometry is subdivided by a scale factor $\ell=8$. Doubling then creates two identical copies connected by ribs. This process is repeated recursively, which causes the number of physical qubits and stabilizer checks to grow rapidly. This makes simulations of multiple iterations computationally demanding. 
+
+We hope to investigate whether the recursive protection mechanism of the proposed $3$-dimensional self-correcting quantum memory can survive in a much smaller construction.
+Our idea is to remove the necessity of theoretical correctness, instead designing a code that empirically demonstrates the properties of self-correctness via simulation. We hope that our memory is both effective in that it achieves exponential memory time, and sufficiently compact to simulate directly via Monte Carlo methods.
+
+We believe that a scale factor of $8$ is not necessary for self-correcting trends to hold in finite-size systems. The paper's gadget system is loose; we can perform a numerical search for an optimal system that does not necessitate a large scale factor. Another idea is to reduce the number of ribs between the identical code copies form 2 parallel ribs in each direction to 1 rib in each direction. The authors choose two ribs because they guarantee that syndrome cleaning does not increase the number of violated stabilizers. While using a single rib may lose this guarantee, this does not necessarily mean the resulting code has poor thermal protection as the procedure used in their proof does not always describe typical error dynamics.
+
+By reducing the complexity of the code, we will inevitably remove some of the self-correcting capabilities of the code, but we aim to preserve partial self-correcting functionality \cite{layercodesyale, layercodesydney}. Using different seed Hamiltonians proposed in the paper, we will run simulations of the system for different bath temperatures and evaluate the performance when introducing errors into the system. We will use stim for the actual circuit component of the system and a separate simulator for the thermal bath to introduce errors. Decoding will be done classically using the paper's recursive decoder \cite{selfcorrecting3D}.
+
+\printbibliography
+
+\end{document}
+
+% Due Friday, November 6, 2026. The proposal should include a project title, a description of the proposed project in one or two paragraphs, and a list of references. Describe the topic or problem you plan to investigate and what you hope to accomplish. For a software project, describe the intended tool and the problem it will solve. The purpose of the proposal is to give the course instructors an opportunity to provide feedback on your plans and help you choose a scope that will lead to a successful project.
